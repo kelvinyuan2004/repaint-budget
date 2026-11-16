@@ -20,13 +20,17 @@ pip install -r requirements.txt
 
 **3. Download the weights and datasets**
 This script automatically clones the official RePaint repo into `external/RePaint`, grabs the CelebA-HQ checkpoint (`celeba256_250000.pt`), and unzips the test images and masks into `data/`:
-``python scripts/setup_data.py``
+```
+python scripts/setup_data.py
+```
 
 *WSL2 note: If `gdown` fails with a DNS error, run `echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf > /dev/null` and re-run.*
 
 **4. Verify your setup**
 Checks that the checkpoint loads cleanly, prints the 50-step $\sigma_s$ schedule, and runs a 1-NFE test pass on your GPU:
-``python scripts/verify_setup.py``
+```
+python scripts/verify_setup.py
+```
 
 ## Folder Overview
 * `src/` — Our core implementation (`sampler.py`, `allocators.py`, `metrics.py`)
