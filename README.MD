@@ -11,9 +11,11 @@ cd repaint-budget
 ```
 
 **2. Create the Conda environment**
-``conda create -n repaint python=3.10 -y``
-conda activate repaint``
-pip install -r requirements.txt``
+```
+conda create -n repaint python=3.10 -y
+conda activate repaint
+pip install -r requirements.txt
+```
 *(Make sure your PyTorch install has CUDA enabled.)*
 
 **3. Download the weights and datasets**
