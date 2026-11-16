@@ -1,0 +1,16 @@
+# Large data and weights
+data/
+results/
+external/
+*.pt
+*.pth
+*.zip
+
+# Python / Conda / Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+EOF
