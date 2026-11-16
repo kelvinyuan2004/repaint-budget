@@ -6,10 +6,8 @@ Working repo for our ECE 285 project on budget-aware resampling allocation in Re
 
 **1. Clone the repo**
 ```
-{
 git clone https://github.com/kelvinyuan2004/repaint-budget.git
 cd repaint-budget
-}
 ```
 
 **2. Create the Conda environment**
