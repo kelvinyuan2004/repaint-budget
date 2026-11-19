@@ -1,14 +1,21 @@
+
 # src/dataset.py
 """
-Deterministic dataset loader for CelebA-HQ faces and RePaint inpainting masks. 
-Enforce strict validation/test split separation and normalizes RGB images to
-[-1.0, 1.0], and binary masks to {0.0, 1.0} for diffusion model input.
+Deterministic dataset loader for CelebA-HQ faces and RePaint inpainting masks.
+Normalizes RGB images to [-1.0, 1.0] and binary masks to {0.0, 1.0} for diffusion
+model input, using native RePaint mask folder names ('thick', 'genhalf', 'ex64', 'thin', ...).
 
-Uses native RePaint folder names ('thick', 'genhalf', 'ex64', 'thin') 
-and enforces strict validation/test split separation.
+Splits (disjoint faces, distinct masks):
+  - test: faces 000000..000099 paired 1-to-1 with masks 000000..000099 (as stored).
+  - val:  faces 000100..000149 paired with masks 000099..000050, each rotated by 180 degrees.
+          RePaint ships only 100 masks per type, so val reuses mask files 50..99; rotating
+          them means val never sees a mask exactly as it appears in the test set.
+          (For near-symmetric types such as ex64 the rotated mask can still equal a test
+          mask; for those the type itself is fixed by design, so this is harmless.)
 """
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+
 import numpy as np
 from PIL import Image
 import torch
@@ -19,14 +26,19 @@ DATASETS_DIR = ROOT_DIR / "data" / "datasets"
 
 # Native RePaint mask categories
 VALID_MASKS = ["thick", "genhalf", "ex64", "thin", "ev2li", "nn2"]
+NUM_FACES = 150
+NUM_TEST = 100
+NUM_VAL = 50
+NUM_MASKS = 100
 
 
 class RePaintInpaintingDataset(Dataset):
     """
-    Deterministic paired dataset of (gt_image, mask, sample_id).
+    Deterministic paired dataset. Each item is a dict with
     - gt:   FloatTensor of shape (3, 256, 256) in [-1, 1]
     - mask: FloatTensor of shape (1, 256, 256) in {0.0, 1.0}
             where 1.0 = known pixel (keep), 0.0 = missing pixel (inpaint)
+    - name, mask_name, mask_type, missing_ratio
     """
 
     def __init__(
@@ -38,12 +50,10 @@ class RePaintInpaintingDataset(Dataset):
     ):
         super().__init__()
         if mask_type not in VALID_MASKS:
-            raise ValueError(
-                f"Unknown mask_type '{mask_type}'. Choose from {VALID_MASKS}"
-            )
+            raise ValueError(f"Unknown mask_type '{mask_type}'. Choose from {VALID_MASKS}")
         if split not in ("val", "test"):
             raise ValueError("split must be 'val' or 'test'")
-        
+
         self.mask_type = mask_type
         self.split = split
         base_dir = Path(data_root) if data_root else DATASETS_DIR
@@ -52,7 +62,10 @@ class RePaintInpaintingDataset(Dataset):
         if not self.mask_dir.exists():
             raise FileNotFoundError(f"Mask directory not found: {self.mask_dir}")
         all_masks = sorted(self.mask_dir.glob("*.png"))
-
+        if len(all_masks) < NUM_MASKS:
+            raise RuntimeError(
+                f"Expected {NUM_MASKS} masks in {self.mask_dir}, found {len(all_masks)}."
+            )
 
         # Resolve face directory (150 CelebA-HQ faces: 000000.png ... 000149.png)
         self.face_dir = base_dir / "celebahq"
@@ -61,19 +74,19 @@ class RePaintInpaintingDataset(Dataset):
                 f"CelebA-HQ directory not found: {self.face_dir}. Run `python scripts/setup_data.py` first."
             )
         all_faces = sorted(self.face_dir.glob("*.png"))
-        if len(all_faces) < 150:
+        if len(all_faces) < NUM_FACES:
             raise RuntimeError(
-                f"Expected 150 faces in {self.face_dir}, found {len(all_faces)}. Run `python scripts/setup_data.py`."
+                f"Expected {NUM_FACES} faces in {self.face_dir}, found {len(all_faces)}. "
+                f"Run `python scripts/setup_data.py`."
             )
 
         if split == "test":
-            # Test split: 100 faces (000000..000099) paired 1-to-1 with 100 masks (000000..000099)
-            face_list = all_faces[:100]
-            mask_list = all_masks[:100]
-        elif split == "val":
-            # Validation split: 50 faces (000100..000149) paired with reversed masks (000099..000050)
-            face_list = all_faces[100:150]
-            mask_list = all_masks[::-1][:50]
+            face_list = all_faces[:NUM_TEST]
+            mask_list = all_masks[:NUM_MASKS]
+        else:
+            face_list = all_faces[NUM_TEST:NUM_TEST + NUM_VAL]
+            mask_list = all_masks[:NUM_MASKS][::-1][:NUM_VAL]
+        self.rotate_mask = split == "val"
 
         if max_samples is not None:
             face_list = face_list[:max_samples]
@@ -101,13 +114,15 @@ class RePaintInpaintingDataset(Dataset):
         if mask_pil.size != (256, 256):
             mask_pil = mask_pil.resize((256, 256), Image.NEAREST)
         mask_np = (np.array(mask_pil, dtype=np.float32) > 127.5).astype(np.float32)
+        if self.rotate_mask:
+            mask_np = np.ascontiguousarray(np.rot90(mask_np, 2))
         mask_tensor = torch.from_numpy(mask_np).unsqueeze(0).contiguous()
 
         return {
             "gt": img_tensor,
             "mask": mask_tensor,
             "name": face_path.stem,
-            "mask_name": mask_path.stem,
+            "mask_name": mask_path.stem + ("_rot180" if self.rotate_mask else ""),
             "mask_type": self.mask_type,
             "missing_ratio": float(1.0 - mask_tensor.mean().item()),
         }
@@ -126,11 +141,17 @@ def get_dataloader(
 
 if __name__ == "__main__":
     for m_type in VALID_MASKS[:4]:  # Test thick, genhalf, ex64, thin
-        ds_val = RePaintInpaintingDataset(mask_type=m_type, split="val", max_samples=15)
-        ds_test = RePaintInpaintingDataset(mask_type=m_type, split="test", max_samples=30)
+        ds_val = RePaintInpaintingDataset(mask_type=m_type, split="val")
+        ds_test = RePaintInpaintingDataset(mask_type=m_type, split="test")
+
+        # No val mask may equal a test mask pixel-for-pixel (except for symmetric types)
+        test_masks = {ds_test[i]["mask"].numpy().tobytes() for i in range(len(ds_test))}
+        n_shared = sum(ds_val[i]["mask"].numpy().tobytes() in test_masks for i in range(len(ds_val)))
+
         sample = ds_val[0]
         print(
-            f"[Mask: {m_type:8s}] Val: {len(ds_val):2d} | Test: {len(ds_test):2d} | "
-            f"GT shape: {tuple(sample['gt'].shape)} [{sample['gt'].min():.2f}, {sample['gt'].max():.2f}] | "
+            f"[Mask: {m_type:8s}] Val: {len(ds_val):2d} | Test: {len(ds_test):3d} | "
+            f"Val masks identical to a test mask: {n_shared:2d} | "
+            f"GT range: [{sample['gt'].min():.2f}, {sample['gt'].max():.2f}] | "
             f"Missing area: {sample['missing_ratio']*100:5.1f}%"
         )

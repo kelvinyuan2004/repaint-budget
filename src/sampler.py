@@ -3,11 +3,31 @@
 Budget-Aware RePaint Sampler (Algorithm 1).
 Supports arbitrary resampling allocation vectors n = (n_0, n_5, ..., n_40)
 over the 9 jump points s in {0, 5, 10, 15, 20, 25, 30, 35, 40} on an N=50 schedule.
+
+Randomness
+----------
+Every sample in a batch gets its own pair of RNG streams, derived from its seed:
+  - "base":     initial noise, plus the posterior / known-pixel noise of the 50 base steps
+  - "resample": jump noise, plus all noise used inside resampling rounds
+The base stream is consumed in exactly the same order whatever the allocation, so two
+runs with the same seed but different allocations share their base-step noise (common
+random numbers). This lowers the variance of LPIPS differences between allocations,
+which is what Phase 1 and the additivity check measure.
+Because streams are per sample, a sample's result does not depend on batch size or its
+position in the batch, as long as you pass per-image seeds (see `sample(seed=...)`).
+
+Precision map (RQ4)
+-------------------
+`interval_precision_map` is keyed by jump point s. Key s covers every NFE whose step lands
+on a state in [s, s+4] -- i.e. the base steps of the interval (s, s+5] AND all resampling
+rounds at s. Key 0 also covers the final step to the clean image. States 45..48 belong
+to no jump point and always run in FP32.
 """
 import sys
 import time
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple, Union
+
 import numpy as np
 import torch
 
@@ -20,10 +40,12 @@ if str(ROOT_DIR) not in sys.path:
 
 from guided_diffusion.script_util import create_model_and_diffusion
 
-# The 9 allowed jump origins on the N=50 schedule (ordered s=0, 5, ..., 40)
-JUMP_POINTS: Tuple[int, ...] = (0, 5, 10, 15, 20, 25, 30, 35, 40)
-JUMP_LEN: int = 5
-BASE_STEPS: int = 50
+# Schedule constants (JUMP_POINTS = (0, 5, ..., 40), JUMP_LEN = 5, BASE_STEPS = 50)
+from src.constants import BASE_STEPS, JUMP_LEN, JUMP_POINTS  # noqa: E402
+DEFAULT_CKPT = ROOT_DIR / "data" / "pretrained" / "celeba256_250000.pt"
+
+SeedLike = Union[int, Sequence[int]]
+AllocationLike = Optional[Union[Sequence[int], Dict[int, int], int]]
 
 
 class DummyConf:
@@ -36,16 +58,10 @@ class DummyConf:
         return False
 
 
-def load_model_and_diffusion(
-    ckpt_path: Optional[Path] = None,
-    device: str = "cuda",
-    timestep_respacing: str = "50",
-):
-    """Load the pretrained CelebA-HQ 256x256 U-Net and 50-step SpacedDiffusion."""
-    if ckpt_path is None:
-        ckpt_path = ROOT_DIR / "data" / "pretrained" / "celeba256_250000.pt"
-
-    model_cfg = dict(
+def get_model_config(timestep_respacing: str = "50") -> Dict:
+    """Single source of truth for the CelebA-HQ 256 model + diffusion config
+    (matches RePaint's confs/face_example.yml). Also used by scripts/verify_setup.py."""
+    return dict(
         image_size=256,
         num_channels=256,
         num_res_blocks=2,
@@ -69,10 +85,18 @@ def load_model_and_diffusion(
         predict_xstart=False,
         rescale_timesteps=False,
         rescale_learned_sigmas=False,
-         conf=DummyConf(),
+        conf=DummyConf(),
     )
 
-    model, diffusion = create_model_and_diffusion(**model_cfg)
+
+def load_model_and_diffusion(
+    ckpt_path: Optional[Path] = None,
+    device: str = "cuda",
+    timestep_respacing: str = "50",
+):
+    """Load the pretrained CelebA-HQ 256x256 U-Net and 50-step SpacedDiffusion."""
+    ckpt_path = Path(ckpt_path) if ckpt_path is not None else DEFAULT_CKPT
+    model, diffusion = create_model_and_diffusion(**get_model_config(timestep_respacing))
     state_dict = torch.load(ckpt_path, map_location="cpu")
     model.load_state_dict(state_dict, strict=True)
     model.to(device)
@@ -80,9 +104,7 @@ def load_model_and_diffusion(
     return model, diffusion
 
 
-def parse_allocation(
-    allocation: Optional[Union[Sequence[int], Dict[int, int], int]] = None
-) -> Dict[int, int]:
+def parse_allocation(allocation: AllocationLike = None) -> Dict[int, int]:
     """
     Convert an allocation specification into a dict {s: n_s} for s in JUMP_POINTS.
     Accepts:
@@ -90,16 +112,72 @@ def parse_allocation(
       - Sequence of length 9: (n_0, n_5, n_10, ..., n_40)
       - Dict[int, int]: e.g. {20: 2, 30: 1}
     """
-    if allocation is None or allocation == 0:
+    if allocation is None or (isinstance(allocation, int) and allocation == 0):
         return {s: 0 for s in JUMP_POINTS}
     if isinstance(allocation, dict):
-        return {s: int(allocation.get(s, 0)) for s in JUMP_POINTS}
-    if len(allocation) != len(JUMP_POINTS):
-        raise ValueError(
-            f"Allocation sequence must have length {len(JUMP_POINTS)} "
-            f"for jump points {JUMP_POINTS}, got length {len(allocation)}."
-        )
-    return {s: int(n_s) for s, n_s in zip(JUMP_POINTS, allocation)}
+        unknown = set(allocation) - set(JUMP_POINTS)
+        if unknown:
+            raise ValueError(f"Allocation keys {sorted(unknown)} are not jump points {JUMP_POINTS}.")
+        alloc = {s: int(allocation.get(s, 0)) for s in JUMP_POINTS}
+    else:
+        if len(allocation) != len(JUMP_POINTS):
+            raise ValueError(
+                f"Allocation sequence must have length {len(JUMP_POINTS)} "
+                f"for jump points {JUMP_POINTS}, got length {len(allocation)}."
+            )
+        alloc = {s: int(n_s) for s, n_s in zip(JUMP_POINTS, allocation)}
+    if any(n < 0 for n in alloc.values()):
+        raise ValueError(f"Allocation counts must be non-negative, got {alloc}.")
+    return alloc
+
+
+def interval_of(landing_state: int) -> Optional[int]:
+    """Jump point whose interval contains a step landing on `landing_state`.
+    landing_state = -1 means the final step to the clean image (assigned to interval 0)."""
+    if landing_state < 0:
+        return 0
+    s = (landing_state // JUMP_LEN) * JUMP_LEN
+    return s if s in JUMP_POINTS else None
+
+
+def _derive_seed(seed: int, stream_id: int) -> int:
+    """Independent 63-bit seed for (sample seed, stream) via NumPy's SeedSequence."""
+    state = np.random.SeedSequence([int(seed), int(stream_id)]).generate_state(2, dtype=np.uint32)
+    return (int(state[0]) << 31) ^ int(state[1])
+
+
+class _NoiseStreams:
+    """Per-sample 'base' and 'resample' RNG streams (see module docstring)."""
+
+    BASE, RESAMPLE = 0, 1
+
+    def __init__(self, seeds: Sequence[int], device: torch.device):
+        self.device = device
+        self.seeds = [int(s) for s in seeds]
+        self._gens: Dict[int, List[torch.Generator]] = {}
+        for stream_id in (self.BASE, self.RESAMPLE):
+            gens = []
+            for s in self.seeds:
+                g = torch.Generator(device=device)
+                g.manual_seed(_derive_seed(s, stream_id))
+                gens.append(g)
+            self._gens[stream_id] = gens
+
+    def randn(self, stream_id: int, shape: torch.Size) -> torch.Tensor:
+        """Draw N(0, I) noise of shape (B, ...), one generator per sample."""
+        return torch.stack([
+            torch.randn(tuple(shape[1:]), dtype=torch.float32, device=self.device, generator=g)
+            for g in self._gens[stream_id]
+        ])
+
+
+def _resolve_seeds(seed: SeedLike, batch_size: int) -> List[int]:
+    if isinstance(seed, (int, np.integer)):
+        return [int(seed) + i for i in range(batch_size)]
+    seeds = [int(s) for s in seed]
+    if len(seeds) != batch_size:
+        raise ValueError(f"Got {len(seeds)} seeds for a batch of {batch_size}.")
+    return seeds
 
 
 class RePaintSampler:
@@ -121,17 +199,14 @@ class RePaintSampler:
         self.sqrt_one_minus_alphas_cumprod = torch.sqrt(1.0 - self.alphas_cumprod)
 
     def _sample_known_at_step(
-        self, x0: torch.Tensor, s: int, generator: torch.Generator
+        self, x0: torch.Tensor, s: int, streams: _NoiseStreams, stream_id: int
     ) -> torch.Tensor:
         """
         Sample noisy known pixels at step s:
             x_s^{known} = sqrt(alpha_bar_s) * x0 + sqrt(1 - alpha_bar_s) * eps
         """
-        noise = torch.randn(x0.shape, dtype=x0.dtype, device=x0.device, generator=generator)
-        return (
-            self.sqrt_alphas_cumprod[s] * x0
-            + self.sqrt_one_minus_alphas_cumprod[s] * noise
-        )
+        noise = streams.randn(stream_id, x0.shape)
+        return self.sqrt_alphas_cumprod[s] * x0 + self.sqrt_one_minus_alphas_cumprod[s] * noise
 
     def _denoise_one_step_stitched(
         self,
@@ -139,7 +214,8 @@ class RePaintSampler:
         t_idx: int,
         x0: torch.Tensor,
         mask: torch.Tensor,
-        generator: torch.Generator,
+        streams: _NoiseStreams,
+        stream_id: int,
         precision_dtype: Optional[torch.dtype] = None,
     ) -> torch.Tensor:
         """
@@ -164,49 +240,74 @@ class RePaintSampler:
         log_variance = out["log_variance"].float()
 
         if t_idx > 0:
-            eps = torch.randn(x_in.shape, dtype=x_in.dtype, device=self.device, generator=generator)
+            eps = streams.randn(stream_id, x_in.shape)
             x_unknown = mean + torch.exp(0.5 * log_variance) * eps
             # Output is at step s = t_idx - 1; stitch with x_{t_idx - 1}^{known}
-            x_known = self._sample_known_at_step(x0, t_idx - 1, generator)
+            x_known = self._sample_known_at_step(x0, t_idx - 1, streams, stream_id)
             return mask * x_known + (1.0 - mask) * x_unknown
-        else:
-            # Final step t_idx == 0 produces clean output; stitch directly with clean x0
-            x_unknown = mean
-            return mask * x0 + (1.0 - mask) * x_unknown
+        # Final step t_idx == 0 produces clean output; stitch directly with clean x0
+        return mask * x0 + (1.0 - mask) * mean
 
     def _jump_forward(
-        self, x_s: torch.Tensor, s: int, j: int, generator: torch.Generator
+        self, x_s: torch.Tensor, s: int, j: int, streams: _NoiseStreams
     ) -> torch.Tensor:
         """
         Jump back j steps from s to s + j by adding noise (Eq. 2, costs 0 NFE):
             x_{s+j} = sqrt(r_s) * x_s + sqrt(1 - r_s) * eps',   r_s = alpha_bar_{s+j} / alpha_bar_s
         """
         r_s = self.alphas_cumprod[s + j] / self.alphas_cumprod[s]
-        eps = torch.randn(x_s.shape, dtype=x_s.dtype, device=self.device, generator=generator)
+        eps = streams.randn(_NoiseStreams.RESAMPLE, x_s.shape)
         return torch.sqrt(r_s) * x_s + torch.sqrt(1.0 - r_s) * eps
+
+    @staticmethod
+    def _check_precision_map(prec_map: Dict[int, torch.dtype]) -> None:
+        unknown = set(prec_map) - set(JUMP_POINTS)
+        if unknown:
+            raise ValueError(
+                f"interval_precision_map keys {sorted(unknown)} are not jump points {JUMP_POINTS}. "
+                f"Key s covers all steps landing in [s, s+4] (see module docstring)."
+            )
 
     @torch.no_grad()
     def sample(
         self,
         gt: torch.Tensor,
         mask: torch.Tensor,
-        allocation: Optional[Union[Sequence[int], Dict[int, int], int]] = None,
-        seed: int = 42,
+        allocation: AllocationLike = None,
+        seed: SeedLike = 42,
         j: int = JUMP_LEN,
         interval_precision_map: Optional[Dict[int, torch.dtype]] = None,
         return_trajectory: bool = False,
     ) -> Dict[str, Union[torch.Tensor, int, float, Dict]]:
         """
         Run Algorithm 1 on a batch of images `gt` (B, 3, 256, 256) and `mask` (B, 1, 256, 256).
-        Returns dict with 'sample', 'nfe', 'wall_time_sec', 'peak_vram_gb', and optional 'trajectory'.
+
+        seed: an int (sample i uses seed + i) or one seed per sample. For results that do not
+              depend on batch size, pass per-image seeds, e.g.
+              `[run_seed * 100_000 + int(name) for name in batch["name"]]`.
+        interval_precision_map: {jump point s: dtype}; see module docstring.
+
+        Returns dict with 'sample', 'nfe', 'wall_time_sec', 'peak_vram_gb', 'allocation',
+        'seeds', and 'trajectory' (states at jump points, only if return_trajectory=True).
         """
         x0 = gt.to(self.device, dtype=torch.float32)
         m = mask.to(self.device, dtype=torch.float32)
         alloc_map = parse_allocation(allocation)
-        prec_map = interval_precision_map or {}
+        prec_map = dict(interval_precision_map or {})
+        self._check_precision_map(prec_map)
+        if j != JUMP_LEN and prec_map:
+            raise ValueError("interval_precision_map assumes j == JUMP_LEN (intervals of 5 steps).")
+        top_jump = max((s for s, n in alloc_map.items() if n > 0), default=0)
+        if top_jump + j > BASE_STEPS - 1:
+            raise ValueError(f"Jump from s={top_jump} by j={j} exceeds the top of the schedule.")
 
-        gen = torch.Generator(device=self.device)
-        gen.manual_seed(int(seed))
+        seeds = _resolve_seeds(seed, x0.shape[0])
+        streams = _NoiseStreams(seeds, self.device)
+        BASE, RESAMPLE = _NoiseStreams.BASE, _NoiseStreams.RESAMPLE
+
+        def dtype_for(landing_state: int) -> Optional[torch.dtype]:
+            key = interval_of(landing_state)
+            return prec_map.get(key) if key is not None else None
 
         if torch.cuda.is_available():
             torch.cuda.reset_peak_memory_stats(self.device)
@@ -214,8 +315,8 @@ class RePaintSampler:
         t_start = time.perf_counter()
 
         # Line 1 of Algorithm 1: start from pure Gaussian noise at top of schedule (s = 49)
-        x = torch.randn(x0.shape, dtype=torch.float32, device=self.device, generator=gen)
-        x = m * self._sample_known_at_step(x0, BASE_STEPS - 1, gen) + (1.0 - m) * x
+        x = streams.randn(BASE, x0.shape)
+        x = m * self._sample_known_at_step(x0, BASE_STEPS - 1, streams, BASE) + (1.0 - m) * x
 
         nfe_count = 0
         trajectory = {}
@@ -224,32 +325,30 @@ class RePaintSampler:
         # followed by final step t_idx = 0 after any resampling at s = 0.
         for t_idx in range(BASE_STEPS - 1, 0, -1):
             s = t_idx - 1  # State index reached after this denoising step (s in 48..0)
-            p_dtype = prec_map.get(s, None)
 
             # One stitched denoising step from s+1 -> s (1 NFE)
-            x = self._denoise_one_step_stitched(x, t_idx, x0, m, gen, precision_dtype=p_dtype)
+            x = self._denoise_one_step_stitched(
+                x, t_idx, x0, m, streams, BASE, precision_dtype=dtype_for(s)
+            )
             nfe_count += 1
 
-            # Check if s is one of the 9 jump points and has allocated rounds n_s > 0
-            n_rounds = alloc_map.get(s, 0)
-            if n_rounds > 0:
-                resamp_dtype = prec_map.get(s, None)
-                for _ in range(n_rounds):
-                    # Line 5: Jump back s -> s + j (0 NFE, Eq. 2)
-                    x = self._jump_forward(x, s, j, gen)
-                    # Line 6: Denoise j steps back from s + j -> s with stitching (j NFE)
-                    for u in range(s + j, s, -1):
-                        x = self._denoise_one_step_stitched(
-                            x, u, x0, m, gen, precision_dtype=resamp_dtype
-                        )
-                        nfe_count += 1
+            # Resampling rounds at jump point s (n_s may be 0)
+            for _ in range(alloc_map.get(s, 0)):
+                # Line 5: Jump back s -> s + j (0 NFE, Eq. 2)
+                x = self._jump_forward(x, s, j, streams)
+                # Line 6: Denoise j steps back from s + j -> s with stitching (j NFE)
+                for u in range(s + j, s, -1):
+                    x = self._denoise_one_step_stitched(
+                        x, u, x0, m, streams, RESAMPLE, precision_dtype=dtype_for(u - 1)
+                    )
+                    nfe_count += 1
 
             if return_trajectory and s in JUMP_POINTS:
                 trajectory[s] = x.detach().cpu()
 
         # Final denoising step at t_idx = 0 to map state s = 0 (sigma_0 = 0.01) to clean x_0 (1 NFE)
         x_final = self._denoise_one_step_stitched(
-            x, 0, x0, m, gen, precision_dtype=prec_map.get(0, None)
+            x, 0, x0, m, streams, BASE, precision_dtype=dtype_for(-1)
         )
         nfe_count += 1
 
@@ -269,12 +368,13 @@ class RePaintSampler:
             "wall_time_sec": wall_time,
             "peak_vram_gb": peak_vram_gb,
             "allocation": alloc_map,
+            "seeds": seeds,
             "trajectory": trajectory,
         }
 
     @torch.no_grad()
     def sample_ddnm(
-        self, gt: torch.Tensor, mask: torch.Tensor, seed: int = 42
+        self, gt: torch.Tensor, mask: torch.Tensor, seed: SeedLike = 42
     ) -> Dict[str, Union[torch.Tensor, int, float]]:
         """
         Zero-shot DDNM baseline (50 NFE): replaces noisy forward stitching with
@@ -282,21 +382,20 @@ class RePaintSampler:
         """
         x0 = gt.to(self.device, dtype=torch.float32)
         m = mask.to(self.device, dtype=torch.float32)
-
-        gen = torch.Generator(device=self.device)
-        gen.manual_seed(int(seed))
+        seeds = _resolve_seeds(seed, x0.shape[0])
+        streams = _NoiseStreams(seeds, self.device)
+        BASE = _NoiseStreams.BASE
 
         if torch.cuda.is_available():
             torch.cuda.reset_peak_memory_stats(self.device)
             torch.cuda.synchronize(self.device)
         t_start = time.perf_counter()
 
-        x = torch.randn(x0.shape, dtype=torch.float32, device=self.device, generator=gen)
+        x = streams.randn(BASE, x0.shape)
         nfe_count = 0
 
         for t_idx in range(BASE_STEPS - 1, -1, -1):
-            bsz = x.shape[0]
-            t_batch = torch.full((bsz,), t_idx, device=self.device, dtype=torch.long)
+            t_batch = torch.full((x.shape[0],), t_idx, device=self.device, dtype=torch.long)
             out = self.diffusion.p_mean_variance(
                 self.wrapped_model, x, t_batch, clip_denoised=True
             )
@@ -308,7 +407,7 @@ class RePaintSampler:
                 x_start=pred_xstart, x_t=x, t=t_batch
             )
             if t_idx > 0:
-                eps = torch.randn(x.shape, dtype=x.dtype, device=self.device, generator=gen)
+                eps = streams.randn(BASE, x.shape)
                 x = post_mean.float() + torch.exp(0.5 * post_log_var.float()) * eps
             else:
                 x = pred_xstart
@@ -325,11 +424,19 @@ class RePaintSampler:
             "nfe": nfe_count,
             "wall_time_sec": wall_time,
             "peak_vram_gb": peak_vram_gb,
+            "seeds": seeds,
         }
 
 
+def to_uint8_image(x: torch.Tensor) -> np.ndarray:
+    """(3, H, W) tensor in [-1, 1] -> (H, W, 3) uint8, with rounding (not truncation),
+    so a uint8 image loaded as k/127.5 - 1 round-trips exactly."""
+    arr = (x.detach().cpu().permute(1, 2, 0).numpy() + 1.0) * 127.5
+    return np.clip(np.round(arr), 0, 255).astype(np.uint8)
+
+
 if __name__ == "__main__":
-    # Quick overnight/bedtime smoke test on 1 validation image across 3 schedules
+    # Quick smoke test on 1 validation image across 3 schedules
     from PIL import Image
     from src.dataset import RePaintInpaintingDataset
 
@@ -349,10 +456,7 @@ if __name__ == "__main__":
         ("Middle-Only (R=9, 95 NFE)", [0, 0, 0, 3, 3, 3, 0, 0, 0]),
     ]
 
-    panels = [
-        gt[0].cpu(),
-        (gt[0] * mask[0]).cpu(),
-    ]
+    panels = [gt[0].cpu(), (gt[0] * mask[0]).cpu()]
 
     print("\n=== Running Algorithm 1 Smoke Test ===")
     for label, alloc in configs:
@@ -370,7 +474,6 @@ if __name__ == "__main__":
     out_dir = ROOT_DIR / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     strip = torch.cat(panels, dim=2)  # (3, 256, 256*5)
-    strip_uint8 = ((strip.permute(1, 2, 0).numpy() + 1.0) * 127.5).clip(0, 255).astype(np.uint8)
     out_path = out_dir / "smoke_test_sampler.png"
-    Image.fromarray(strip_uint8).save(out_path)
+    Image.fromarray(to_uint8_image(strip)).save(out_path)
     print(f"\n[SUCCESS] Saved visual comparison strip to {out_path.relative_to(ROOT_DIR)}")

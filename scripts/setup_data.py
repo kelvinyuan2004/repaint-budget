@@ -1,153 +1,76 @@
 #!/usr/bin/env python3
 """
-Data and checkpoint setup script.
+Setup check: loads the checkpoint with the exact config the sampler uses, prints the
+50-step sigma_s schedule at the 9 jump points, and times a single NFE on the GPU.
 Usage:
-    python scripts/setup_data.py
+    python scripts/verify_setup.py
 """
 import sys
-import socket
-import zipfile
-import subprocess
-import shutil
 from pathlib import Path
 
+import numpy as np
+import torch
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT_DIR / "data"
-PRETRAINED_DIR = DATA_DIR / "pretrained"
-CELEBAHQ_DIR = DATA_DIR / "datasets" / "celebahq"
-EXTERNAL_DIR = ROOT_DIR / "external"
-REPAINT_DIR = EXTERNAL_DIR / "RePaint"
+sys.path.insert(0, str(ROOT_DIR))
 
-# just the google drive file ids from RePaint download.sh
-CELEBA_CKPT_ID = "1norNWWGYP3EZ_o05DmoW1ryKuKMmhlCX"
-DATA_ZIP_ID = "1Q_dxuyI41AAmSv9ti3780BwaJQqwvwMv"
-
-CELEBA_CKPT_PATH = PRETRAINED_DIR / "celeba256_250000.pt"
-DATA_ZIP_PATH = ROOT_DIR / "data.zip"
-TARGET_FACE_COUNT = 150  # 000000..000099 for test (100), 000100..000149 for val (50)
+from src.sampler import DEFAULT_CKPT, JUMP_LEN, JUMP_POINTS, BASE_STEPS, load_model_and_diffusion
 
 
-def check_dns():
-    """Verify internet and DNS resolution before attempting downloads."""
-    try:
-        socket.gethostbyname("drive.google.com")
-    except socket.gaierror:
-        print("[ERROR] DNS resolution failed (cannot resolve drive.google.com).")
-        print("If you are in WSL2, run this in your terminal and try again:")
-        print('  echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf > /dev/null')
-        sys.exit(1)
+def print_schedule(diffusion) -> None:
+    """Verify respaced schedule and noise levels sigma_s at the 9 jump points."""
+    alphas_cumprod = diffusion.alphas_cumprod
+    assert len(alphas_cumprod) == BASE_STEPS, f"Expected {BASE_STEPS} steps, got {len(alphas_cumprod)}"
+    sigmas = np.sqrt((1.0 - alphas_cumprod) / alphas_cumprod)
 
-
-def ensure_package(import_name: str, pip_name: str = None):
-    """Import a package, installing it via pip if missing."""
-    pip_pkg = pip_name or import_name
-    try:
-        return __import__(import_name)
-    except ImportError:
-        print(f"[INFO] Installing {pip_pkg}...")
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", pip_pkg])
-        return __import__(import_name)
-
-
-def setup_repaint_repo():
-    """[1/4] Clone official RePaint repo into external/RePaint if not present."""
-    EXTERNAL_DIR.mkdir(parents=True, exist_ok=True)
-    if not (REPAINT_DIR / "guided_diffusion").exists():
-        print("[1/4] Cloning official RePaint repository into external/RePaint...")
-        subprocess.check_call([
-            "git", "clone", "https://github.com/andreas128/RePaint.git", str(REPAINT_DIR)
-        ])
-    else:
-        print("[1/4] external/RePaint already exists. Skipping clone.")
-
-
-def download_checkpoint(gdown):
-    """[2/4] Download CelebA-HQ 256x256 pretrained DDPM weights (~2.1 GB)."""
-    PRETRAINED_DIR.mkdir(parents=True, exist_ok=True)
-    if CELEBA_CKPT_PATH.exists() and CELEBA_CKPT_PATH.stat().st_size > 1_000_000_000:
-        size_gb = CELEBA_CKPT_PATH.stat().st_size / (1024 ** 3)
-        print(f"[2/4] Checkpoint already exists ({size_gb:.2f} GB): {CELEBA_CKPT_PATH.relative_to(ROOT_DIR)}")
-        return
-
-    print("[2/4] Downloading CelebA-HQ 256x256 checkpoint (celeba256_250000.pt)...")
-    url = f"https://drive.google.com/uc?id={CELEBA_CKPT_ID}"
-    gdown.download(url, str(CELEBA_CKPT_PATH), quiet=False)
-
-
-import shutil  # <-- add at top of scripts/setup_data.py
-
-def download_and_extract_data(gdown):
-    """[3/4] Download and unzip RePaint's data.zip (masks) and prune unused demo folders."""
-    masks_dir = DATA_DIR / "datasets" / "gt_keep_masks"
-    if not masks_dir.exists():
-        print("[3/4] Downloading RePaint evaluation masks (data.zip)...")
-        url = f"https://drive.google.com/uc?id={DATA_ZIP_ID}"
-        gdown.download(url, str(DATA_ZIP_PATH), quiet=False, fuzzy=True)
-
-        print("[INFO] Extracting data.zip into project root...")
-        with zipfile.ZipFile(DATA_ZIP_PATH, "r") as zf:
-            zf.extractall(ROOT_DIR)
-        DATA_ZIP_PATH.unlink(missing_ok=True)
-    else:
-        print("[3/4] RePaint evaluation masks already exist. Skipping data.zip.")
-
-    # clean up the 8 image demo folders from data.zip (only relevant split remain)
-    shutil.rmtree(DATA_DIR / "datasets" / "gts", ignore_errors=True)
-    shutil.rmtree(masks_dir / "face", ignore_errors=True)
-
-
-def fetch_celebahq_subset():
-    """[4/4] Stream 150 CelebA-HQ 256x256 images for disjoint val (50) and test (100) splits."""
-    CELEBAHQ_DIR.mkdir(parents=True, exist_ok=True)
-    existing = sorted(CELEBAHQ_DIR.glob("*.png"))
-    if len(existing) >= TARGET_FACE_COUNT:
-        print(f"[4/4] CelebA-HQ subset already has {len(existing)} images in {CELEBAHQ_DIR.relative_to(ROOT_DIR)}.")
-        return
-
-    ensure_package("datasets")
-    from datasets import load_dataset
-    from PIL import Image
-    from tqdm import tqdm
-
-    print(f"[4/4] Streaming {TARGET_FACE_COUNT} CelebA-HQ 256x256 faces into {CELEBAHQ_DIR.relative_to(ROOT_DIR)}...")
-    ds = load_dataset("mattymchen/celeba-hq", split="validation", streaming=True)
-    for idx, item in enumerate(tqdm(ds, total=TARGET_FACE_COUNT, desc="CelebA-HQ")):
-        if idx >= TARGET_FACE_COUNT:
-            break
-        img = item["image"].convert("RGB").resize((256, 256), Image.BICUBIC)
-        img.save(CELEBAHQ_DIR / f"{idx:06d}.png")
-
-
-def verify_layout():
-    """Print summary of verified paths."""
-    print("\n=== Setup Verification ===")
-    checks = [
-        ("guided_diffusion module", REPAINT_DIR / "guided_diffusion"),
-        ("CelebA-HQ checkpoint", CELEBA_CKPT_PATH),
-        ("RePaint masks (100/type)", DATA_DIR / "datasets" / "gt_keep_masks" / "thick"),
-        (f"CelebA-HQ faces ({TARGET_FACE_COUNT})", CELEBAHQ_DIR / f"{TARGET_FACE_COUNT - 1:06d}.png"),
-    ]
-    all_ok = True
-    for label, path in checks:
-        exists = path.exists()
-        status = "OK" if exists else "MISSING"
-        if not exists:
-            all_ok = False
-        print(f"  [{status:7s}] {label:26s} -> {path.relative_to(ROOT_DIR)}")
-
-    if not all_ok:
-        sys.exit(1)
-    print("\n[SUCCESS] All checkpoints, masks, and CelebA-HQ splits are ready!")
+    print("=== 50-Step Respaced Schedule Verification ===")
+    print(f"{'Step s':>8s} | {'alpha_bar_s':>12s} | {'sigma_s':>10s} | {'r_s = a_{s+5}/a_s':>18s}")
+    print("-" * 56)
+    for s in reversed(JUMP_POINTS):
+        r_s = alphas_cumprod[s + JUMP_LEN] / alphas_cumprod[s]
+        print(f"{s:8d} | {alphas_cumprod[s]:12.6f} | {sigmas[s]:10.2f} | {r_s:18.6f}")
+    print()
 
 
 def main():
-    check_dns()
-    gdown = ensure_package("gdown")
-    setup_repaint_repo()
-    download_checkpoint(gdown)
-    download_and_extract_data(gdown)
-    fetch_celebahq_subset()
-    verify_layout()
+    assert torch.cuda.is_available(), "CUDA is not available!"
+    device = torch.device("cuda:0")
+    print(f"[GPU] {torch.cuda.get_device_name(device)}")
+    print(f"[VRAM] {torch.cuda.get_device_properties(device).total_memory / (1024**3):.2f} GB\n")
+
+    if not DEFAULT_CKPT.exists():
+        print(f"[ERROR] Checkpoint not found at {DEFAULT_CKPT.relative_to(ROOT_DIR)}. "
+              f"Run `python scripts/setup_data.py` first.")
+        sys.exit(1)
+
+    print(f"Loading weights from {DEFAULT_CKPT.relative_to(ROOT_DIR)}...")
+    model, diffusion = load_model_and_diffusion(device=str(device))  # strict=True inside
+    print("[SUCCESS] Checkpoint loaded with strict=True.\n")
+
+    print_schedule(diffusion)
+
+    # Single-NFE timing through the respacing wrapper (maps step index s in [0, 49]
+    # to the original timestep in [0, 999], exactly as the sampler does).
+    wrapped_model = diffusion._wrap_model(model)
+    x_dummy = torch.randn(1, 3, 256, 256, device=device)
+    t_dummy = torch.tensor([20], device=device, dtype=torch.long)
+
+    torch.cuda.reset_peak_memory_stats(device)
+    with torch.no_grad():
+        for _ in range(3):  # warmup
+            wrapped_model(x_dummy, t_dummy)
+        torch.cuda.synchronize()
+
+        start_evt = torch.cuda.Event(enable_timing=True)
+        end_evt = torch.cuda.Event(enable_timing=True)
+        start_evt.record()
+        out = wrapped_model(x_dummy, t_dummy)
+        end_evt.record()
+    torch.cuda.synchronize()
+
+    print(f"[Forward Pass] Output shape: {tuple(out.shape)} (3 mean + 3 learned var channels)")
+    print(f"[Single NFE Latency] {start_evt.elapsed_time(end_evt):.2f} ms")
+    print(f"[Peak VRAM Allocated] {torch.cuda.max_memory_allocated(device) / (1024**2):.1f} MB")
 
 
 if __name__ == "__main__":
