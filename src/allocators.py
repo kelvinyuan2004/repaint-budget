@@ -7,7 +7,7 @@ order, exactly what RePaintSampler.sample(allocation=...) accepts. Cost: NFE = 5
 
 Rules
   Baselines      no_resample(), uniform(R), late_start(R, start_s)
-  Phase 1        single_point(s, n), phase1_grid(), random_allocations(...)  (additivity check)
+  Profiling      single_point(s, n), single_point_grid(), random_allocations(...)  (additivity check)
   Phase 2        proportional(scores, R)             rule (c)
                  greedy(gain_table, R)               rule (d) with measured/fitted curves
                  theory_greedy(variances, R)         rule (e) with Section 5 curves
@@ -103,14 +103,14 @@ def late_start(R: int, start_s: int) -> Allocation:
     return _spread(R, points, extra_order=sorted(points))
 
 
-# ----------------------------------------------------------------------------- Phase 1
+# ----------------------------------------------------------------------------- jump-point profile (Phase 1)
 def single_point(s: int, n: int) -> Allocation:
     alloc = [0] * NUM_POINTS
     alloc[_index(s)] = int(n)
     return validate(alloc)
 
 
-def phase1_grid(ns: Sequence[int] = (1, 2, 4, 8)) -> List[Tuple[str, Allocation]]:
+def single_point_grid(ns: Sequence[int] = (1, 2, 4, 8)) -> List[Tuple[str, Allocation]]:
     """No-resample reference + n rounds at a single jump point, for every point and n.
     Returns [(label, allocation)]: 1 + 9 * len(ns) runs (37 for the default)."""
     runs = [("none", no_resample())]
@@ -248,8 +248,8 @@ if __name__ == "__main__":
     print("Uniform R=9 :", to_str(uniform(9)), "| NFE", nfe(uniform(9)))
     print("Uniform R=36:", to_str(uniform(36)), "| NFE", nfe(uniform(36)))
     print("Late-start R=9, start 20:", to_str(late_start(9, 20)))
-    grid = phase1_grid()
-    print(f"Phase 1 grid: {len(grid)} runs, {sum(nfe(a) for _, a in grid)} NFE per image")
+    grid = single_point_grid()
+    print(f"Single-point grid: {len(grid)} runs, {sum(nfe(a) for _, a in grid)} NFE per image")
     rand = random_allocations()
     print(f"Additivity set: {len(rand)} allocations, {sum(nfe(a) for a in rand)} NFE per image")
 
