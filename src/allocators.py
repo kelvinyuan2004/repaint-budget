@@ -176,6 +176,41 @@ def gain_table_from_fits(fits: Dict[int, Dict[str, float]], max_rounds: int) -> 
     return {s: fits[s]["a"] * (1.0 - fits[s]["rho"] ** ns) for s in JUMP_POINTS}
 
 
+def gain_table_from_measured(
+    measured: Dict[int, Dict[int, float]], max_rounds: int
+) -> GainTable:
+    """
+    Gain table straight from measured single-point gains {s: {n: G_s(n)}}, no curve model.
+    G_s(0) = 0; between measured n the curve is linearly interpolated; beyond the largest
+    measured n it stays flat (no extrapolated gains). Jump points with no measurements get 0.
+    Use with optimal_dp(): measured curves need not have diminishing returns.
+    """
+    table = {}
+    for s in JUMP_POINTS:
+        pts = {0: 0.0, **{int(n): float(g) for n, g in measured.get(s, {}).items()}}
+        ns = np.array(sorted(pts), dtype=np.float64)
+        gs = np.array([pts[int(n)] for n in ns])
+        table[s] = np.interp(np.arange(max_rounds + 1), ns, gs)  # flat beyond ns[-1]
+    return table
+
+
+def concavity_violations(ns: Sequence[int], gains: Sequence[float]) -> List[Tuple[int, int, float, float]]:
+    """
+    Check diminishing returns on measured points (G(0) = 0 added). Returns the places where
+    the per-round gain goes up: [(n_from, n_to, slope_before, slope_after)], empty if concave.
+    """
+    pts = sorted({0: 0.0, **{int(n): float(g) for n, g in zip(ns, gains)}}.items())
+    slopes = [((pts[i][0], pts[i + 1][0]), (pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]))
+              for i in range(len(pts) - 1)]
+    return [(slopes[i + 1][0][0], slopes[i + 1][0][1], slopes[i][1], slopes[i + 1][1])
+            for i in range(len(slopes) - 1) if slopes[i + 1][1] > slopes[i][1]]
+
+
+def table_value(table: GainTable, alloc: Sequence[int]) -> float:
+    """Predicted total gain sum_s G_s(n_s) of an allocation under additivity."""
+    return float(sum(table[s][n] for s, n in zip(JUMP_POINTS, validate(alloc))))
+
+
 def _check_table(table: GainTable, R: int) -> None:
     for s in JUMP_POINTS:
         if s not in table or len(table[s]) < R + 1:

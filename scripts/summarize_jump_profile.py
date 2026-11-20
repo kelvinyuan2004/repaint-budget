@@ -5,9 +5,10 @@ Summarize the jump-point profile (results/jump_profile/jump_profile.csv) (works 
 For every mask type:
   1. Single-point gains G_s(n) = Q(0) - Q(n at s only), paired per (seed, image),
      with standard errors, for LPIPS, masked LPIPS and seam (edge-band) MSE. Positive = better.
-  2. Fit G_s(n) = a_s (1 - rho_s^n) to the LPIPS gains.
-  3. Greedy vs exact allocation on the fitted curves (R = 9, 18, 36): if they differ, the
-     diminishing-returns assumption fails somewhere.
+  2. Diminishing-returns check on the measured gains (where does the per-round gain rise?).
+  3. Allocations for R = 9, 18, 36 from the measured curves (interpolated between measured n,
+     flat beyond the largest n) with the exact solver, vs greedy and uniform, plus a reference
+     a (1 - rho^n) fit.
   4. Additivity check: measured gain of each random allocation vs sum_s G_s(n_s).
 Also writes results/jump_profile/jump_gains.csv (for plotting) and additivity.csv.
 
@@ -104,35 +105,64 @@ def main(argv=None):
                     cells.append(f"{mu * scale:+6.2f}+-{se * scale:4.2f}" if cnt else f"{'-':>13s}")
                 print(f"    {s:2d} | " + " | ".join(cells))
 
-        # 2. curve fits on the chosen metric
+        # 2. diminishing-returns check on the measured points (no curve model)
         g = gains[args.metric]
+        measured = {s: {n: g[(s, n)][0] for n in ns if (s, n) in g and g[(s, n)][2] > 0}
+                    for s in JUMP_POINTS}
+        print(f"\n  Diminishing returns on measured {args.metric} gains (per-round gain should shrink):")
+        for s in reversed(JUMP_POINTS):
+            if len(measured[s]) < 2:
+                continue
+            bad = A.concavity_violations(list(measured[s]), list(measured[s].values()))
+            pts = [0] + sorted(measured[s])
+            se = {0: 0.0, **{n: g[(s, n)][1] for n in measured[s]}}
+            parts = []
+            for a, b, sb, sa in bad:
+                # SE of the slope change, from the cell SEMs (ignores correlation between cells)
+                prev = pts[pts.index(a) - 1]
+                var = ((se[a] ** 2 + se[prev] ** 2) / (a - prev) ** 2
+                       + (se[b] ** 2 + se[a] ** 2) / (b - a) ** 2)
+                z = (sa - sb) / np.sqrt(var) if var > 0 else float("inf")
+                tag = "REAL" if z > 2 else "noise-level"
+                parts.append(f"rises n={a}->{b} ({sb * 1000:+.2f} -> {sa * 1000:+.2f} e-3/round, {z:.1f} SE, {tag})")
+            print(f"    s={s:2d}: " + ("ok" if not parts else "; ".join(parts)))
+        print("    REAL = rise > 2 SE: diminishing returns fails there; greedy can mislead, exact does not.")
+
+        # 3. allocations from the measured curves (interpolated, flat beyond the largest n)
+        if all(measured[s] for s in JUMP_POINTS):
+            n_max = max(max(m) for m in measured.values())
+            print(f"\n  Allocations from measured curves (linear between measured n, no gain beyond "
+                  f"n={n_max}; order s = 0, 5, ..., 40). 'pred' = predicted gain x1000 under additivity:")
+            for R in (9, 18, 36):
+                table = A.gain_table_from_measured(measured, R)
+                dp, gr = A.optimal_dp(table, R), A.greedy(table, R)
+                line = (f"    R={R:2d}: exact {A.to_str(dp)} (pred {A.table_value(table, dp) * 1000:+.2f}) | "
+                        f"greedy {A.to_str(gr)} (pred {A.table_value(table, gr) * 1000:+.2f})")
+                if R % len(JUMP_POINTS) == 0:
+                    u = A.uniform(R)
+                    line += f" | uniform (pred {A.table_value(table, u) * 1000:+.2f})"
+                beyond = [f"s={sp}" for sp, n in zip(JUMP_POINTS, dp) if n > max(measured[sp])]
+                if beyond:
+                    line += f"   <-- exact uses more rounds than measured at {', '.join(beyond)} (assumed no gain)"
+                print(line)
+            print("    Use 'exact': greedy is only optimal when every curve has diminishing returns.")
+            print("    Predictions are optimistic: the solver also exploits noise in the measured cells.")
+        else:
+            print("\n  Allocation needs measured gains at all 9 jump points.")
+
+        # (reference) smooth fits; unreliable where the check above reports rising gains
         fits = {}
         for s in JUMP_POINTS:
-            pts = [(n, g[(s, n)][0]) for n in ns if (s, n) in g and g[(s, n)][2] > 0]
-            if len(pts) >= 2:
-                fits[s] = A.fit_gain_curve([q[0] for q in pts], [q[1] for q in pts])
+            if len(measured[s]) >= 2:
+                fits[s] = A.fit_gain_curve(list(measured[s]), list(measured[s].values()))
         if fits:
-            print(f"\n  Fit G_s(n) = a (1 - rho^n) on {args.metric}:")
+            print(f"\n  Reference fit G_s(n) = a (1 - rho^n) on {args.metric} "
+                  f"(rho near 0.999 = straight line, fit not meaningful):")
             for s in reversed(JUMP_POINTS):
                 if s in fits:
                     f = fits[s]
                     print(f"    s={s:2d}: a = {f['a'] * 1000:+7.3f}e-3, rho = {f['rho']:.3f}, "
                           f"rmse = {f['rmse'] * 1000:.3f}e-3")
-
-        # 3. greedy vs exact on fitted curves
-        if len(fits) == len(JUMP_POINTS):
-            print("\n  Allocations from fitted curves (order s = 0, 5, ..., 40):")
-            for R in (9, 18, 36):
-                table = A.gain_table_from_fits(fits, R)
-                gr, dp = A.greedy(table, R), A.optimal_dp(table, R)
-                total = lambda a: sum(table[s][n] for s, n in zip(JUMP_POINTS, a))
-                gap = total(dp) - total(gr)  # >= 0; ties between equal-value allocations are fine
-                flag = "" if gap <= 1e-9 * max(abs(total(dp)), 1e-12) else \
-                    f"   <-- greedy loses {gap * 1000:.3f}e-3 vs exact: curves not concave"
-                print(f"    R={R:2d}: greedy {A.to_str(gr)} | exact {A.to_str(dp)} | "
-                      f"uniform-equivalent {A.to_str(A.uniform(R)) if R % 9 == 0 else '-'}{flag}")
-        else:
-            print(f"\n  Curve fits available for {len(fits)}/9 jump points; allocation needs all 9.")
 
         # 4. additivity check
         add_keys = [k for k in runs if phases[mask].get(k) == "additivity"]
