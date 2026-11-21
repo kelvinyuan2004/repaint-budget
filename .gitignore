@@ -14,3 +14,13 @@ __pycache__/
 .vscode/
 .DS_Store
 EOF
+# --- results: track small text outputs, ignore images / logs / archives ---
+results/**
+!results/**/
+!results/**/*.csv
+!results/**/*.json
+!results/**/summary*.txt
+!results/**/log.txt
+results/**/stdout.log
+results/*_smoke/
+*.tar.gz
