@@ -24,3 +24,4 @@ results/**
 results/**/stdout.log
 results/*_smoke/
 *.tar.gz
+!results/**/*.npy

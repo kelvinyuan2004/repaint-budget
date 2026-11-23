@@ -1,0 +1,86 @@
+{
+  "thick": {
+    "uniform_R9": {
+      "rule": "uniform",
+      "R": 9,
+      "alloc": "1-1-1-1-1-1-1-1-1"
+    },
+    "proportional_R9": {
+      "rule": "proportional",
+      "R": 9,
+      "alloc": "0-1-1-1-2-1-2-1-0"
+    },
+    "exact_R9": {
+      "rule": "exact",
+      "R": 9,
+      "alloc": "0-0-0-0-2-2-3-2-0"
+    },
+    "uniform_R36": {
+      "rule": "uniform",
+      "R": 36,
+      "alloc": "4-4-4-4-4-4-4-4-4"
+    },
+    "proportional_R36": {
+      "rule": "proportional",
+      "R": 36,
+      "alloc": "0-3-3-4-7-7-7-3-2"
+    },
+    "exact_R36": {
+      "rule": "exact",
+      "R": 36,
+      "alloc": "0-1-2-8-8-5-8-4-0"
+    },
+    "none": {
+      "rule": "none",
+      "R": 0,
+      "alloc": "0-0-0-0-0-0-0-0-0"
+    },
+    "ddnm": {
+      "rule": "ddnm",
+      "R": 0,
+      "alloc": "0-0-0-0-0-0-0-0-0"
+    }
+  },
+  "thin": {
+    "uniform_R9": {
+      "rule": "uniform",
+      "R": 9,
+      "alloc": "1-1-1-1-1-1-1-1-1"
+    },
+    "proportional_R9": {
+      "rule": "proportional",
+      "R": 9,
+      "alloc": "1-1-2-2-1-1-1-0-0"
+    },
+    "exact_R9": {
+      "rule": "exact",
+      "R": 9,
+      "alloc": "1-0-0-2-4-2-0-0-0"
+    },
+    "uniform_R36": {
+      "rule": "uniform",
+      "R": 36,
+      "alloc": "4-4-4-4-4-4-4-4-4"
+    },
+    "proportional_R36": {
+      "rule": "proportional",
+      "R": 36,
+      "alloc": "5-5-6-6-6-5-3-0-0"
+    },
+    "exact_R36": {
+      "rule": "exact",
+      "R": 36,
+      "alloc": "8-4-8-4-4-4-2-2-0"
+    },
+    "none": {
+      "rule": "none",
+      "R": 0,
+      "alloc": "0-0-0-0-0-0-0-0-0"
+    },
+    "ddnm": {
+      "rule": "ddnm",
+      "R": 0,
+      "alloc": "0-0-0-0-0-0-0-0-0"
+    }
+  }
+}
