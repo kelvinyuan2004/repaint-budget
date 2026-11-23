@@ -11,7 +11,9 @@ Configurations per mask type and budget R (default R in {9, 36}):
 plus two references that do not depend on R:
   none         plain stitching, no resampling (50 NFE)
   ddnm         DDNM baseline (50 NFE)
-Theory rule (e) is not included yet; add it once the weighting is settled.
+  theory       (e) best allocation for the Section 5 model with mask-aware weights
+                   (R=0 error spectrum on val; run scripts/theory_weights.py first; masks
+                   without weights are skipped)
 
 Allocations for (c)/(d) come from the Phase 1 profile CSV (val only, never test) and are frozen
 in <out>/allocations.json on the first run, so a resumed or extended run keeps using exactly
@@ -56,7 +58,7 @@ METRIC_KEYS = ["lpips", "lpips_masked", "psnr_masked", "psnr_full", "ssim", "mas
 FIELDS = ["mask_type", "seed", "config", "rule", "R", "alloc", "nfe", "name", "mask_name",
           "missing_ratio", "image_seed", *METRIC_KEYS, "sec_per_image", "batch_size",
           "peak_vram_gb", "timestamp"]
-RULES = ("uniform", "late_start", "proportional", "exact")
+RULES = ("uniform", "late_start", "proportional", "exact", "theory")
 REFERENCES = ("none", "ddnm")
 
 
@@ -127,7 +129,11 @@ def build_allocations(args, log) -> Dict[str, Dict[str, Dict]]:
     """{mask: {config_id: {'rule', 'R', 'alloc'}}}, frozen in allocations.json."""
     frozen_path = args.out / "allocations.json"
     frozen = json.loads(frozen_path.read_text()) if frozen_path.exists() else {}
-    late = dict(item.split("=") for item in args.late_start)
+    late = {}  # (mask, R or None) -> start_s
+    for item in args.late_start:
+        key, val = item.split("=")
+        m, _, r = key.partition("@")
+        late[(m, int(r) if r else None)] = int(val)
     changed = False
     for mask in args.masks:
         cfgs = frozen.setdefault(mask, {})
@@ -137,8 +143,9 @@ def build_allocations(args, log) -> Dict[str, Dict[str, Dict]]:
             new = {}
             if "uniform" in args.rules:
                 new[f"uniform_R{R}"] = A.uniform(R)
-            if "late_start" in args.rules and mask in late:
-                new[f"late_start_R{R}_s{int(late[mask])}"] = A.late_start(R, int(late[mask]))
+            start = late.get((mask, R), late.get((mask, None)))
+            if "late_start" in args.rules and start is not None:
+                new[f"late_start_R{R}_s{start}"] = A.late_start(R, start)
             if gains is not None:
                 if "proportional" in args.rules:
                     # each point's worth = its gain at the largest measured n
@@ -152,6 +159,15 @@ def build_allocations(args, log) -> Dict[str, Dict[str, Dict]]:
                         log(f"[WARN] {mask} exact_R{R} uses more rounds than Phase 1 measured "
                             f"({', '.join(beyond)}); those extra rounds were assumed to add nothing.")
                     new[f"exact_R{R}"] = ex
+            if "theory" in args.rules:
+                w_path = args.theory_dir / f"weights_{mask}.npy"
+                v_path = args.theory_dir / "variances.npy"
+                if w_path.exists() and v_path.exists() and f"theory_R{R}" not in cfgs:
+                    from src.theory import predicted_gain_table
+                    table = predicted_gain_table(np.load(v_path), R, weights=np.load(w_path))
+                    new[f"theory_R{R}"] = A.optimal_dp(table, R)
+                elif not w_path.exists() and f"theory_R{R}" not in cfgs:
+                    log(f"  (theory rule skipped for {mask}: no {rel(w_path)}; run scripts/theory_weights.py)")
             for cid, alloc in new.items():
                 if cid not in cfgs:
                     cfgs[cid] = {"rule": cid.split("_R")[0], "R": R, "alloc": A.to_str(alloc)}
@@ -187,11 +203,14 @@ def parse_args(argv=None):
     p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     p.add_argument("--rules", nargs="+", default=[*RULES, *REFERENCES], choices=[*RULES, *REFERENCES])
     p.add_argument("--late-start", nargs="*", default=[], metavar="MASK=S",
-                   help="tuned start_s per mask for rule (b), e.g. thick=20 thin=10")
+                   help="tuned start_s for rule (b): per mask (thick=20) or per mask and budget "
+                        "(thick@9=20 thick@36=15)")
     p.add_argument("--profile-csv", type=Path,
                    default=ROOT_DIR / "results" / "jump_profile" / "jump_profile.csv",
                    help="Phase 1 val results used to build rules (c)/(d)")
     p.add_argument("--metric", default="lpips", help="metric the rules optimize (val gains)")
+    p.add_argument("--theory-dir", type=Path, default=ROOT_DIR / "results" / "theory",
+                   help="weights_<mask>.npy + variances.npy from scripts/theory_weights.py")
     p.add_argument("--split", default="test", choices=["test", "val"])
     p.add_argument("--max-samples", type=int, default=None)
     p.add_argument("--batch-size", type=int, default=4)

@@ -115,22 +115,47 @@ def load_val_faces(face_dir: Optional[Path] = None) -> np.ndarray:
 
 # ----------------------------------------------------------------------------- predicted gains
 def predicted_gain_table(
-    variances: Sequence[float], max_rounds: int, jump_points: Iterable[int] = JUMP_POINTS
+    variances: Sequence[float],
+    max_rounds: int,
+    jump_points: Iterable[int] = JUMP_POINTS,
+    weights: Optional[Sequence[float]] = None,
 ) -> Dict[int, np.ndarray]:
     """
     Predicted gain curves G_s(n), n = 0..max_rounds, for every jump point:
-        G_s(n) = mean_k kappa_s(v_k) * (1 - rho_s(v_k)^n)
-    Units are 'average fraction of a component repaired', not LPIPS, but greedy allocation
-    only compares marginal gains across jump points, so a common scale is all it needs.
+        G_s(n) = sum_k w_k kappa_s(v_k) (1 - rho_s(v_k)^n) / sum_k w_k
+    v_k: prior variance of component k (e.g. dct_variance_spectrum of the val faces).
+    w_k: how much component k needs repair. None = equal weights (mask-agnostic). With
+         w_k = error energy of the R=0 fill (error_weights), G_s(n) is the fraction of the
+         R=0 error energy that n rounds at s can repair, which makes the model mask-aware.
+    Greedy allocation only compares marginal gains across jump points, so the common
+    scale (not LPIPS units) is all it needs.
     """
     v = np.asarray(variances, dtype=np.float64)
+    w = np.ones_like(v) if weights is None else np.asarray(weights, dtype=np.float64)
+    if w.shape != v.shape:
+        raise ValueError(f"weights shape {w.shape} != variances shape {v.shape}")
+    w = w / w.sum()
     ns = np.arange(max_rounds + 1)
     table = {}
     for s in jump_points:
         k = kappa(v, s)[None, :]
         r = rho(v, s)[None, :]
-        table[s] = (k * (1.0 - r ** ns[:, None])).mean(axis=1)
+        table[s] = ((k * (1.0 - r ** ns[:, None])) * w[None, :]).sum(axis=1)
     return table
+
+
+def error_weights(errors: np.ndarray) -> np.ndarray:
+    """
+    Per-component repair weights from fill errors: mean over images and channels of
+    |DCT(x_hat - x0)_k|^2. errors: (N, C, H, W) = R=0 output minus ground truth (zero
+    outside the hole, since known pixels are pasted back). Returns H*W weights (flat,
+    same order as dct_variance_spectrum).
+    """
+    errors = np.asarray(errors, dtype=np.float64)
+    _, _, h, w = errors.shape
+    dh, dw = dct_matrix(h), dct_matrix(w)
+    coeffs = np.einsum("ah,nchw,bw->ncab", dh, errors, dw, optimize=True)
+    return (coeffs ** 2).mean(axis=(0, 1)).ravel()
 
 
 if __name__ == "__main__":
