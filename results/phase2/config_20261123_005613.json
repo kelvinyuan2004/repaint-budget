@@ -1,0 +1,209 @@
+{
+  "started": "2026-11-23T00:56:13",
+  "argv": [
+    "scripts/compare_allocations.py",
+    "--masks",
+    "thick",
+    "thin",
+    "genhalf"
+  ],
+  "args": {
+    "masks": [
+      "thick",
+      "thin",
+      "genhalf"
+    ],
+    "budgets": [
+      9,
+      36
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "rules": [
+      "uniform",
+      "late_start",
+      "proportional",
+      "exact",
+      "theory",
+      "none",
+      "ddnm"
+    ],
+    "late_start": [],
+    "profile_csv": "/mnt/c/Users/kelvin/Documents/ECE285/repaint-budget/results/jump_profile/jump_profile.csv",
+    "metric": "lpips",
+    "theory_dir": "/mnt/c/Users/kelvin/Documents/ECE285/repaint-budget/results/theory",
+    "split": "test",
+    "max_samples": null,
+    "batch_size": 4,
+    "save_images": 100000,
+    "max_hours": null,
+    "cudnn_benchmark": false,
+    "ms_per_nfe": 128.0,
+    "out": "/mnt/c/Users/kelvin/Documents/ECE285/repaint-budget/results/phase2",
+    "dry_run": false
+  },
+  "git_commit": "94b488f1e6dd50b0f27ec27f2e67c0f08040c73e",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "configs": {
+    "thick": {
+      "uniform_R9": {
+        "rule": "uniform",
+        "R": 9,
+        "alloc": "1-1-1-1-1-1-1-1-1"
+      },
+      "proportional_R9": {
+        "rule": "proportional",
+        "R": 9,
+        "alloc": "0-1-1-1-2-1-2-1-0"
+      },
+      "exact_R9": {
+        "rule": "exact",
+        "R": 9,
+        "alloc": "0-0-0-0-2-2-3-2-0"
+      },
+      "uniform_R36": {
+        "rule": "uniform",
+        "R": 36,
+        "alloc": "4-4-4-4-4-4-4-4-4"
+      },
+      "proportional_R36": {
+        "rule": "proportional",
+        "R": 36,
+        "alloc": "0-3-3-4-7-7-7-3-2"
+      },
+      "exact_R36": {
+        "rule": "exact",
+        "R": 36,
+        "alloc": "0-1-2-8-8-5-8-4-0"
+      },
+      "none": {
+        "rule": "none",
+        "R": 0,
+        "alloc": "0-0-0-0-0-0-0-0-0"
+      },
+      "ddnm": {
+        "rule": "ddnm",
+        "R": 0,
+        "alloc": "0-0-0-0-0-0-0-0-0"
+      },
+      "theory_R9": {
+        "rule": "theory",
+        "R": 9,
+        "alloc": "1-0-0-0-1-2-2-2-1"
+      },
+      "theory_R36": {
+        "rule": "theory",
+        "R": 36,
+        "alloc": "2-3-4-5-6-6-5-3-2"
+      }
+    },
+    "thin": {
+      "uniform_R9": {
+        "rule": "uniform",
+        "R": 9,
+        "alloc": "1-1-1-1-1-1-1-1-1"
+      },
+      "proportional_R9": {
+        "rule": "proportional",
+        "R": 9,
+        "alloc": "1-1-2-2-1-1-1-0-0"
+      },
+      "exact_R9": {
+        "rule": "exact",
+        "R": 9,
+        "alloc": "1-0-0-2-4-2-0-0-0"
+      },
+      "uniform_R36": {
+        "rule": "uniform",
+        "R": 36,
+        "alloc": "4-4-4-4-4-4-4-4-4"
+      },
+      "proportional_R36": {
+        "rule": "proportional",
+        "R": 36,
+        "alloc": "5-5-6-6-6-5-3-0-0"
+      },
+      "exact_R36": {
+        "rule": "exact",
+        "R": 36,
+        "alloc": "8-4-8-4-4-4-2-2-0"
+      },
+      "none": {
+        "rule": "none",
+        "R": 0,
+        "alloc": "0-0-0-0-0-0-0-0-0"
+      },
+      "ddnm": {
+        "rule": "ddnm",
+        "R": 0,
+        "alloc": "0-0-0-0-0-0-0-0-0"
+      },
+      "theory_R9": {
+        "rule": "theory",
+        "R": 9,
+        "alloc": "2-2-1-1-1-1-1-0-0"
+      },
+      "theory_R36": {
+        "rule": "theory",
+        "R": 36,
+        "alloc": "6-6-6-5-4-3-3-2-1"
+      }
+    },
+    "genhalf": {
+      "uniform_R9": {
+        "rule": "uniform",
+        "R": 9,
+        "alloc": "1-1-1-1-1-1-1-1-1"
+      },
+      "proportional_R9": {
+        "rule": "proportional",
+        "R": 9,
+        "alloc": "0-0-0-0-1-2-3-2-1"
+      },
+      "exact_R9": {
+        "rule": "exact",
+        "R": 9,
+        "alloc": "0-0-0-0-0-2-3-0-4"
+      },
+      "theory_R9": {
+        "rule": "theory",
+        "R": 9,
+        "alloc": "0-0-0-0-1-2-3-2-1"
+      },
+      "uniform_R36": {
+        "rule": "uniform",
+        "R": 36,
+        "alloc": "4-4-4-4-4-4-4-4-4"
+      },
+      "proportional_R36": {
+        "rule": "proportional",
+        "R": 36,
+        "alloc": "0-0-0-1-4-7-12-9-3"
+      },
+      "exact_R36": {
+        "rule": "exact",
+        "R": 36,
+        "alloc": "0-0-0-0-8-8-8-8-4"
+      },
+      "theory_R36": {
+        "rule": "theory",
+        "R": 36,
+        "alloc": "1-1-2-4-5-8-7-5-3"
+      },
+      "none": {
+        "rule": "none",
+        "R": 0,
+        "alloc": "0-0-0-0-0-0-0-0-0"
+      },
+      "ddnm": {
+        "rule": "ddnm",
+        "R": 0,
+        "alloc": "0-0-0-0-0-0-0-0-0"
+      }
+    }
+  }
+}
