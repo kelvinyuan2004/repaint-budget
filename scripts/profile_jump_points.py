@@ -6,6 +6,9 @@ on its own, plus the additivity check.
 Runs, for every (seed, mask type):
   grid        R=0 reference + n in {1, 2, 4, 8} rounds at a single jump point  (37 allocations)
   additivity  20 random multi-point allocations with n_i in {0, 1, 2, 4}        (20 allocations)
+  latestart   late-start baseline tuning: for each R in --Rs and start_s in --starts, R rounds
+              spread evenly over jump points s <= start_s (18 allocations by default).
+              Opt-in only (--include latestart); use its own --out, e.g. results/late_start.
 on the validation split, and appends one CSV row per image after every batch.
 
 Built to run unattended:
@@ -50,7 +53,8 @@ METRIC_KEYS = ["lpips", "lpips_masked", "psnr_masked", "psnr_full", "ssim", "mas
 FIELDS = ["phase", "mask_type", "seed", "alloc", "label", "R", "nfe", "name", "mask_name",
           "missing_ratio", "image_seed", *METRIC_KEYS, "sec_per_image", "batch_size",
           "peak_vram_gb", "timestamp"]
-PHASE_ORDER = ("grid", "additivity")
+PHASE_ORDER = ("grid", "additivity", "latestart")
+DEFAULT_PHASES = ["grid", "additivity"]  # latestart is opt-in
 
 
 def image_seed(run_seed: int, name: str) -> int:
@@ -66,6 +70,9 @@ def build_runs(args) -> List[Tuple[str, str, Tuple[int, ...]]]:
     if "additivity" in args.include:
         rand = A.random_allocations(k=args.n_random, seed=args.random_seed)
         runs += [("additivity", f"rand{i:02d}", alloc) for i, alloc in enumerate(rand)]
+    if "latestart" in args.include:
+        runs += [("latestart", f"ls_R{R}_s{s:02d}", A.late_start(R, s))
+                 for R in args.Rs for s in args.starts]
     return runs
 
 
@@ -125,10 +132,13 @@ def parse_args(argv=None):
     p.add_argument("--masks", nargs="+", default=["thick", "thin", "genhalf", "ex64"],
                    help="mask types, in priority order")
     p.add_argument("--seeds", nargs="+", type=int, default=[0], help="run seeds")
-    p.add_argument("--include", nargs="+", default=list(PHASE_ORDER), choices=PHASE_ORDER)
+    p.add_argument("--include", nargs="+", default=DEFAULT_PHASES, choices=PHASE_ORDER)
     p.add_argument("--ns", nargs="+", type=int, default=[1, 2, 4, 8], help="rounds per jump point")
     p.add_argument("--n-random", type=int, default=20, help="random allocations for additivity")
     p.add_argument("--random-seed", type=int, default=0, help="seed for drawing those allocations")
+    p.add_argument("--Rs", nargs="+", type=int, default=[9, 36], help="latestart: total rounds R")
+    p.add_argument("--starts", nargs="+", type=int, default=list(A.JUMP_POINTS),
+                   help="latestart: start_s values (jump points; 40 = uniform)")
     p.add_argument("--max-samples", type=int, default=None, help="limit val images (default: all 50)")
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--save-images", type=int, default=4,
