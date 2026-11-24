@@ -49,6 +49,11 @@
       "rule": "theory",
       "R": 36,
       "alloc": "2-3-4-5-6-6-5-3-2"
+    },
+    "late_start_R36_s35": {
+      "rule": "late_start",
+      "R": 36,
+      "alloc": "5-5-5-5-4-4-4-4-0"
     }
   },
   "thin": {
@@ -101,6 +106,16 @@
       "rule": "theory",
       "R": 36,
       "alloc": "6-6-6-5-4-3-3-2-1"
+    },
+    "late_start_R9_s35": {
+      "rule": "late_start",
+      "R": 9,
+      "alloc": "2-1-1-1-1-1-1-1-0"
+    },
+    "late_start_R36_s25": {
+      "rule": "late_start",
+      "R": 36,
+      "alloc": "6-6-6-6-6-6-0-0-0"
     }
   },
   "genhalf": {

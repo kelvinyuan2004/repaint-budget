@@ -1469,3 +1469,1056 @@
 [11-23 00:56:30] seed 0 | thin | theory_R36 [6-6-6-5-4-3-3-2-1] | NFE 230 | 44 images
 [11-23 00:57:00] Interrupted; everything up to the last finished batch is saved. Rerun to resume.
 [11-23 00:57:00] Session done: 0 image-runs in 1 min, 0 errors.
+[11-23 01:00:05] Allocations frozen in results/phase2/allocations.json (delete it to recompute)
+[11-23 01:00:05]   thick    uniform_R9             1-1-1-1-1-1-1-1-1  NFE 95
+[11-23 01:00:05]   thick    proportional_R9        0-1-1-1-2-1-2-1-0  NFE 95
+[11-23 01:00:05]   thick    exact_R9               0-0-0-0-2-2-3-2-0  NFE 95
+[11-23 01:00:05]   thick    uniform_R36            4-4-4-4-4-4-4-4-4  NFE 230
+[11-23 01:00:05]   thick    proportional_R36       0-3-3-4-7-7-7-3-2  NFE 230
+[11-23 01:00:05]   thick    exact_R36              0-1-2-8-8-5-8-4-0  NFE 230
+[11-23 01:00:05]   thick    none                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 01:00:05]   thick    ddnm                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 01:00:05]   thick    theory_R9              1-0-0-0-1-2-2-2-1  NFE 95
+[11-23 01:00:05]   thick    theory_R36             2-3-4-5-6-6-5-3-2  NFE 230
+[11-23 01:00:05]   thick    late_start_R36_s35     5-5-5-5-4-4-4-4-0  NFE 230
+[11-23 01:00:05]   thin     uniform_R9             1-1-1-1-1-1-1-1-1  NFE 95
+[11-23 01:00:05]   thin     proportional_R9        1-1-2-2-1-1-1-0-0  NFE 95
+[11-23 01:00:05]   thin     exact_R9               1-0-0-2-4-2-0-0-0  NFE 95
+[11-23 01:00:05]   thin     uniform_R36            4-4-4-4-4-4-4-4-4  NFE 230
+[11-23 01:00:05]   thin     proportional_R36       5-5-6-6-6-5-3-0-0  NFE 230
+[11-23 01:00:05]   thin     exact_R36              8-4-8-4-4-4-2-2-0  NFE 230
+[11-23 01:00:05]   thin     none                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 01:00:05]   thin     ddnm                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 01:00:05]   thin     theory_R9              2-2-1-1-1-1-1-0-0  NFE 95
+[11-23 01:00:05]   thin     theory_R36             6-6-6-5-4-3-3-2-1  NFE 230
+[11-23 01:00:05]   thin     late_start_R9_s35      2-1-1-1-1-1-1-1-0  NFE 95
+[11-23 01:00:05]   thin     late_start_R36_s25     6-6-6-6-6-6-0-0-0  NFE 230
+[11-23 01:00:05]   genhalf  uniform_R9             1-1-1-1-1-1-1-1-1  NFE 95
+[11-23 01:00:05]   genhalf  proportional_R9        0-0-0-0-1-2-3-2-1  NFE 95
+[11-23 01:00:05]   genhalf  exact_R9               0-0-0-0-0-2-3-0-4  NFE 95
+[11-23 01:00:05]   genhalf  theory_R9              0-0-0-0-1-2-3-2-1  NFE 95
+[11-23 01:00:05]   genhalf  uniform_R36            4-4-4-4-4-4-4-4-4  NFE 230
+[11-23 01:00:05]   genhalf  proportional_R36       0-0-0-1-4-7-12-9-3  NFE 230
+[11-23 01:00:05]   genhalf  exact_R36              0-0-0-0-8-8-8-8-4  NFE 230
+[11-23 01:00:05]   genhalf  theory_R36             1-1-2-4-5-8-7-5-3  NFE 230
+[11-23 01:00:05]   genhalf  none                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 01:00:05]   genhalf  ddnm                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 01:00:05] Phase 2 on test: 3 masks x 3 seeds, 100 images; pending 4744 image-runs, 726,620 NFE ~ 25.8 h at 128 ms/NFE
+[11-23 01:00:21] Model loaded. Writing to results/phase2/phase2.csv
+[11-23 01:00:21] seed 0 | thick | late_start_R36_s35 [5-5-5-5-4-4-4-4-0] | NFE 230 | 100 images
+[11-23 01:04:11]     4/4744 | batch LPIPS 0.0442 | 250 ms/NFE/img | elapsed 4 min | ETA 50.4 h
+[11-23 01:08:13]     8/4744 | batch LPIPS 0.0450 | 257 ms/NFE/img | elapsed 8 min | ETA 51.7 h
+[11-23 01:12:21]     12/4744 | batch LPIPS 0.0826 | 261 ms/NFE/img | elapsed 12 min | ETA 52.5 h
+[11-23 01:16:32]     16/4744 | batch LPIPS 0.0941 | 264 ms/NFE/img | elapsed 16 min | ETA 53.0 h
+[11-23 01:20:42]     20/4744 | batch LPIPS 0.0484 | 265 ms/NFE/img | elapsed 20 min | ETA 53.2 h
+[11-23 01:24:51]     24/4744 | batch LPIPS 0.0551 | 266 ms/NFE/img | elapsed 25 min | ETA 53.4 h
+[11-23 01:28:53]     28/4744 | batch LPIPS 0.0703 | 266 ms/NFE/img | elapsed 29 min | ETA 53.2 h
+[11-23 01:32:55]     32/4744 | batch LPIPS 0.0378 | 266 ms/NFE/img | elapsed 33 min | ETA 53.1 h
+[11-23 01:37:03]     36/4744 | batch LPIPS 0.0686 | 266 ms/NFE/img | elapsed 37 min | ETA 53.1 h
+[11-23 01:41:02]     40/4744 | batch LPIPS 0.0754 | 265 ms/NFE/img | elapsed 41 min | ETA 52.9 h
+[11-23 01:43:30]     44/4744 | batch LPIPS 0.0697 | 256 ms/NFE/img | elapsed 43 min | ETA 50.9 h
+[11-23 01:45:58]     48/4744 | batch LPIPS 0.0436 | 248 ms/NFE/img | elapsed 46 min | ETA 49.3 h
+[11-23 01:48:28]     52/4744 | batch LPIPS 0.0628 | 241 ms/NFE/img | elapsed 48 min | ETA 47.9 h
+[11-23 01:51:00]     56/4744 | batch LPIPS 0.0944 | 236 ms/NFE/img | elapsed 51 min | ETA 46.8 h
+[11-23 01:53:33]     60/4744 | batch LPIPS 0.0975 | 231 ms/NFE/img | elapsed 53 min | ETA 45.8 h
+[11-23 01:56:05]     64/4744 | batch LPIPS 0.0478 | 227 ms/NFE/img | elapsed 56 min | ETA 44.9 h
+[11-23 01:58:34]     68/4744 | batch LPIPS 0.0650 | 223 ms/NFE/img | elapsed 58 min | ETA 44.1 h
+[11-23 02:01:04]     72/4744 | batch LPIPS 0.0833 | 220 ms/NFE/img | elapsed 1.0 h | ETA 43.4 h
+[11-23 02:03:36]     76/4744 | batch LPIPS 0.0849 | 217 ms/NFE/img | elapsed 1.1 h | ETA 42.8 h
+[11-23 02:06:12]     80/4744 | batch LPIPS 0.0543 | 215 ms/NFE/img | elapsed 1.1 h | ETA 42.2 h
+[11-23 02:08:47]     84/4744 | batch LPIPS 0.0831 | 213 ms/NFE/img | elapsed 1.1 h | ETA 41.8 h
+[11-23 02:11:22]     88/4744 | batch LPIPS 0.0860 | 211 ms/NFE/img | elapsed 1.2 h | ETA 41.3 h
+[11-23 02:14:01]     92/4744 | batch LPIPS 0.0958 | 209 ms/NFE/img | elapsed 1.2 h | ETA 40.9 h
+[11-23 02:16:34]     96/4744 | batch LPIPS 0.0813 | 207 ms/NFE/img | elapsed 1.3 h | ETA 40.5 h
+[11-23 02:19:06]     100/4744 | batch LPIPS 0.0909 | 205 ms/NFE/img | elapsed 1.3 h | ETA 40.2 h
+[11-23 02:19:06] seed 0 | thin | theory_R36 [6-6-6-5-4-3-3-2-1] | NFE 230 | 44 images
+[11-23 02:21:22]     104/4744 | batch LPIPS 0.0397 | 203 ms/NFE/img | elapsed 1.4 h | ETA 39.7 h
+[11-23 02:23:27]     108/4744 | batch LPIPS 0.0454 | 201 ms/NFE/img | elapsed 1.4 h | ETA 39.1 h
+[11-23 02:25:30]     112/4744 | batch LPIPS 0.0433 | 198 ms/NFE/img | elapsed 1.4 h | ETA 38.6 h
+[11-23 02:27:32]     116/4744 | batch LPIPS 0.0435 | 196 ms/NFE/img | elapsed 1.5 h | ETA 38.1 h
+[11-23 02:29:34]     120/4744 | batch LPIPS 0.0241 | 194 ms/NFE/img | elapsed 1.5 h | ETA 37.7 h
+[11-23 02:31:39]     124/4744 | batch LPIPS 0.0472 | 192 ms/NFE/img | elapsed 1.5 h | ETA 37.2 h
+[11-23 02:33:43]     128/4744 | batch LPIPS 0.0284 | 190 ms/NFE/img | elapsed 1.6 h | ETA 36.9 h
+[11-23 02:35:45]     132/4744 | batch LPIPS 0.0442 | 189 ms/NFE/img | elapsed 1.6 h | ETA 36.5 h
+[11-23 02:37:47]     136/4744 | batch LPIPS 0.0421 | 187 ms/NFE/img | elapsed 1.6 h | ETA 36.1 h
+[11-23 02:39:48]     140/4744 | batch LPIPS 0.0323 | 185 ms/NFE/img | elapsed 1.7 h | ETA 35.7 h
+[11-23 02:41:50]     144/4744 | batch LPIPS 0.0255 | 184 ms/NFE/img | elapsed 1.7 h | ETA 35.4 h
+[11-23 02:41:50] seed 0 | thin | late_start_R9_s35 [2-1-1-1-1-1-1-1-0] | NFE 95 | 100 images
+[11-23 02:42:40]     148/4744 | batch LPIPS 0.0325 | 183 ms/NFE/img | elapsed 1.7 h | ETA 35.3 h
+[11-23 02:43:31]     152/4744 | batch LPIPS 0.0356 | 183 ms/NFE/img | elapsed 1.7 h | ETA 35.2 h
+[11-23 02:44:22]     156/4744 | batch LPIPS 0.0422 | 182 ms/NFE/img | elapsed 1.7 h | ETA 35.0 h
+[11-23 02:45:12]     160/4744 | batch LPIPS 0.0520 | 182 ms/NFE/img | elapsed 1.7 h | ETA 34.9 h
+[11-23 02:46:03]     164/4744 | batch LPIPS 0.0580 | 181 ms/NFE/img | elapsed 1.8 h | ETA 34.8 h
+[11-23 02:46:54]     168/4744 | batch LPIPS 0.0396 | 181 ms/NFE/img | elapsed 1.8 h | ETA 34.7 h
+[11-23 02:47:45]     172/4744 | batch LPIPS 0.0548 | 180 ms/NFE/img | elapsed 1.8 h | ETA 34.6 h
+[11-23 02:48:35]     176/4744 | batch LPIPS 0.0547 | 180 ms/NFE/img | elapsed 1.8 h | ETA 34.4 h
+[11-23 02:49:25]     180/4744 | batch LPIPS 0.0320 | 179 ms/NFE/img | elapsed 1.8 h | ETA 34.3 h
+[11-23 02:50:16]     184/4744 | batch LPIPS 0.0462 | 179 ms/NFE/img | elapsed 1.8 h | ETA 34.2 h
+[11-23 02:51:06]     188/4744 | batch LPIPS 0.0285 | 178 ms/NFE/img | elapsed 1.8 h | ETA 34.1 h
+[11-23 02:51:58]     192/4744 | batch LPIPS 0.0741 | 178 ms/NFE/img | elapsed 1.9 h | ETA 34.0 h
+[11-23 02:52:50]     196/4744 | batch LPIPS 0.0501 | 177 ms/NFE/img | elapsed 1.9 h | ETA 33.9 h
+[11-23 02:53:40]     200/4744 | batch LPIPS 0.0379 | 177 ms/NFE/img | elapsed 1.9 h | ETA 33.8 h
+[11-23 02:54:36]     204/4744 | batch LPIPS 0.0472 | 177 ms/NFE/img | elapsed 1.9 h | ETA 33.7 h
+[11-23 02:55:27]     208/4744 | batch LPIPS 0.0476 | 176 ms/NFE/img | elapsed 1.9 h | ETA 33.6 h
+[11-23 02:56:20]     212/4744 | batch LPIPS 0.0567 | 176 ms/NFE/img | elapsed 1.9 h | ETA 33.6 h
+[11-23 02:57:10]     216/4744 | batch LPIPS 0.0516 | 175 ms/NFE/img | elapsed 1.9 h | ETA 33.5 h
+[11-23 02:58:00]     220/4744 | batch LPIPS 0.0339 | 175 ms/NFE/img | elapsed 2.0 h | ETA 33.4 h
+[11-23 02:58:51]     224/4744 | batch LPIPS 0.0587 | 175 ms/NFE/img | elapsed 2.0 h | ETA 33.3 h
+[11-23 02:59:41]     228/4744 | batch LPIPS 0.0367 | 174 ms/NFE/img | elapsed 2.0 h | ETA 33.2 h
+[11-23 03:00:31]     232/4744 | batch LPIPS 0.0565 | 174 ms/NFE/img | elapsed 2.0 h | ETA 33.1 h
+[11-23 03:01:21]     236/4744 | batch LPIPS 0.0503 | 173 ms/NFE/img | elapsed 2.0 h | ETA 33.0 h
+[11-23 03:02:11]     240/4744 | batch LPIPS 0.0384 | 173 ms/NFE/img | elapsed 2.0 h | ETA 32.9 h
+[11-23 03:03:01]     244/4744 | batch LPIPS 0.0368 | 173 ms/NFE/img | elapsed 2.0 h | ETA 32.8 h
+[11-23 03:03:01] seed 0 | thin | late_start_R36_s25 [6-6-6-6-6-6-0-0-0] | NFE 230 | 100 images
+[11-23 03:05:03]     248/4744 | batch LPIPS 0.0311 | 172 ms/NFE/img | elapsed 2.1 h | ETA 32.6 h
+[11-23 03:07:04]     252/4744 | batch LPIPS 0.0282 | 171 ms/NFE/img | elapsed 2.1 h | ETA 32.4 h
+[11-23 03:09:05]     256/4744 | batch LPIPS 0.0335 | 170 ms/NFE/img | elapsed 2.1 h | ETA 32.2 h
+[11-23 03:11:08]     260/4744 | batch LPIPS 0.0438 | 169 ms/NFE/img | elapsed 2.2 h | ETA 32.0 h
+[11-23 03:13:09]     264/4744 | batch LPIPS 0.0483 | 169 ms/NFE/img | elapsed 2.2 h | ETA 31.8 h
+[11-23 03:15:10]     268/4744 | batch LPIPS 0.0356 | 168 ms/NFE/img | elapsed 2.2 h | ETA 31.7 h
+[11-23 03:17:12]     272/4744 | batch LPIPS 0.0385 | 167 ms/NFE/img | elapsed 2.3 h | ETA 31.5 h
+[11-23 03:19:15]     276/4744 | batch LPIPS 0.0475 | 167 ms/NFE/img | elapsed 2.3 h | ETA 31.3 h
+[11-23 03:21:25]     280/4744 | batch LPIPS 0.0236 | 166 ms/NFE/img | elapsed 2.4 h | ETA 31.2 h
+[11-23 03:21:47] Interrupted; everything up to the last finished batch is saved. Rerun to resume.
+[11-23 03:21:47] Session done: 280 image-runs in 2.4 h, 0 errors.
+[11-23 03:22:03]   thick    uniform_R9             1-1-1-1-1-1-1-1-1  NFE 95
+[11-23 03:22:03]   thick    proportional_R9        0-1-1-1-2-1-2-1-0  NFE 95
+[11-23 03:22:03]   thick    exact_R9               0-0-0-0-2-2-3-2-0  NFE 95
+[11-23 03:22:03]   thick    uniform_R36            4-4-4-4-4-4-4-4-4  NFE 230
+[11-23 03:22:03]   thick    proportional_R36       0-3-3-4-7-7-7-3-2  NFE 230
+[11-23 03:22:03]   thick    exact_R36              0-1-2-8-8-5-8-4-0  NFE 230
+[11-23 03:22:03]   thick    none                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:22:03]   thick    ddnm                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:22:03]   thick    theory_R9              1-0-0-0-1-2-2-2-1  NFE 95
+[11-23 03:22:03]   thick    theory_R36             2-3-4-5-6-6-5-3-2  NFE 230
+[11-23 03:22:03]   thick    late_start_R36_s35     5-5-5-5-4-4-4-4-0  NFE 230
+[11-23 03:22:03]   thin     uniform_R9             1-1-1-1-1-1-1-1-1  NFE 95
+[11-23 03:22:03]   thin     proportional_R9        1-1-2-2-1-1-1-0-0  NFE 95
+[11-23 03:22:03]   thin     exact_R9               1-0-0-2-4-2-0-0-0  NFE 95
+[11-23 03:22:03]   thin     uniform_R36            4-4-4-4-4-4-4-4-4  NFE 230
+[11-23 03:22:03]   thin     proportional_R36       5-5-6-6-6-5-3-0-0  NFE 230
+[11-23 03:22:03]   thin     exact_R36              8-4-8-4-4-4-2-2-0  NFE 230
+[11-23 03:22:03]   thin     none                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:22:03]   thin     ddnm                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:22:03]   thin     theory_R9              2-2-1-1-1-1-1-0-0  NFE 95
+[11-23 03:22:03]   thin     theory_R36             6-6-6-5-4-3-3-2-1  NFE 230
+[11-23 03:22:03]   thin     late_start_R9_s35      2-1-1-1-1-1-1-1-0  NFE 95
+[11-23 03:22:03]   thin     late_start_R36_s25     6-6-6-6-6-6-0-0-0  NFE 230
+[11-23 03:22:03]   genhalf  uniform_R9             1-1-1-1-1-1-1-1-1  NFE 95
+[11-23 03:22:03]   genhalf  proportional_R9        0-0-0-0-1-2-3-2-1  NFE 95
+[11-23 03:22:03]   genhalf  exact_R9               0-0-0-0-0-2-3-0-4  NFE 95
+[11-23 03:22:03]   genhalf  theory_R9              0-0-0-0-1-2-3-2-1  NFE 95
+[11-23 03:22:03]   genhalf  uniform_R36            4-4-4-4-4-4-4-4-4  NFE 230
+[11-23 03:22:03]   genhalf  proportional_R36       0-0-0-1-4-7-12-9-3  NFE 230
+[11-23 03:22:03]   genhalf  exact_R36              0-0-0-0-8-8-8-8-4  NFE 230
+[11-23 03:22:03]   genhalf  theory_R36             1-1-2-4-5-8-7-5-3  NFE 230
+[11-23 03:22:03]   genhalf  none                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:22:03]   genhalf  ddnm                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:22:03] Phase 2 on test: 3 masks x 3 seeds, 100 images; pending 4464 image-runs, 675,720 NFE ~ 24.0 h at 128 ms/NFE
+[11-23 03:22:20] Model loaded. Writing to results/phase2/phase2.csv
+[11-23 03:22:20] seed 0 | thin | late_start_R36_s25 [6-6-6-6-6-6-0-0-0] | NFE 230 | 64 images
+[11-23 03:24:25]     4/4464 | batch LPIPS 0.0357 | 136 ms/NFE/img | elapsed 2 min | ETA 25.4 h
+[11-23 03:25:31] Interrupted; everything up to the last finished batch is saved. Rerun to resume.
+[11-23 03:25:31] Session done: 4 image-runs in 3 min, 0 errors.
+[11-23 03:27:57]   thick    uniform_R9             1-1-1-1-1-1-1-1-1  NFE 95
+[11-23 03:27:57]   thick    proportional_R9        0-1-1-1-2-1-2-1-0  NFE 95
+[11-23 03:27:57]   thick    exact_R9               0-0-0-0-2-2-3-2-0  NFE 95
+[11-23 03:27:57]   thick    uniform_R36            4-4-4-4-4-4-4-4-4  NFE 230
+[11-23 03:27:57]   thick    proportional_R36       0-3-3-4-7-7-7-3-2  NFE 230
+[11-23 03:27:57]   thick    exact_R36              0-1-2-8-8-5-8-4-0  NFE 230
+[11-23 03:27:57]   thick    none                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:27:57]   thick    ddnm                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:27:57]   thick    theory_R9              1-0-0-0-1-2-2-2-1  NFE 95
+[11-23 03:27:57]   thick    theory_R36             2-3-4-5-6-6-5-3-2  NFE 230
+[11-23 03:27:57]   thick    late_start_R36_s35     5-5-5-5-4-4-4-4-0  NFE 230
+[11-23 03:27:57]   thin     uniform_R9             1-1-1-1-1-1-1-1-1  NFE 95
+[11-23 03:27:57]   thin     proportional_R9        1-1-2-2-1-1-1-0-0  NFE 95
+[11-23 03:27:57]   thin     exact_R9               1-0-0-2-4-2-0-0-0  NFE 95
+[11-23 03:27:57]   thin     uniform_R36            4-4-4-4-4-4-4-4-4  NFE 230
+[11-23 03:27:57]   thin     proportional_R36       5-5-6-6-6-5-3-0-0  NFE 230
+[11-23 03:27:57]   thin     exact_R36              8-4-8-4-4-4-2-2-0  NFE 230
+[11-23 03:27:57]   thin     none                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:27:57]   thin     ddnm                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:27:57]   thin     theory_R9              2-2-1-1-1-1-1-0-0  NFE 95
+[11-23 03:27:57]   thin     theory_R36             6-6-6-5-4-3-3-2-1  NFE 230
+[11-23 03:27:57]   thin     late_start_R9_s35      2-1-1-1-1-1-1-1-0  NFE 95
+[11-23 03:27:57]   thin     late_start_R36_s25     6-6-6-6-6-6-0-0-0  NFE 230
+[11-23 03:27:57]   genhalf  uniform_R9             1-1-1-1-1-1-1-1-1  NFE 95
+[11-23 03:27:57]   genhalf  proportional_R9        0-0-0-0-1-2-3-2-1  NFE 95
+[11-23 03:27:57]   genhalf  exact_R9               0-0-0-0-0-2-3-0-4  NFE 95
+[11-23 03:27:57]   genhalf  theory_R9              0-0-0-0-1-2-3-2-1  NFE 95
+[11-23 03:27:57]   genhalf  uniform_R36            4-4-4-4-4-4-4-4-4  NFE 230
+[11-23 03:27:57]   genhalf  proportional_R36       0-0-0-1-4-7-12-9-3  NFE 230
+[11-23 03:27:57]   genhalf  exact_R36              0-0-0-0-8-8-8-8-4  NFE 230
+[11-23 03:27:57]   genhalf  theory_R36             1-1-2-4-5-8-7-5-3  NFE 230
+[11-23 03:27:57]   genhalf  none                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:27:57]   genhalf  ddnm                   0-0-0-0-0-0-0-0-0  NFE 50
+[11-23 03:27:57] Phase 2 on test: 3 masks x 3 seeds, 100 images; pending 4460 image-runs, 674,800 NFE ~ 24.0 h at 128 ms/NFE
+[11-23 03:28:13] Model loaded. Writing to results/phase2/phase2.csv
+[11-23 03:28:13] seed 0 | thin | late_start_R36_s25 [6-6-6-6-6-6-0-0-0] | NFE 230 | 60 images
+[11-23 03:30:09]     4/4460 | batch LPIPS 0.0257 | 127 ms/NFE/img | elapsed 2 min | ETA 23.8 h
+[11-23 03:32:07]     8/4460 | batch LPIPS 0.0631 | 127 ms/NFE/img | elapsed 4 min | ETA 23.8 h
+[11-23 03:34:04]     12/4460 | batch LPIPS 0.0397 | 127 ms/NFE/img | elapsed 6 min | ETA 23.8 h
+[11-23 03:36:01]     16/4460 | batch LPIPS 0.0314 | 127 ms/NFE/img | elapsed 8 min | ETA 23.7 h
+[11-23 03:37:58]     20/4460 | batch LPIPS 0.0395 | 127 ms/NFE/img | elapsed 10 min | ETA 23.7 h
+[11-23 03:39:55]     24/4460 | batch LPIPS 0.0454 | 127 ms/NFE/img | elapsed 12 min | ETA 23.7 h
+[11-23 03:41:59]     28/4460 | batch LPIPS 0.0434 | 128 ms/NFE/img | elapsed 14 min | ETA 23.8 h
+[11-23 03:44:08]     32/4460 | batch LPIPS 0.0441 | 130 ms/NFE/img | elapsed 16 min | ETA 24.1 h
+[11-23 03:46:09]     36/4460 | batch LPIPS 0.0249 | 130 ms/NFE/img | elapsed 18 min | ETA 24.1 h
+[11-23 03:48:09]     40/4460 | batch LPIPS 0.0461 | 130 ms/NFE/img | elapsed 20 min | ETA 24.0 h
+[11-23 03:50:10]     44/4460 | batch LPIPS 0.0295 | 130 ms/NFE/img | elapsed 22 min | ETA 24.0 h
+[11-23 03:52:07]     48/4460 | batch LPIPS 0.0446 | 130 ms/NFE/img | elapsed 24 min | ETA 24.0 h
+[11-23 03:54:06]     52/4460 | batch LPIPS 0.0402 | 130 ms/NFE/img | elapsed 26 min | ETA 23.9 h
+[11-23 03:56:03]     56/4460 | batch LPIPS 0.0324 | 130 ms/NFE/img | elapsed 28 min | ETA 23.8 h
+[11-23 03:58:01]     60/4460 | batch LPIPS 0.0262 | 130 ms/NFE/img | elapsed 30 min | ETA 23.8 h
+[11-23 03:58:01] seed 0 | genhalf | uniform_R9 [1-1-1-1-1-1-1-1-1] | NFE 95 | 100 images
+[11-23 03:58:50]     64/4460 | batch LPIPS 0.1916 | 130 ms/NFE/img | elapsed 31 min | ETA 23.8 h
+[11-23 03:59:39]     68/4460 | batch LPIPS 0.1494 | 130 ms/NFE/img | elapsed 31 min | ETA 23.8 h
+[11-23 04:00:28]     72/4460 | batch LPIPS 0.2027 | 130 ms/NFE/img | elapsed 32 min | ETA 23.7 h
+[11-23 04:01:16]     76/4460 | batch LPIPS 0.2393 | 129 ms/NFE/img | elapsed 33 min | ETA 23.7 h
+[11-23 04:02:05]     80/4460 | batch LPIPS 0.2142 | 129 ms/NFE/img | elapsed 34 min | ETA 23.7 h
+[11-23 04:02:54]     84/4460 | batch LPIPS 0.1952 | 129 ms/NFE/img | elapsed 35 min | ETA 23.7 h
+[11-23 04:03:43]     88/4460 | batch LPIPS 0.1979 | 129 ms/NFE/img | elapsed 36 min | ETA 23.7 h
+[11-23 04:04:31]     92/4460 | batch LPIPS 0.2081 | 129 ms/NFE/img | elapsed 36 min | ETA 23.6 h
+[11-23 04:05:20]     96/4460 | batch LPIPS 0.2015 | 129 ms/NFE/img | elapsed 37 min | ETA 23.6 h
+[11-23 04:06:09]     100/4460 | batch LPIPS 0.1942 | 129 ms/NFE/img | elapsed 38 min | ETA 23.6 h
+[11-23 04:06:57]     104/4460 | batch LPIPS 0.1708 | 129 ms/NFE/img | elapsed 39 min | ETA 23.6 h
+[11-23 04:07:46]     108/4460 | batch LPIPS 0.2021 | 129 ms/NFE/img | elapsed 40 min | ETA 23.6 h
+[11-23 04:08:35]     112/4460 | batch LPIPS 0.2167 | 129 ms/NFE/img | elapsed 40 min | ETA 23.6 h
+[11-23 04:09:23]     116/4460 | batch LPIPS 0.1923 | 129 ms/NFE/img | elapsed 41 min | ETA 23.5 h
+[11-23 04:10:12]     120/4460 | batch LPIPS 0.2360 | 129 ms/NFE/img | elapsed 42 min | ETA 23.5 h
+[11-23 04:11:01]     124/4460 | batch LPIPS 0.2511 | 129 ms/NFE/img | elapsed 43 min | ETA 23.5 h
+[11-23 04:11:50]     128/4460 | batch LPIPS 0.2056 | 129 ms/NFE/img | elapsed 44 min | ETA 23.5 h
+[11-23 04:12:38]     132/4460 | batch LPIPS 0.2206 | 129 ms/NFE/img | elapsed 44 min | ETA 23.5 h
+[11-23 04:13:27]     136/4460 | batch LPIPS 0.2092 | 129 ms/NFE/img | elapsed 45 min | ETA 23.5 h
+[11-23 04:14:16]     140/4460 | batch LPIPS 0.2073 | 129 ms/NFE/img | elapsed 46 min | ETA 23.4 h
+[11-23 04:15:04]     144/4460 | batch LPIPS 0.2148 | 129 ms/NFE/img | elapsed 47 min | ETA 23.4 h
+[11-23 04:15:53]     148/4460 | batch LPIPS 0.1911 | 129 ms/NFE/img | elapsed 48 min | ETA 23.4 h
+[11-23 04:16:42]     152/4460 | batch LPIPS 0.2229 | 129 ms/NFE/img | elapsed 48 min | ETA 23.4 h
+[11-23 04:17:31]     156/4460 | batch LPIPS 0.2027 | 129 ms/NFE/img | elapsed 49 min | ETA 23.4 h
+[11-23 04:18:19]     160/4460 | batch LPIPS 0.1780 | 129 ms/NFE/img | elapsed 50 min | ETA 23.4 h
+[11-23 04:18:19] seed 0 | genhalf | proportional_R9 [0-0-0-0-1-2-3-2-1] | NFE 95 | 100 images
+[11-23 04:19:08]     164/4460 | batch LPIPS 0.1844 | 129 ms/NFE/img | elapsed 51 min | ETA 23.3 h
+[11-23 04:19:56]     168/4460 | batch LPIPS 0.1446 | 129 ms/NFE/img | elapsed 52 min | ETA 23.3 h
+[11-23 04:20:45]     172/4460 | batch LPIPS 0.1849 | 129 ms/NFE/img | elapsed 53 min | ETA 23.3 h
+[11-23 04:21:34]     176/4460 | batch LPIPS 0.2185 | 129 ms/NFE/img | elapsed 53 min | ETA 23.3 h
+[11-23 04:22:23]     180/4460 | batch LPIPS 0.2201 | 129 ms/NFE/img | elapsed 54 min | ETA 23.3 h
+[11-23 04:23:11]     184/4460 | batch LPIPS 0.1833 | 129 ms/NFE/img | elapsed 55 min | ETA 23.3 h
+[11-23 04:24:00]     188/4460 | batch LPIPS 0.2170 | 129 ms/NFE/img | elapsed 56 min | ETA 23.2 h
+[11-23 04:24:49]     192/4460 | batch LPIPS 0.2012 | 129 ms/NFE/img | elapsed 57 min | ETA 23.2 h
+[11-23 04:25:37]     196/4460 | batch LPIPS 0.2112 | 129 ms/NFE/img | elapsed 57 min | ETA 23.2 h
+[11-23 04:26:26]     200/4460 | batch LPIPS 0.1663 | 129 ms/NFE/img | elapsed 58 min | ETA 23.2 h
+[11-23 04:27:15]     204/4460 | batch LPIPS 0.1884 | 129 ms/NFE/img | elapsed 59 min | ETA 23.2 h
+[11-23 04:28:03]     208/4460 | batch LPIPS 0.1934 | 129 ms/NFE/img | elapsed 60 min | ETA 23.2 h
+[11-23 04:28:52]     212/4460 | batch LPIPS 0.2072 | 129 ms/NFE/img | elapsed 1.0 h | ETA 23.1 h
+[11-23 04:29:41]     216/4460 | batch LPIPS 0.1968 | 129 ms/NFE/img | elapsed 1.0 h | ETA 23.1 h
+[11-23 04:30:29]     220/4460 | batch LPIPS 0.2330 | 129 ms/NFE/img | elapsed 1.0 h | ETA 23.1 h
+[11-23 04:31:18]     224/4460 | batch LPIPS 0.2486 | 129 ms/NFE/img | elapsed 1.1 h | ETA 23.1 h
+[11-23 04:32:07]     228/4460 | batch LPIPS 0.1763 | 129 ms/NFE/img | elapsed 1.1 h | ETA 23.1 h
+[11-23 04:32:55]     232/4460 | batch LPIPS 0.2185 | 129 ms/NFE/img | elapsed 1.1 h | ETA 23.1 h
+[11-23 04:33:44]     236/4460 | batch LPIPS 0.1982 | 129 ms/NFE/img | elapsed 1.1 h | ETA 23.1 h
+[11-23 04:34:33]     240/4460 | batch LPIPS 0.1977 | 129 ms/NFE/img | elapsed 1.1 h | ETA 23.0 h
+[11-23 04:35:21]     244/4460 | batch LPIPS 0.1972 | 129 ms/NFE/img | elapsed 1.1 h | ETA 23.0 h
+[11-23 04:36:10]     248/4460 | batch LPIPS 0.1792 | 129 ms/NFE/img | elapsed 1.1 h | ETA 23.0 h
+[11-23 04:36:59]     252/4460 | batch LPIPS 0.2372 | 129 ms/NFE/img | elapsed 1.1 h | ETA 23.0 h
+[11-23 04:37:48]     256/4460 | batch LPIPS 0.1848 | 129 ms/NFE/img | elapsed 1.2 h | ETA 23.0 h
+[11-23 04:38:36]     260/4460 | batch LPIPS 0.1513 | 129 ms/NFE/img | elapsed 1.2 h | ETA 23.0 h
+[11-23 04:38:36] seed 0 | genhalf | exact_R9 [0-0-0-0-0-2-3-0-4] | NFE 95 | 100 images
+[11-23 04:39:25]     264/4460 | batch LPIPS 0.1960 | 129 ms/NFE/img | elapsed 1.2 h | ETA 22.9 h
+[11-23 04:40:13]     268/4460 | batch LPIPS 0.1471 | 129 ms/NFE/img | elapsed 1.2 h | ETA 22.9 h
+[11-23 04:41:02]     272/4460 | batch LPIPS 0.1810 | 129 ms/NFE/img | elapsed 1.2 h | ETA 22.9 h
+[11-23 04:41:51]     276/4460 | batch LPIPS 0.2175 | 129 ms/NFE/img | elapsed 1.2 h | ETA 22.9 h
+[11-23 04:42:40]     280/4460 | batch LPIPS 0.2185 | 129 ms/NFE/img | elapsed 1.2 h | ETA 22.9 h
+[11-23 04:43:28]     284/4460 | batch LPIPS 0.2021 | 129 ms/NFE/img | elapsed 1.3 h | ETA 22.9 h
+[11-23 04:44:17]     288/4460 | batch LPIPS 0.2189 | 129 ms/NFE/img | elapsed 1.3 h | ETA 22.9 h
+[11-23 04:45:06]     292/4460 | batch LPIPS 0.1714 | 129 ms/NFE/img | elapsed 1.3 h | ETA 22.8 h
+[11-23 04:45:54]     296/4460 | batch LPIPS 0.2251 | 129 ms/NFE/img | elapsed 1.3 h | ETA 22.8 h
+[11-23 04:46:43]     300/4460 | batch LPIPS 0.2073 | 129 ms/NFE/img | elapsed 1.3 h | ETA 22.8 h
+[11-23 04:47:32]     304/4460 | batch LPIPS 0.1968 | 129 ms/NFE/img | elapsed 1.3 h | ETA 22.8 h
+[11-23 04:48:20]     308/4460 | batch LPIPS 0.2038 | 129 ms/NFE/img | elapsed 1.3 h | ETA 22.8 h
+[11-23 04:49:09]     312/4460 | batch LPIPS 0.1975 | 129 ms/NFE/img | elapsed 1.3 h | ETA 22.8 h
+[11-23 04:49:58]     316/4460 | batch LPIPS 0.2067 | 129 ms/NFE/img | elapsed 1.4 h | ETA 22.8 h
+[11-23 04:50:47]     320/4460 | batch LPIPS 0.2263 | 129 ms/NFE/img | elapsed 1.4 h | ETA 22.7 h
+[11-23 04:51:35]     324/4460 | batch LPIPS 0.2269 | 129 ms/NFE/img | elapsed 1.4 h | ETA 22.7 h
+[11-23 04:52:24]     328/4460 | batch LPIPS 0.1806 | 129 ms/NFE/img | elapsed 1.4 h | ETA 22.7 h
+[11-23 04:53:12]     332/4460 | batch LPIPS 0.2160 | 129 ms/NFE/img | elapsed 1.4 h | ETA 22.7 h
+[11-23 04:54:01]     336/4460 | batch LPIPS 0.1985 | 129 ms/NFE/img | elapsed 1.4 h | ETA 22.7 h
+[11-23 04:54:49]     340/4460 | batch LPIPS 0.1900 | 129 ms/NFE/img | elapsed 1.4 h | ETA 22.7 h
+[11-23 04:55:38]     344/4460 | batch LPIPS 0.1831 | 129 ms/NFE/img | elapsed 1.5 h | ETA 22.7 h
+[11-23 04:56:27]     348/4460 | batch LPIPS 0.1747 | 129 ms/NFE/img | elapsed 1.5 h | ETA 22.6 h
+[11-23 04:57:16]     352/4460 | batch LPIPS 0.2417 | 129 ms/NFE/img | elapsed 1.5 h | ETA 22.6 h
+[11-23 04:58:04]     356/4460 | batch LPIPS 0.1719 | 129 ms/NFE/img | elapsed 1.5 h | ETA 22.6 h
+[11-23 04:58:53]     360/4460 | batch LPIPS 0.1681 | 129 ms/NFE/img | elapsed 1.5 h | ETA 22.6 h
+[11-23 04:58:53] seed 0 | genhalf | theory_R9 [0-0-0-0-1-2-3-2-1] | NFE 95 | 100 images
+[11-23 04:59:42]     364/4460 | batch LPIPS 0.1844 | 129 ms/NFE/img | elapsed 1.5 h | ETA 22.6 h
+[11-23 05:00:30]     368/4460 | batch LPIPS 0.1446 | 129 ms/NFE/img | elapsed 1.5 h | ETA 22.6 h
+[11-23 05:01:19]     372/4460 | batch LPIPS 0.1849 | 129 ms/NFE/img | elapsed 1.6 h | ETA 22.6 h
+[11-23 05:02:08]     376/4460 | batch LPIPS 0.2185 | 129 ms/NFE/img | elapsed 1.6 h | ETA 22.5 h
+[11-23 05:02:57]     380/4460 | batch LPIPS 0.2201 | 129 ms/NFE/img | elapsed 1.6 h | ETA 22.5 h
+[11-23 05:03:45]     384/4460 | batch LPIPS 0.1833 | 129 ms/NFE/img | elapsed 1.6 h | ETA 22.5 h
+[11-23 05:04:34]     388/4460 | batch LPIPS 0.2170 | 129 ms/NFE/img | elapsed 1.6 h | ETA 22.5 h
+[11-23 05:05:22]     392/4460 | batch LPIPS 0.2012 | 129 ms/NFE/img | elapsed 1.6 h | ETA 22.5 h
+[11-23 05:06:11]     396/4460 | batch LPIPS 0.2112 | 129 ms/NFE/img | elapsed 1.6 h | ETA 22.5 h
+[11-23 05:07:00]     400/4460 | batch LPIPS 0.1663 | 129 ms/NFE/img | elapsed 1.6 h | ETA 22.5 h
+[11-23 05:07:49]     404/4460 | batch LPIPS 0.1884 | 129 ms/NFE/img | elapsed 1.7 h | ETA 22.4 h
+[11-23 05:08:37]     408/4460 | batch LPIPS 0.1934 | 129 ms/NFE/img | elapsed 1.7 h | ETA 22.4 h
+[11-23 05:09:26]     412/4460 | batch LPIPS 0.2072 | 129 ms/NFE/img | elapsed 1.7 h | ETA 22.4 h
+[11-23 05:10:14]     416/4460 | batch LPIPS 0.1968 | 129 ms/NFE/img | elapsed 1.7 h | ETA 22.4 h
+[11-23 05:11:03]     420/4460 | batch LPIPS 0.2330 | 129 ms/NFE/img | elapsed 1.7 h | ETA 22.4 h
+[11-23 05:11:52]     424/4460 | batch LPIPS 0.2486 | 129 ms/NFE/img | elapsed 1.7 h | ETA 22.4 h
+[11-23 05:12:41]     428/4460 | batch LPIPS 0.1763 | 129 ms/NFE/img | elapsed 1.7 h | ETA 22.4 h
+[11-23 05:13:29]     432/4460 | batch LPIPS 0.2185 | 129 ms/NFE/img | elapsed 1.8 h | ETA 22.3 h
+[11-23 05:14:18]     436/4460 | batch LPIPS 0.1982 | 129 ms/NFE/img | elapsed 1.8 h | ETA 22.3 h
+[11-23 05:15:07]     440/4460 | batch LPIPS 0.1977 | 129 ms/NFE/img | elapsed 1.8 h | ETA 22.3 h
+[11-23 05:15:56]     444/4460 | batch LPIPS 0.1972 | 129 ms/NFE/img | elapsed 1.8 h | ETA 22.3 h
+[11-23 05:16:44]     448/4460 | batch LPIPS 0.1792 | 129 ms/NFE/img | elapsed 1.8 h | ETA 22.3 h
+[11-23 05:17:33]     452/4460 | batch LPIPS 0.2372 | 129 ms/NFE/img | elapsed 1.8 h | ETA 22.3 h
+[11-23 05:18:22]     456/4460 | batch LPIPS 0.1848 | 129 ms/NFE/img | elapsed 1.8 h | ETA 22.3 h
+[11-23 05:19:11]     460/4460 | batch LPIPS 0.1513 | 129 ms/NFE/img | elapsed 1.8 h | ETA 22.2 h
+[11-23 05:19:11] seed 0 | genhalf | uniform_R36 [4-4-4-4-4-4-4-4-4] | NFE 230 | 100 images
+[11-23 05:21:08]     464/4460 | batch LPIPS 0.2070 | 129 ms/NFE/img | elapsed 1.9 h | ETA 22.2 h
+[11-23 05:23:05]     468/4460 | batch LPIPS 0.1447 | 129 ms/NFE/img | elapsed 1.9 h | ETA 22.2 h
+[11-23 05:25:03]     472/4460 | batch LPIPS 0.1628 | 128 ms/NFE/img | elapsed 1.9 h | ETA 22.1 h
+[11-23 05:27:00]     476/4460 | batch LPIPS 0.2155 | 128 ms/NFE/img | elapsed 2.0 h | ETA 22.1 h
+[11-23 05:28:58]     480/4460 | batch LPIPS 0.2043 | 128 ms/NFE/img | elapsed 2.0 h | ETA 22.1 h
+[11-23 05:30:56]     484/4460 | batch LPIPS 0.1810 | 128 ms/NFE/img | elapsed 2.0 h | ETA 22.0 h
+[11-23 05:32:53]     488/4460 | batch LPIPS 0.2243 | 128 ms/NFE/img | elapsed 2.1 h | ETA 22.0 h
+[11-23 05:34:50]     492/4460 | batch LPIPS 0.1779 | 128 ms/NFE/img | elapsed 2.1 h | ETA 22.0 h
+[11-23 05:36:48]     496/4460 | batch LPIPS 0.2033 | 128 ms/NFE/img | elapsed 2.1 h | ETA 21.9 h
+[11-23 05:38:45]     500/4460 | batch LPIPS 0.1876 | 128 ms/NFE/img | elapsed 2.2 h | ETA 21.9 h
+[11-23 05:40:43]     504/4460 | batch LPIPS 0.1947 | 128 ms/NFE/img | elapsed 2.2 h | ETA 21.9 h
+[11-23 05:42:40]     508/4460 | batch LPIPS 0.1974 | 128 ms/NFE/img | elapsed 2.2 h | ETA 21.8 h
+[11-23 05:44:38]     512/4460 | batch LPIPS 0.1927 | 128 ms/NFE/img | elapsed 2.3 h | ETA 21.8 h
+[11-23 05:46:35]     516/4460 | batch LPIPS 0.1933 | 128 ms/NFE/img | elapsed 2.3 h | ETA 21.8 h
+[11-23 05:48:33]     520/4460 | batch LPIPS 0.1972 | 128 ms/NFE/img | elapsed 2.3 h | ETA 21.7 h
+[11-23 05:50:30]     524/4460 | batch LPIPS 0.2253 | 128 ms/NFE/img | elapsed 2.4 h | ETA 21.7 h
+[11-23 05:52:28]     528/4460 | batch LPIPS 0.1687 | 128 ms/NFE/img | elapsed 2.4 h | ETA 21.7 h
+[11-23 05:54:25]     532/4460 | batch LPIPS 0.1992 | 128 ms/NFE/img | elapsed 2.4 h | ETA 21.6 h
+[11-23 05:56:23]     536/4460 | batch LPIPS 0.1969 | 128 ms/NFE/img | elapsed 2.5 h | ETA 21.6 h
+[11-23 05:58:20]     540/4460 | batch LPIPS 0.1933 | 128 ms/NFE/img | elapsed 2.5 h | ETA 21.5 h
+[11-23 06:00:18]     544/4460 | batch LPIPS 0.1690 | 128 ms/NFE/img | elapsed 2.5 h | ETA 21.5 h
+[11-23 06:02:15]     548/4460 | batch LPIPS 0.1951 | 128 ms/NFE/img | elapsed 2.6 h | ETA 21.5 h
+[11-23 06:04:13]     552/4460 | batch LPIPS 0.2233 | 128 ms/NFE/img | elapsed 2.6 h | ETA 21.4 h
+[11-23 06:06:10]     556/4460 | batch LPIPS 0.1828 | 128 ms/NFE/img | elapsed 2.6 h | ETA 21.4 h
+[11-23 06:08:08]     560/4460 | batch LPIPS 0.1705 | 128 ms/NFE/img | elapsed 2.7 h | ETA 21.4 h
+[11-23 06:08:08] seed 0 | genhalf | proportional_R36 [0-0-0-1-4-7-12-9-3] | NFE 230 | 100 images
+[11-23 06:10:05]     564/4460 | batch LPIPS 0.1590 | 128 ms/NFE/img | elapsed 2.7 h | ETA 21.3 h
+[11-23 06:12:03]     568/4460 | batch LPIPS 0.1453 | 128 ms/NFE/img | elapsed 2.7 h | ETA 21.3 h
+[11-23 06:14:01]     572/4460 | batch LPIPS 0.1713 | 128 ms/NFE/img | elapsed 2.8 h | ETA 21.3 h
+[11-23 06:15:58]     576/4460 | batch LPIPS 0.2012 | 128 ms/NFE/img | elapsed 2.8 h | ETA 21.2 h
+[11-23 06:17:55]     580/4460 | batch LPIPS 0.2117 | 128 ms/NFE/img | elapsed 2.8 h | ETA 21.2 h
+[11-23 06:19:53]     584/4460 | batch LPIPS 0.1843 | 128 ms/NFE/img | elapsed 2.9 h | ETA 21.2 h
+[11-23 06:21:51]     588/4460 | batch LPIPS 0.2033 | 128 ms/NFE/img | elapsed 2.9 h | ETA 21.1 h
+[11-23 06:23:48]     592/4460 | batch LPIPS 0.1618 | 128 ms/NFE/img | elapsed 2.9 h | ETA 21.1 h
+[11-23 06:25:46]     596/4460 | batch LPIPS 0.1989 | 128 ms/NFE/img | elapsed 3.0 h | ETA 21.1 h
+[11-23 06:27:43]     600/4460 | batch LPIPS 0.1640 | 128 ms/NFE/img | elapsed 3.0 h | ETA 21.0 h
+[11-23 06:29:40]     604/4460 | batch LPIPS 0.1926 | 128 ms/NFE/img | elapsed 3.0 h | ETA 21.0 h
+[11-23 06:31:38]     608/4460 | batch LPIPS 0.1876 | 128 ms/NFE/img | elapsed 3.1 h | ETA 21.0 h
+[11-23 06:33:35]     612/4460 | batch LPIPS 0.2051 | 128 ms/NFE/img | elapsed 3.1 h | ETA 20.9 h
+[11-23 06:35:33]     616/4460 | batch LPIPS 0.1742 | 128 ms/NFE/img | elapsed 3.1 h | ETA 20.9 h
+[11-23 06:37:30]     620/4460 | batch LPIPS 0.2021 | 128 ms/NFE/img | elapsed 3.2 h | ETA 20.9 h
+[11-23 06:39:28]     624/4460 | batch LPIPS 0.2146 | 128 ms/NFE/img | elapsed 3.2 h | ETA 20.8 h
+[11-23 06:41:25]     628/4460 | batch LPIPS 0.1873 | 128 ms/NFE/img | elapsed 3.2 h | ETA 20.8 h
+[11-23 06:43:23]     632/4460 | batch LPIPS 0.1903 | 128 ms/NFE/img | elapsed 3.3 h | ETA 20.8 h
+[11-23 06:45:21]     636/4460 | batch LPIPS 0.1958 | 128 ms/NFE/img | elapsed 3.3 h | ETA 20.7 h
+[11-23 06:47:18]     640/4460 | batch LPIPS 0.2207 | 128 ms/NFE/img | elapsed 3.3 h | ETA 20.7 h
+[11-23 06:49:16]     644/4460 | batch LPIPS 0.1641 | 128 ms/NFE/img | elapsed 3.4 h | ETA 20.7 h
+[11-23 06:51:14]     648/4460 | batch LPIPS 0.1925 | 128 ms/NFE/img | elapsed 3.4 h | ETA 20.6 h
+[11-23 06:53:11]     652/4460 | batch LPIPS 0.1800 | 128 ms/NFE/img | elapsed 3.4 h | ETA 20.6 h
+[11-23 06:55:09]     656/4460 | batch LPIPS 0.1782 | 128 ms/NFE/img | elapsed 3.4 h | ETA 20.6 h
+[11-23 06:57:06]     660/4460 | batch LPIPS 0.1871 | 128 ms/NFE/img | elapsed 3.5 h | ETA 20.5 h
+[11-23 06:57:06] seed 0 | genhalf | exact_R36 [0-0-0-0-8-8-8-8-4] | NFE 230 | 100 images
+[11-23 06:59:04]     664/4460 | batch LPIPS 0.1553 | 128 ms/NFE/img | elapsed 3.5 h | ETA 20.5 h
+[11-23 07:01:01]     668/4460 | batch LPIPS 0.1530 | 128 ms/NFE/img | elapsed 3.5 h | ETA 20.5 h
+[11-23 07:02:59]     672/4460 | batch LPIPS 0.1755 | 128 ms/NFE/img | elapsed 3.6 h | ETA 20.4 h
+[11-23 07:04:56]     676/4460 | batch LPIPS 0.1968 | 128 ms/NFE/img | elapsed 3.6 h | ETA 20.4 h
+[11-23 07:06:54]     680/4460 | batch LPIPS 0.1965 | 128 ms/NFE/img | elapsed 3.6 h | ETA 20.4 h
+[11-23 07:08:51]     684/4460 | batch LPIPS 0.1659 | 128 ms/NFE/img | elapsed 3.7 h | ETA 20.3 h
+[11-23 07:10:49]     688/4460 | batch LPIPS 0.2002 | 128 ms/NFE/img | elapsed 3.7 h | ETA 20.3 h
+[11-23 07:12:46]     692/4460 | batch LPIPS 0.1583 | 128 ms/NFE/img | elapsed 3.7 h | ETA 20.3 h
+[11-23 07:14:44]     696/4460 | batch LPIPS 0.2019 | 128 ms/NFE/img | elapsed 3.8 h | ETA 20.2 h
+[11-23 07:16:41]     700/4460 | batch LPIPS 0.1599 | 128 ms/NFE/img | elapsed 3.8 h | ETA 20.2 h
+[11-23 07:18:38]     704/4460 | batch LPIPS 0.1765 | 128 ms/NFE/img | elapsed 3.8 h | ETA 20.2 h
+[11-23 07:20:36]     708/4460 | batch LPIPS 0.2019 | 128 ms/NFE/img | elapsed 3.9 h | ETA 20.1 h
+[11-23 07:22:33]     712/4460 | batch LPIPS 0.2034 | 128 ms/NFE/img | elapsed 3.9 h | ETA 20.1 h
+[11-23 07:24:31]     716/4460 | batch LPIPS 0.1799 | 128 ms/NFE/img | elapsed 3.9 h | ETA 20.1 h
+[11-23 07:26:29]     720/4460 | batch LPIPS 0.2153 | 128 ms/NFE/img | elapsed 4.0 h | ETA 20.0 h
+[11-23 07:28:26]     724/4460 | batch LPIPS 0.2199 | 128 ms/NFE/img | elapsed 4.0 h | ETA 20.0 h
+[11-23 07:30:23]     728/4460 | batch LPIPS 0.1863 | 128 ms/NFE/img | elapsed 4.0 h | ETA 20.0 h
+[11-23 07:32:21]     732/4460 | batch LPIPS 0.1976 | 128 ms/NFE/img | elapsed 4.1 h | ETA 19.9 h
+[11-23 07:34:19]     736/4460 | batch LPIPS 0.2011 | 128 ms/NFE/img | elapsed 4.1 h | ETA 19.9 h
+[11-23 07:36:16]     740/4460 | batch LPIPS 0.2171 | 128 ms/NFE/img | elapsed 4.1 h | ETA 19.9 h
+[11-23 07:38:14]     744/4460 | batch LPIPS 0.1655 | 128 ms/NFE/img | elapsed 4.2 h | ETA 19.8 h
+[11-23 07:40:11]     748/4460 | batch LPIPS 0.1876 | 128 ms/NFE/img | elapsed 4.2 h | ETA 19.8 h
+[11-23 07:42:09]     752/4460 | batch LPIPS 0.2034 | 128 ms/NFE/img | elapsed 4.2 h | ETA 19.8 h
+[11-23 07:44:06]     756/4460 | batch LPIPS 0.1767 | 128 ms/NFE/img | elapsed 4.3 h | ETA 19.7 h
+[11-23 07:46:03]     760/4460 | batch LPIPS 0.1781 | 128 ms/NFE/img | elapsed 4.3 h | ETA 19.7 h
+[11-23 07:46:03] seed 0 | genhalf | theory_R36 [1-1-2-4-5-8-7-5-3] | NFE 230 | 100 images
+[11-23 07:48:01]     764/4460 | batch LPIPS 0.2036 | 128 ms/NFE/img | elapsed 4.3 h | ETA 19.7 h
+[11-23 07:49:58]     768/4460 | batch LPIPS 0.1438 | 128 ms/NFE/img | elapsed 4.4 h | ETA 19.6 h
+[11-23 07:51:56]     772/4460 | batch LPIPS 0.1541 | 128 ms/NFE/img | elapsed 4.4 h | ETA 19.6 h
+[11-23 07:53:53]     776/4460 | batch LPIPS 0.2011 | 128 ms/NFE/img | elapsed 4.4 h | ETA 19.6 h
+[11-23 07:55:51]     780/4460 | batch LPIPS 0.2030 | 128 ms/NFE/img | elapsed 4.5 h | ETA 19.5 h
+[11-23 07:57:48]     784/4460 | batch LPIPS 0.1935 | 128 ms/NFE/img | elapsed 4.5 h | ETA 19.5 h
+[11-23 07:59:46]     788/4460 | batch LPIPS 0.2245 | 128 ms/NFE/img | elapsed 4.5 h | ETA 19.5 h
+[11-23 08:01:43]     792/4460 | batch LPIPS 0.1629 | 128 ms/NFE/img | elapsed 4.6 h | ETA 19.4 h
+[11-23 08:03:41]     796/4460 | batch LPIPS 0.2052 | 128 ms/NFE/img | elapsed 4.6 h | ETA 19.4 h
+[11-23 08:05:39]     800/4460 | batch LPIPS 0.1717 | 128 ms/NFE/img | elapsed 4.6 h | ETA 19.4 h
+[11-23 08:07:36]     804/4460 | batch LPIPS 0.1928 | 128 ms/NFE/img | elapsed 4.7 h | ETA 19.3 h
+[11-23 08:09:33]     808/4460 | batch LPIPS 0.1947 | 128 ms/NFE/img | elapsed 4.7 h | ETA 19.3 h
+[11-23 08:11:31]     812/4460 | batch LPIPS 0.1840 | 128 ms/NFE/img | elapsed 4.7 h | ETA 19.3 h
+[11-23 08:13:28]     816/4460 | batch LPIPS 0.1771 | 128 ms/NFE/img | elapsed 4.8 h | ETA 19.2 h
+[11-23 08:15:25]     820/4460 | batch LPIPS 0.2120 | 128 ms/NFE/img | elapsed 4.8 h | ETA 19.2 h
+[11-23 08:17:23]     824/4460 | batch LPIPS 0.2254 | 128 ms/NFE/img | elapsed 4.8 h | ETA 19.2 h
+[11-23 08:19:23]     828/4460 | batch LPIPS 0.1845 | 128 ms/NFE/img | elapsed 4.9 h | ETA 19.1 h
+[11-23 08:21:20]     832/4460 | batch LPIPS 0.2064 | 128 ms/NFE/img | elapsed 4.9 h | ETA 19.1 h
+[11-23 08:23:19]     836/4460 | batch LPIPS 0.1984 | 128 ms/NFE/img | elapsed 4.9 h | ETA 19.1 h
+[11-23 08:25:16]     840/4460 | batch LPIPS 0.1955 | 128 ms/NFE/img | elapsed 5.0 h | ETA 19.1 h
+[11-23 08:27:14]     844/4460 | batch LPIPS 0.1686 | 128 ms/NFE/img | elapsed 5.0 h | ETA 19.0 h
+[11-23 08:29:12]     848/4460 | batch LPIPS 0.1889 | 128 ms/NFE/img | elapsed 5.0 h | ETA 19.0 h
+[11-23 08:31:10]     852/4460 | batch LPIPS 0.2157 | 128 ms/NFE/img | elapsed 5.0 h | ETA 19.0 h
+[11-23 08:33:08]     856/4460 | batch LPIPS 0.1672 | 128 ms/NFE/img | elapsed 5.1 h | ETA 18.9 h
+[11-23 08:35:05]     860/4460 | batch LPIPS 0.1862 | 128 ms/NFE/img | elapsed 5.1 h | ETA 18.9 h
+[11-23 08:35:05] seed 0 | genhalf | none [0-0-0-0-0-0-0-0-0] | NFE 50 | 100 images
+[11-23 08:35:31]     864/4460 | batch LPIPS 0.2212 | 128 ms/NFE/img | elapsed 5.1 h | ETA 18.9 h
+[11-23 08:35:57]     868/4460 | batch LPIPS 0.1844 | 128 ms/NFE/img | elapsed 5.1 h | ETA 18.9 h
+[11-23 08:36:23]     872/4460 | batch LPIPS 0.2284 | 128 ms/NFE/img | elapsed 5.1 h | ETA 18.9 h
+[11-23 08:36:48]     876/4460 | batch LPIPS 0.2549 | 128 ms/NFE/img | elapsed 5.1 h | ETA 18.9 h
+[11-23 08:37:14]     880/4460 | batch LPIPS 0.2501 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.9 h
+[11-23 08:37:40]     884/4460 | batch LPIPS 0.2007 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:38:06]     888/4460 | batch LPIPS 0.2224 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:38:32]     892/4460 | batch LPIPS 0.1943 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:38:58]     896/4460 | batch LPIPS 0.2103 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:39:23]     900/4460 | batch LPIPS 0.2143 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:39:49]     904/4460 | batch LPIPS 0.2160 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:40:15]     908/4460 | batch LPIPS 0.2170 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:40:41]     912/4460 | batch LPIPS 0.2109 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:41:06]     916/4460 | batch LPIPS 0.1900 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:41:32]     920/4460 | batch LPIPS 0.2503 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:41:58]     924/4460 | batch LPIPS 0.2311 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:42:24]     928/4460 | batch LPIPS 0.1927 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:42:49]     932/4460 | batch LPIPS 0.2144 | 128 ms/NFE/img | elapsed 5.2 h | ETA 18.8 h
+[11-23 08:43:15]     936/4460 | batch LPIPS 0.2074 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.8 h
+[11-23 08:43:41]     940/4460 | batch LPIPS 0.2442 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:44:07]     944/4460 | batch LPIPS 0.2227 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:44:32]     948/4460 | batch LPIPS 0.2082 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:44:59]     952/4460 | batch LPIPS 0.2376 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:45:24]     956/4460 | batch LPIPS 0.2125 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:45:50]     960/4460 | batch LPIPS 0.2033 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:45:50] seed 0 | genhalf | ddnm [0-0-0-0-0-0-0-0-0] | NFE 50 | 100 images
+[11-23 08:46:16]     964/4460 | batch LPIPS 0.2296 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:46:42]     968/4460 | batch LPIPS 0.1706 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:47:08]     972/4460 | batch LPIPS 0.2115 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:47:33]     976/4460 | batch LPIPS 0.2561 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:47:59]     980/4460 | batch LPIPS 0.2420 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:48:24]     984/4460 | batch LPIPS 0.2105 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:48:51]     988/4460 | batch LPIPS 0.2424 | 128 ms/NFE/img | elapsed 5.3 h | ETA 18.7 h
+[11-23 08:49:16]     992/4460 | batch LPIPS 0.2164 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.7 h
+[11-23 08:49:42]     996/4460 | batch LPIPS 0.2659 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.7 h
+[11-23 08:50:08]     1000/4460 | batch LPIPS 0.2273 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:50:33]     1004/4460 | batch LPIPS 0.2396 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:50:59]     1008/4460 | batch LPIPS 0.2247 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:51:25]     1012/4460 | batch LPIPS 0.2080 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:51:50]     1016/4460 | batch LPIPS 0.1911 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:52:16]     1020/4460 | batch LPIPS 0.2507 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:52:42]     1024/4460 | batch LPIPS 0.2932 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:53:08]     1028/4460 | batch LPIPS 0.2265 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:53:34]     1032/4460 | batch LPIPS 0.2100 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:53:59]     1036/4460 | batch LPIPS 0.2206 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:54:25]     1040/4460 | batch LPIPS 0.2348 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:54:51]     1044/4460 | batch LPIPS 0.2233 | 128 ms/NFE/img | elapsed 5.4 h | ETA 18.6 h
+[11-23 08:55:17]     1048/4460 | batch LPIPS 0.1972 | 128 ms/NFE/img | elapsed 5.5 h | ETA 18.6 h
+[11-23 08:55:43]     1052/4460 | batch LPIPS 0.2415 | 128 ms/NFE/img | elapsed 5.5 h | ETA 18.6 h
+[11-23 08:56:08]     1056/4460 | batch LPIPS 0.2298 | 128 ms/NFE/img | elapsed 5.5 h | ETA 18.5 h
+[11-23 08:56:34]     1060/4460 | batch LPIPS 0.2093 | 128 ms/NFE/img | elapsed 5.5 h | ETA 18.5 h
+[11-23 08:56:34] seed 1 | thick | theory_R9 [1-0-0-0-1-2-2-2-1] | NFE 95 | 100 images
+[11-23 08:57:23]     1064/4460 | batch LPIPS 0.0487 | 128 ms/NFE/img | elapsed 5.5 h | ETA 18.5 h
+[11-23 08:58:12]     1068/4460 | batch LPIPS 0.0468 | 128 ms/NFE/img | elapsed 5.5 h | ETA 18.5 h
+[11-23 08:59:01]     1072/4460 | batch LPIPS 0.0925 | 128 ms/NFE/img | elapsed 5.5 h | ETA 18.5 h
+[11-23 08:59:49]     1076/4460 | batch LPIPS 0.1044 | 128 ms/NFE/img | elapsed 5.5 h | ETA 18.5 h
+[11-23 09:00:38]     1080/4460 | batch LPIPS 0.0565 | 128 ms/NFE/img | elapsed 5.5 h | ETA 18.5 h
+[11-23 09:01:27]     1084/4460 | batch LPIPS 0.0819 | 128 ms/NFE/img | elapsed 5.6 h | ETA 18.5 h
+[11-23 09:02:16]     1088/4460 | batch LPIPS 0.0825 | 128 ms/NFE/img | elapsed 5.6 h | ETA 18.4 h
+[11-23 09:03:04]     1092/4460 | batch LPIPS 0.0400 | 128 ms/NFE/img | elapsed 5.6 h | ETA 18.4 h
+[11-23 09:03:53]     1096/4460 | batch LPIPS 0.0749 | 128 ms/NFE/img | elapsed 5.6 h | ETA 18.4 h
+[11-23 09:04:42]     1100/4460 | batch LPIPS 0.0941 | 128 ms/NFE/img | elapsed 5.6 h | ETA 18.4 h
+[11-23 09:05:31]     1104/4460 | batch LPIPS 0.0792 | 128 ms/NFE/img | elapsed 5.6 h | ETA 18.4 h
+[11-23 09:06:19]     1108/4460 | batch LPIPS 0.0564 | 128 ms/NFE/img | elapsed 5.6 h | ETA 18.4 h
+[11-23 09:07:08]     1112/4460 | batch LPIPS 0.0629 | 128 ms/NFE/img | elapsed 5.6 h | ETA 18.4 h
+[11-23 09:07:57]     1116/4460 | batch LPIPS 0.1072 | 128 ms/NFE/img | elapsed 5.7 h | ETA 18.4 h
+[11-23 09:08:46]     1120/4460 | batch LPIPS 0.1134 | 128 ms/NFE/img | elapsed 5.7 h | ETA 18.3 h
+[11-23 09:09:34]     1124/4460 | batch LPIPS 0.0600 | 128 ms/NFE/img | elapsed 5.7 h | ETA 18.3 h
+[11-23 09:10:23]     1128/4460 | batch LPIPS 0.0926 | 128 ms/NFE/img | elapsed 5.7 h | ETA 18.3 h
+[11-23 09:11:12]     1132/4460 | batch LPIPS 0.0900 | 128 ms/NFE/img | elapsed 5.7 h | ETA 18.3 h
+[11-23 09:12:00]     1136/4460 | batch LPIPS 0.0852 | 128 ms/NFE/img | elapsed 5.7 h | ETA 18.3 h
+[11-23 09:12:49]     1140/4460 | batch LPIPS 0.0633 | 128 ms/NFE/img | elapsed 5.7 h | ETA 18.3 h
+[11-23 09:13:38]     1144/4460 | batch LPIPS 0.0799 | 128 ms/NFE/img | elapsed 5.8 h | ETA 18.3 h
+[11-23 09:14:27]     1148/4460 | batch LPIPS 0.0965 | 128 ms/NFE/img | elapsed 5.8 h | ETA 18.2 h
+[11-23 09:15:16]     1152/4460 | batch LPIPS 0.0967 | 128 ms/NFE/img | elapsed 5.8 h | ETA 18.2 h
+[11-23 09:16:04]     1156/4460 | batch LPIPS 0.0844 | 128 ms/NFE/img | elapsed 5.8 h | ETA 18.2 h
+[11-23 09:16:53]     1160/4460 | batch LPIPS 0.1052 | 128 ms/NFE/img | elapsed 5.8 h | ETA 18.2 h
+[11-23 09:16:53] seed 1 | thick | theory_R36 [2-3-4-5-6-6-5-3-2] | NFE 230 | 100 images
+[11-23 09:18:51]     1164/4460 | batch LPIPS 0.0467 | 128 ms/NFE/img | elapsed 5.8 h | ETA 18.2 h
+[11-23 09:20:48]     1168/4460 | batch LPIPS 0.0448 | 128 ms/NFE/img | elapsed 5.9 h | ETA 18.1 h
+[11-23 09:22:46]     1172/4460 | batch LPIPS 0.0768 | 128 ms/NFE/img | elapsed 5.9 h | ETA 18.1 h
+[11-23 09:24:44]     1176/4460 | batch LPIPS 0.0993 | 128 ms/NFE/img | elapsed 5.9 h | ETA 18.1 h
+[11-23 09:26:41]     1180/4460 | batch LPIPS 0.0556 | 128 ms/NFE/img | elapsed 6.0 h | ETA 18.0 h
+[11-23 09:28:39]     1184/4460 | batch LPIPS 0.0624 | 128 ms/NFE/img | elapsed 6.0 h | ETA 18.0 h
+[11-23 09:30:37]     1188/4460 | batch LPIPS 0.0700 | 128 ms/NFE/img | elapsed 6.0 h | ETA 18.0 h
+[11-23 09:32:34]     1192/4460 | batch LPIPS 0.0368 | 128 ms/NFE/img | elapsed 6.1 h | ETA 17.9 h
+[11-23 09:34:32]     1196/4460 | batch LPIPS 0.0618 | 128 ms/NFE/img | elapsed 6.1 h | ETA 17.9 h
+[11-23 09:36:29]     1200/4460 | batch LPIPS 0.0823 | 128 ms/NFE/img | elapsed 6.1 h | ETA 17.9 h
+[11-23 09:38:27]     1204/4460 | batch LPIPS 0.0686 | 128 ms/NFE/img | elapsed 6.2 h | ETA 17.8 h
+[11-23 09:40:24]     1208/4460 | batch LPIPS 0.0433 | 128 ms/NFE/img | elapsed 6.2 h | ETA 17.8 h
+[11-23 09:42:22]     1212/4460 | batch LPIPS 0.0619 | 128 ms/NFE/img | elapsed 6.2 h | ETA 17.8 h
+[11-23 09:44:20]     1216/4460 | batch LPIPS 0.1070 | 128 ms/NFE/img | elapsed 6.3 h | ETA 17.7 h
+[11-23 09:46:17]     1220/4460 | batch LPIPS 0.1007 | 128 ms/NFE/img | elapsed 6.3 h | ETA 17.7 h
+[11-23 09:48:15]     1224/4460 | batch LPIPS 0.0527 | 128 ms/NFE/img | elapsed 6.3 h | ETA 17.7 h
+[11-23 09:50:13]     1228/4460 | batch LPIPS 0.0686 | 128 ms/NFE/img | elapsed 6.4 h | ETA 17.6 h
+[11-23 09:52:10]     1232/4460 | batch LPIPS 0.0807 | 128 ms/NFE/img | elapsed 6.4 h | ETA 17.6 h
+[11-23 09:54:07]     1236/4460 | batch LPIPS 0.0736 | 128 ms/NFE/img | elapsed 6.4 h | ETA 17.6 h
+[11-23 09:56:05]     1240/4460 | batch LPIPS 0.0513 | 128 ms/NFE/img | elapsed 6.5 h | ETA 17.5 h
+[11-23 09:58:03]     1244/4460 | batch LPIPS 0.0781 | 128 ms/NFE/img | elapsed 6.5 h | ETA 17.5 h
+[11-23 10:00:00]     1248/4460 | batch LPIPS 0.0753 | 128 ms/NFE/img | elapsed 6.5 h | ETA 17.5 h
+[11-23 10:01:58]     1252/4460 | batch LPIPS 0.0827 | 128 ms/NFE/img | elapsed 6.6 h | ETA 17.4 h
+[11-23 10:03:56]     1256/4460 | batch LPIPS 0.0700 | 128 ms/NFE/img | elapsed 6.6 h | ETA 17.4 h
+[11-23 10:05:53]     1260/4460 | batch LPIPS 0.0978 | 128 ms/NFE/img | elapsed 6.6 h | ETA 17.4 h
+[11-23 10:05:53] seed 1 | thick | late_start_R36_s35 [5-5-5-5-4-4-4-4-0] | NFE 230 | 100 images
+[11-23 10:07:51]     1264/4460 | batch LPIPS 0.0523 | 128 ms/NFE/img | elapsed 6.7 h | ETA 17.3 h
+[11-23 10:09:48]     1268/4460 | batch LPIPS 0.0498 | 128 ms/NFE/img | elapsed 6.7 h | ETA 17.3 h
+[11-23 10:11:46]     1272/4460 | batch LPIPS 0.0928 | 128 ms/NFE/img | elapsed 6.7 h | ETA 17.3 h
+[11-23 10:13:44]     1276/4460 | batch LPIPS 0.0945 | 128 ms/NFE/img | elapsed 6.8 h | ETA 17.2 h
+[11-23 10:15:41]     1280/4460 | batch LPIPS 0.0588 | 128 ms/NFE/img | elapsed 6.8 h | ETA 17.2 h
+[11-23 10:17:39]     1284/4460 | batch LPIPS 0.0584 | 128 ms/NFE/img | elapsed 6.8 h | ETA 17.2 h
+[11-23 10:19:37]     1288/4460 | batch LPIPS 0.0690 | 128 ms/NFE/img | elapsed 6.9 h | ETA 17.1 h
+[11-23 10:21:34]     1292/4460 | batch LPIPS 0.0305 | 128 ms/NFE/img | elapsed 6.9 h | ETA 17.1 h
+[11-23 10:23:32]     1296/4460 | batch LPIPS 0.0636 | 128 ms/NFE/img | elapsed 6.9 h | ETA 17.1 h
+[11-23 10:25:29]     1300/4460 | batch LPIPS 0.0863 | 128 ms/NFE/img | elapsed 7.0 h | ETA 17.1 h
+[11-23 10:27:27]     1304/4460 | batch LPIPS 0.0657 | 128 ms/NFE/img | elapsed 7.0 h | ETA 17.0 h
+[11-23 10:29:24]     1308/4460 | batch LPIPS 0.0456 | 128 ms/NFE/img | elapsed 7.0 h | ETA 17.0 h
+[11-23 10:31:22]     1312/4460 | batch LPIPS 0.0651 | 128 ms/NFE/img | elapsed 7.1 h | ETA 17.0 h
+[11-23 10:33:19]     1316/4460 | batch LPIPS 0.1045 | 128 ms/NFE/img | elapsed 7.1 h | ETA 16.9 h
+[11-23 10:35:17]     1320/4460 | batch LPIPS 0.0979 | 128 ms/NFE/img | elapsed 7.1 h | ETA 16.9 h
+[11-23 10:37:15]     1324/4460 | batch LPIPS 0.0523 | 128 ms/NFE/img | elapsed 7.2 h | ETA 16.9 h
+[11-23 10:39:12]     1328/4460 | batch LPIPS 0.0692 | 128 ms/NFE/img | elapsed 7.2 h | ETA 16.8 h
+[11-23 10:41:10]     1332/4460 | batch LPIPS 0.0863 | 128 ms/NFE/img | elapsed 7.2 h | ETA 16.8 h
+[11-23 10:43:08]     1336/4460 | batch LPIPS 0.0814 | 128 ms/NFE/img | elapsed 7.2 h | ETA 16.8 h
+[11-23 10:45:05]     1340/4460 | batch LPIPS 0.0534 | 128 ms/NFE/img | elapsed 7.3 h | ETA 16.7 h
+[11-23 10:47:03]     1344/4460 | batch LPIPS 0.0852 | 128 ms/NFE/img | elapsed 7.3 h | ETA 16.7 h
+[11-23 10:49:01]     1348/4460 | batch LPIPS 0.0702 | 128 ms/NFE/img | elapsed 7.3 h | ETA 16.7 h
+[11-23 10:50:58]     1352/4460 | batch LPIPS 0.0810 | 128 ms/NFE/img | elapsed 7.4 h | ETA 16.6 h
+[11-23 10:52:56]     1356/4460 | batch LPIPS 0.0735 | 128 ms/NFE/img | elapsed 7.4 h | ETA 16.6 h
+[11-23 10:54:53]     1360/4460 | batch LPIPS 0.0962 | 128 ms/NFE/img | elapsed 7.4 h | ETA 16.6 h
+[11-23 10:54:53] seed 1 | thin | theory_R9 [2-2-1-1-1-1-1-0-0] | NFE 95 | 100 images
+[11-23 10:55:42]     1364/4460 | batch LPIPS 0.0355 | 128 ms/NFE/img | elapsed 7.5 h | ETA 16.5 h
+[11-23 10:56:31]     1368/4460 | batch LPIPS 0.0363 | 128 ms/NFE/img | elapsed 7.5 h | ETA 16.5 h
+[11-23 10:57:20]     1372/4460 | batch LPIPS 0.0392 | 128 ms/NFE/img | elapsed 7.5 h | ETA 16.5 h
+[11-23 10:58:08]     1376/4460 | batch LPIPS 0.0542 | 128 ms/NFE/img | elapsed 7.5 h | ETA 16.5 h
+[11-23 10:58:57]     1380/4460 | batch LPIPS 0.0665 | 128 ms/NFE/img | elapsed 7.5 h | ETA 16.5 h
+[11-23 10:59:46]     1384/4460 | batch LPIPS 0.0444 | 128 ms/NFE/img | elapsed 7.5 h | ETA 16.5 h
+[11-23 11:00:34]     1388/4460 | batch LPIPS 0.0546 | 128 ms/NFE/img | elapsed 7.5 h | ETA 16.5 h
+[11-23 11:01:23]     1392/4460 | batch LPIPS 0.0559 | 128 ms/NFE/img | elapsed 7.6 h | ETA 16.4 h
+[11-23 11:02:12]     1396/4460 | batch LPIPS 0.0266 | 128 ms/NFE/img | elapsed 7.6 h | ETA 16.4 h
+[11-23 11:03:01]     1400/4460 | batch LPIPS 0.0437 | 128 ms/NFE/img | elapsed 7.6 h | ETA 16.4 h
+[11-23 11:03:49]     1404/4460 | batch LPIPS 0.0320 | 128 ms/NFE/img | elapsed 7.6 h | ETA 16.4 h
+[11-23 11:04:38]     1408/4460 | batch LPIPS 0.0765 | 128 ms/NFE/img | elapsed 7.6 h | ETA 16.4 h
+[11-23 11:05:27]     1412/4460 | batch LPIPS 0.0440 | 128 ms/NFE/img | elapsed 7.6 h | ETA 16.4 h
+[11-23 11:06:16]     1416/4460 | batch LPIPS 0.0366 | 128 ms/NFE/img | elapsed 7.6 h | ETA 16.4 h
+[11-23 11:07:04]     1420/4460 | batch LPIPS 0.0419 | 128 ms/NFE/img | elapsed 7.6 h | ETA 16.4 h
+[11-23 11:07:53]     1424/4460 | batch LPIPS 0.0522 | 128 ms/NFE/img | elapsed 7.7 h | ETA 16.3 h
+[11-23 11:08:41]     1428/4460 | batch LPIPS 0.0503 | 128 ms/NFE/img | elapsed 7.7 h | ETA 16.3 h
+[11-23 11:09:30]     1432/4460 | batch LPIPS 0.0497 | 128 ms/NFE/img | elapsed 7.7 h | ETA 16.3 h
+[11-23 11:10:19]     1436/4460 | batch LPIPS 0.0322 | 128 ms/NFE/img | elapsed 7.7 h | ETA 16.3 h
+[11-23 11:11:08]     1440/4460 | batch LPIPS 0.0536 | 128 ms/NFE/img | elapsed 7.7 h | ETA 16.3 h
+[11-23 11:11:57]     1444/4460 | batch LPIPS 0.0347 | 128 ms/NFE/img | elapsed 7.7 h | ETA 16.3 h
+[11-23 11:12:46]     1448/4460 | batch LPIPS 0.0550 | 128 ms/NFE/img | elapsed 7.7 h | ETA 16.3 h
+[11-23 11:13:34]     1452/4460 | batch LPIPS 0.0444 | 128 ms/NFE/img | elapsed 7.8 h | ETA 16.2 h
+[11-23 11:14:23]     1456/4460 | batch LPIPS 0.0407 | 128 ms/NFE/img | elapsed 7.8 h | ETA 16.2 h
+[11-23 11:15:12]     1460/4460 | batch LPIPS 0.0286 | 128 ms/NFE/img | elapsed 7.8 h | ETA 16.2 h
+[11-23 11:15:12] seed 1 | thin | theory_R36 [6-6-6-5-4-3-3-2-1] | NFE 230 | 100 images
+[11-23 11:17:10]     1464/4460 | batch LPIPS 0.0306 | 128 ms/NFE/img | elapsed 7.8 h | ETA 16.2 h
+[11-23 11:19:07]     1468/4460 | batch LPIPS 0.0286 | 128 ms/NFE/img | elapsed 7.8 h | ETA 16.2 h
+[11-23 11:21:05]     1472/4460 | batch LPIPS 0.0354 | 128 ms/NFE/img | elapsed 7.9 h | ETA 16.1 h
+[11-23 11:23:02]     1476/4460 | batch LPIPS 0.0449 | 128 ms/NFE/img | elapsed 7.9 h | ETA 16.1 h
+[11-23 11:25:00]     1480/4460 | batch LPIPS 0.0487 | 128 ms/NFE/img | elapsed 7.9 h | ETA 16.1 h
+[11-23 11:26:57]     1484/4460 | batch LPIPS 0.0351 | 128 ms/NFE/img | elapsed 8.0 h | ETA 16.0 h
+[11-23 11:28:55]     1488/4460 | batch LPIPS 0.0483 | 128 ms/NFE/img | elapsed 8.0 h | ETA 16.0 h
+[11-23 11:30:53]     1492/4460 | batch LPIPS 0.0467 | 128 ms/NFE/img | elapsed 8.0 h | ETA 16.0 h
+[11-23 11:32:50]     1496/4460 | batch LPIPS 0.0238 | 128 ms/NFE/img | elapsed 8.1 h | ETA 15.9 h
+[11-23 11:34:48]     1500/4460 | batch LPIPS 0.0361 | 128 ms/NFE/img | elapsed 8.1 h | ETA 15.9 h
+[11-23 11:36:45]     1504/4460 | batch LPIPS 0.0221 | 128 ms/NFE/img | elapsed 8.1 h | ETA 15.9 h
+[11-23 11:38:43]     1508/4460 | batch LPIPS 0.0635 | 128 ms/NFE/img | elapsed 8.2 h | ETA 15.8 h
+[11-23 11:40:40]     1512/4460 | batch LPIPS 0.0382 | 128 ms/NFE/img | elapsed 8.2 h | ETA 15.8 h
+[11-23 11:42:38]     1516/4460 | batch LPIPS 0.0290 | 128 ms/NFE/img | elapsed 8.2 h | ETA 15.8 h
+[11-23 11:44:36]     1520/4460 | batch LPIPS 0.0411 | 128 ms/NFE/img | elapsed 8.3 h | ETA 15.7 h
+[11-23 11:46:34]     1524/4460 | batch LPIPS 0.0450 | 128 ms/NFE/img | elapsed 8.3 h | ETA 15.7 h
+[11-23 11:48:31]     1528/4460 | batch LPIPS 0.0452 | 128 ms/NFE/img | elapsed 8.3 h | ETA 15.7 h
+[11-23 11:50:29]     1532/4460 | batch LPIPS 0.0468 | 128 ms/NFE/img | elapsed 8.4 h | ETA 15.6 h
+[11-23 11:52:26]     1536/4460 | batch LPIPS 0.0274 | 128 ms/NFE/img | elapsed 8.4 h | ETA 15.6 h
+[11-23 11:54:24]     1540/4460 | batch LPIPS 0.0481 | 128 ms/NFE/img | elapsed 8.4 h | ETA 15.6 h
+[11-23 11:56:22]     1544/4460 | batch LPIPS 0.0290 | 128 ms/NFE/img | elapsed 8.5 h | ETA 15.5 h
+[11-23 11:58:19]     1548/4460 | batch LPIPS 0.0488 | 128 ms/NFE/img | elapsed 8.5 h | ETA 15.5 h
+[11-23 12:00:17]     1552/4460 | batch LPIPS 0.0418 | 128 ms/NFE/img | elapsed 8.5 h | ETA 15.5 h
+[11-23 12:02:14]     1556/4460 | batch LPIPS 0.0323 | 128 ms/NFE/img | elapsed 8.6 h | ETA 15.4 h
+[11-23 12:04:12]     1560/4460 | batch LPIPS 0.0272 | 128 ms/NFE/img | elapsed 8.6 h | ETA 15.4 h
+[11-23 12:04:12] seed 1 | thin | late_start_R9_s35 [2-1-1-1-1-1-1-1-0] | NFE 95 | 100 images
+[11-23 12:05:01]     1564/4460 | batch LPIPS 0.0387 | 128 ms/NFE/img | elapsed 8.6 h | ETA 15.4 h
+[11-23 12:05:49]     1568/4460 | batch LPIPS 0.0361 | 128 ms/NFE/img | elapsed 8.6 h | ETA 15.4 h
+[11-23 12:06:38]     1572/4460 | batch LPIPS 0.0392 | 128 ms/NFE/img | elapsed 8.6 h | ETA 15.4 h
+[11-23 12:07:27]     1576/4460 | batch LPIPS 0.0575 | 128 ms/NFE/img | elapsed 8.7 h | ETA 15.3 h
+[11-23 12:08:16]     1580/4460 | batch LPIPS 0.0681 | 128 ms/NFE/img | elapsed 8.7 h | ETA 15.3 h
+[11-23 12:09:04]     1584/4460 | batch LPIPS 0.0503 | 128 ms/NFE/img | elapsed 8.7 h | ETA 15.3 h
+[11-23 12:09:53]     1588/4460 | batch LPIPS 0.0624 | 128 ms/NFE/img | elapsed 8.7 h | ETA 15.3 h
+[11-23 12:10:42]     1592/4460 | batch LPIPS 0.0585 | 128 ms/NFE/img | elapsed 8.7 h | ETA 15.3 h
+[11-23 12:11:30]     1596/4460 | batch LPIPS 0.0268 | 128 ms/NFE/img | elapsed 8.7 h | ETA 15.3 h
+[11-23 12:12:19]     1600/4460 | batch LPIPS 0.0510 | 128 ms/NFE/img | elapsed 8.7 h | ETA 15.3 h
+[11-23 12:13:07]     1604/4460 | batch LPIPS 0.0336 | 128 ms/NFE/img | elapsed 8.7 h | ETA 15.3 h
+[11-23 12:13:56]     1608/4460 | batch LPIPS 0.0785 | 128 ms/NFE/img | elapsed 8.8 h | ETA 15.2 h
+[11-23 12:14:45]     1612/4460 | batch LPIPS 0.0444 | 128 ms/NFE/img | elapsed 8.8 h | ETA 15.2 h
+[11-23 12:15:34]     1616/4460 | batch LPIPS 0.0388 | 128 ms/NFE/img | elapsed 8.8 h | ETA 15.2 h
+[11-23 12:16:22]     1620/4460 | batch LPIPS 0.0412 | 128 ms/NFE/img | elapsed 8.8 h | ETA 15.2 h
+[11-23 12:17:11]     1624/4460 | batch LPIPS 0.0569 | 128 ms/NFE/img | elapsed 8.8 h | ETA 15.2 h
+[11-23 12:18:00]     1628/4460 | batch LPIPS 0.0509 | 128 ms/NFE/img | elapsed 8.8 h | ETA 15.2 h
+[11-23 12:18:49]     1632/4460 | batch LPIPS 0.0490 | 128 ms/NFE/img | elapsed 8.8 h | ETA 15.2 h
+[11-23 12:19:37]     1636/4460 | batch LPIPS 0.0331 | 128 ms/NFE/img | elapsed 8.9 h | ETA 15.1 h
+[11-23 12:20:26]     1640/4460 | batch LPIPS 0.0557 | 128 ms/NFE/img | elapsed 8.9 h | ETA 15.1 h
+[11-23 12:21:15]     1644/4460 | batch LPIPS 0.0345 | 128 ms/NFE/img | elapsed 8.9 h | ETA 15.1 h
+[11-23 12:22:04]     1648/4460 | batch LPIPS 0.0592 | 128 ms/NFE/img | elapsed 8.9 h | ETA 15.1 h
+[11-23 12:22:52]     1652/4460 | batch LPIPS 0.0470 | 128 ms/NFE/img | elapsed 8.9 h | ETA 15.1 h
+[11-23 12:23:41]     1656/4460 | batch LPIPS 0.0422 | 128 ms/NFE/img | elapsed 8.9 h | ETA 15.1 h
+[11-23 12:24:30]     1660/4460 | batch LPIPS 0.0307 | 128 ms/NFE/img | elapsed 8.9 h | ETA 15.1 h
+[11-23 12:24:30] seed 1 | thin | late_start_R36_s25 [6-6-6-6-6-6-0-0-0] | NFE 230 | 100 images
+[11-23 12:26:27]     1664/4460 | batch LPIPS 0.0293 | 128 ms/NFE/img | elapsed 9.0 h | ETA 15.0 h
+[11-23 12:28:25]     1668/4460 | batch LPIPS 0.0281 | 128 ms/NFE/img | elapsed 9.0 h | ETA 15.0 h
+[11-23 12:30:23]     1672/4460 | batch LPIPS 0.0350 | 128 ms/NFE/img | elapsed 9.0 h | ETA 15.0 h
+[11-23 12:32:20]     1676/4460 | batch LPIPS 0.0447 | 128 ms/NFE/img | elapsed 9.1 h | ETA 14.9 h
+[11-23 12:34:17]     1680/4460 | batch LPIPS 0.0492 | 128 ms/NFE/img | elapsed 9.1 h | ETA 14.9 h
+[11-23 12:36:15]     1684/4460 | batch LPIPS 0.0331 | 128 ms/NFE/img | elapsed 9.1 h | ETA 14.9 h
+[11-23 12:38:12]     1688/4460 | batch LPIPS 0.0451 | 128 ms/NFE/img | elapsed 9.2 h | ETA 14.8 h
+[11-23 12:40:10]     1692/4460 | batch LPIPS 0.0453 | 128 ms/NFE/img | elapsed 9.2 h | ETA 14.8 h
+[11-23 12:42:08]     1696/4460 | batch LPIPS 0.0232 | 128 ms/NFE/img | elapsed 9.2 h | ETA 14.8 h
+[11-23 12:44:05]     1700/4460 | batch LPIPS 0.0363 | 128 ms/NFE/img | elapsed 9.3 h | ETA 14.7 h
+[11-23 12:46:02]     1704/4460 | batch LPIPS 0.0219 | 128 ms/NFE/img | elapsed 9.3 h | ETA 14.7 h
+[11-23 12:48:00]     1708/4460 | batch LPIPS 0.0631 | 128 ms/NFE/img | elapsed 9.3 h | ETA 14.7 h
+[11-23 12:49:58]     1712/4460 | batch LPIPS 0.0381 | 128 ms/NFE/img | elapsed 9.4 h | ETA 14.6 h
+[11-23 12:51:55]     1716/4460 | batch LPIPS 0.0287 | 128 ms/NFE/img | elapsed 9.4 h | ETA 14.6 h
+[11-23 12:53:53]     1720/4460 | batch LPIPS 0.0411 | 128 ms/NFE/img | elapsed 9.4 h | ETA 14.6 h
+[11-23 12:55:51]     1724/4460 | batch LPIPS 0.0464 | 128 ms/NFE/img | elapsed 9.5 h | ETA 14.5 h
+[11-23 12:57:48]     1728/4460 | batch LPIPS 0.0443 | 128 ms/NFE/img | elapsed 9.5 h | ETA 14.5 h
+[11-23 12:59:46]     1732/4460 | batch LPIPS 0.0444 | 128 ms/NFE/img | elapsed 9.5 h | ETA 14.5 h
+[11-23 13:01:44]     1736/4460 | batch LPIPS 0.0272 | 128 ms/NFE/img | elapsed 9.6 h | ETA 14.4 h
+[11-23 13:03:41]     1740/4460 | batch LPIPS 0.0474 | 128 ms/NFE/img | elapsed 9.6 h | ETA 14.4 h
+[11-23 13:05:39]     1744/4460 | batch LPIPS 0.0289 | 128 ms/NFE/img | elapsed 9.6 h | ETA 14.4 h
+[11-23 13:07:37]     1748/4460 | batch LPIPS 0.0451 | 128 ms/NFE/img | elapsed 9.7 h | ETA 14.3 h
+[11-23 13:09:35]     1752/4460 | batch LPIPS 0.0398 | 128 ms/NFE/img | elapsed 9.7 h | ETA 14.3 h
+[11-23 13:11:32]     1756/4460 | batch LPIPS 0.0323 | 128 ms/NFE/img | elapsed 9.7 h | ETA 14.3 h
+[11-23 13:13:30]     1760/4460 | batch LPIPS 0.0267 | 128 ms/NFE/img | elapsed 9.8 h | ETA 14.2 h
+[11-23 13:13:30] seed 1 | genhalf | uniform_R9 [1-1-1-1-1-1-1-1-1] | NFE 95 | 100 images
+[11-23 13:14:18]     1764/4460 | batch LPIPS 0.1791 | 128 ms/NFE/img | elapsed 9.8 h | ETA 14.2 h
+[11-23 13:15:07]     1768/4460 | batch LPIPS 0.1757 | 128 ms/NFE/img | elapsed 9.8 h | ETA 14.2 h
+[11-23 13:15:56]     1772/4460 | batch LPIPS 0.1938 | 128 ms/NFE/img | elapsed 9.8 h | ETA 14.2 h
+[11-23 13:16:44]     1776/4460 | batch LPIPS 0.2158 | 128 ms/NFE/img | elapsed 9.8 h | ETA 14.2 h
+[11-23 13:17:33]     1780/4460 | batch LPIPS 0.2155 | 128 ms/NFE/img | elapsed 9.8 h | ETA 14.2 h
+[11-23 13:18:22]     1784/4460 | batch LPIPS 0.1883 | 128 ms/NFE/img | elapsed 9.8 h | ETA 14.2 h
+[11-23 13:19:10]     1788/4460 | batch LPIPS 0.2351 | 128 ms/NFE/img | elapsed 9.8 h | ETA 14.1 h
+[11-23 13:19:59]     1792/4460 | batch LPIPS 0.2307 | 128 ms/NFE/img | elapsed 9.9 h | ETA 14.1 h
+[11-23 13:20:48]     1796/4460 | batch LPIPS 0.2220 | 128 ms/NFE/img | elapsed 9.9 h | ETA 14.1 h
+[11-23 13:21:36]     1800/4460 | batch LPIPS 0.1764 | 128 ms/NFE/img | elapsed 9.9 h | ETA 14.1 h
+[11-23 13:22:25]     1804/4460 | batch LPIPS 0.1920 | 128 ms/NFE/img | elapsed 9.9 h | ETA 14.1 h
+[11-23 13:23:14]     1808/4460 | batch LPIPS 0.2187 | 128 ms/NFE/img | elapsed 9.9 h | ETA 14.1 h
+[11-23 13:24:03]     1812/4460 | batch LPIPS 0.2273 | 128 ms/NFE/img | elapsed 9.9 h | ETA 14.1 h
+[11-23 13:24:51]     1816/4460 | batch LPIPS 0.1993 | 128 ms/NFE/img | elapsed 9.9 h | ETA 14.1 h
+[11-23 13:25:40]     1820/4460 | batch LPIPS 0.2448 | 128 ms/NFE/img | elapsed 10.0 h | ETA 14.0 h
+[11-23 13:26:29]     1824/4460 | batch LPIPS 0.2107 | 128 ms/NFE/img | elapsed 10.0 h | ETA 14.0 h
+[11-23 13:27:18]     1828/4460 | batch LPIPS 0.1902 | 128 ms/NFE/img | elapsed 10.0 h | ETA 14.0 h
+[11-23 13:28:06]     1832/4460 | batch LPIPS 0.2000 | 128 ms/NFE/img | elapsed 10.0 h | ETA 14.0 h
+[11-23 13:28:55]     1836/4460 | batch LPIPS 0.2363 | 128 ms/NFE/img | elapsed 10.0 h | ETA 14.0 h
+[11-23 13:29:44]     1840/4460 | batch LPIPS 0.2066 | 128 ms/NFE/img | elapsed 10.0 h | ETA 14.0 h
+[11-23 13:30:33]     1844/4460 | batch LPIPS 0.1656 | 128 ms/NFE/img | elapsed 10.0 h | ETA 14.0 h
+[11-23 13:31:22]     1848/4460 | batch LPIPS 0.2239 | 128 ms/NFE/img | elapsed 10.1 h | ETA 13.9 h
+[11-23 13:32:10]     1852/4460 | batch LPIPS 0.2368 | 128 ms/NFE/img | elapsed 10.1 h | ETA 13.9 h
+[11-23 13:32:59]     1856/4460 | batch LPIPS 0.2128 | 128 ms/NFE/img | elapsed 10.1 h | ETA 13.9 h
+[11-23 13:33:48]     1860/4460 | batch LPIPS 0.1815 | 128 ms/NFE/img | elapsed 10.1 h | ETA 13.9 h
+[11-23 13:33:48] seed 1 | genhalf | proportional_R9 [0-0-0-0-1-2-3-2-1] | NFE 95 | 100 images
+[11-23 13:34:37]     1864/4460 | batch LPIPS 0.2110 | 128 ms/NFE/img | elapsed 10.1 h | ETA 13.9 h
+[11-23 13:35:25]     1868/4460 | batch LPIPS 0.1603 | 128 ms/NFE/img | elapsed 10.1 h | ETA 13.9 h
+[11-23 13:36:14]     1872/4460 | batch LPIPS 0.1923 | 128 ms/NFE/img | elapsed 10.1 h | ETA 13.9 h
+[11-23 13:37:03]     1876/4460 | batch LPIPS 0.2086 | 128 ms/NFE/img | elapsed 10.1 h | ETA 13.9 h
+[11-23 13:37:51]     1880/4460 | batch LPIPS 0.2014 | 128 ms/NFE/img | elapsed 10.2 h | ETA 13.8 h
+[11-23 13:38:40]     1884/4460 | batch LPIPS 0.1781 | 128 ms/NFE/img | elapsed 10.2 h | ETA 13.8 h
+[11-23 13:39:29]     1888/4460 | batch LPIPS 0.2245 | 128 ms/NFE/img | elapsed 10.2 h | ETA 13.8 h
+[11-23 13:40:17]     1892/4460 | batch LPIPS 0.2185 | 128 ms/NFE/img | elapsed 10.2 h | ETA 13.8 h
+[11-23 13:41:06]     1896/4460 | batch LPIPS 0.2315 | 128 ms/NFE/img | elapsed 10.2 h | ETA 13.8 h
+[11-23 13:41:55]     1900/4460 | batch LPIPS 0.1612 | 128 ms/NFE/img | elapsed 10.2 h | ETA 13.8 h
+[11-23 13:42:43]     1904/4460 | batch LPIPS 0.1962 | 128 ms/NFE/img | elapsed 10.2 h | ETA 13.8 h
+[11-23 13:43:32]     1908/4460 | batch LPIPS 0.2080 | 128 ms/NFE/img | elapsed 10.3 h | ETA 13.7 h
+[11-23 13:44:21]     1912/4460 | batch LPIPS 0.2288 | 128 ms/NFE/img | elapsed 10.3 h | ETA 13.7 h
+[11-23 13:45:09]     1916/4460 | batch LPIPS 0.1957 | 128 ms/NFE/img | elapsed 10.3 h | ETA 13.7 h
+[11-23 13:45:58]     1920/4460 | batch LPIPS 0.2167 | 128 ms/NFE/img | elapsed 10.3 h | ETA 13.7 h
+[11-23 13:46:47]     1924/4460 | batch LPIPS 0.1985 | 128 ms/NFE/img | elapsed 10.3 h | ETA 13.7 h
+[11-23 13:47:36]     1928/4460 | batch LPIPS 0.1843 | 128 ms/NFE/img | elapsed 10.3 h | ETA 13.7 h
+[11-23 13:48:24]     1932/4460 | batch LPIPS 0.1770 | 128 ms/NFE/img | elapsed 10.3 h | ETA 13.7 h
+[11-23 13:49:13]     1936/4460 | batch LPIPS 0.2101 | 128 ms/NFE/img | elapsed 10.4 h | ETA 13.6 h
+[11-23 13:50:02]     1940/4460 | batch LPIPS 0.1921 | 128 ms/NFE/img | elapsed 10.4 h | ETA 13.6 h
+[11-23 13:50:51]     1944/4460 | batch LPIPS 0.1679 | 128 ms/NFE/img | elapsed 10.4 h | ETA 13.6 h
+[11-23 13:51:39]     1948/4460 | batch LPIPS 0.2237 | 128 ms/NFE/img | elapsed 10.4 h | ETA 13.6 h
+[11-23 13:52:28]     1952/4460 | batch LPIPS 0.2180 | 128 ms/NFE/img | elapsed 10.4 h | ETA 13.6 h
+[11-23 13:53:17]     1956/4460 | batch LPIPS 0.2124 | 128 ms/NFE/img | elapsed 10.4 h | ETA 13.6 h
+[11-23 13:54:06]     1960/4460 | batch LPIPS 0.1812 | 128 ms/NFE/img | elapsed 10.4 h | ETA 13.6 h
+[11-23 13:54:06] seed 1 | genhalf | exact_R9 [0-0-0-0-0-2-3-0-4] | NFE 95 | 100 images
+[11-23 13:54:55]     1964/4460 | batch LPIPS 0.2044 | 128 ms/NFE/img | elapsed 10.4 h | ETA 13.6 h
+[11-23 13:55:43]     1968/4460 | batch LPIPS 0.1670 | 128 ms/NFE/img | elapsed 10.5 h | ETA 13.5 h
+[11-23 13:56:32]     1972/4460 | batch LPIPS 0.2048 | 128 ms/NFE/img | elapsed 10.5 h | ETA 13.5 h
+[11-23 13:57:21]     1976/4460 | batch LPIPS 0.2280 | 128 ms/NFE/img | elapsed 10.5 h | ETA 13.5 h
+[11-23 13:58:09]     1980/4460 | batch LPIPS 0.2016 | 128 ms/NFE/img | elapsed 10.5 h | ETA 13.5 h
+[11-23 13:58:58]     1984/4460 | batch LPIPS 0.1685 | 128 ms/NFE/img | elapsed 10.5 h | ETA 13.5 h
+[11-23 13:59:47]     1988/4460 | batch LPIPS 0.2208 | 128 ms/NFE/img | elapsed 10.5 h | ETA 13.5 h
+[11-23 14:00:36]     1992/4460 | batch LPIPS 0.1922 | 128 ms/NFE/img | elapsed 10.5 h | ETA 13.5 h
+[11-23 14:01:25]     1996/4460 | batch LPIPS 0.2124 | 128 ms/NFE/img | elapsed 10.6 h | ETA 13.4 h
+[11-23 14:02:13]     2000/4460 | batch LPIPS 0.1830 | 128 ms/NFE/img | elapsed 10.6 h | ETA 13.4 h
+[11-23 14:03:02]     2004/4460 | batch LPIPS 0.1900 | 128 ms/NFE/img | elapsed 10.6 h | ETA 13.4 h
+[11-23 14:03:51]     2008/4460 | batch LPIPS 0.1979 | 128 ms/NFE/img | elapsed 10.6 h | ETA 13.4 h
+[11-23 14:04:39]     2012/4460 | batch LPIPS 0.2297 | 128 ms/NFE/img | elapsed 10.6 h | ETA 13.4 h
+[11-23 14:05:28]     2016/4460 | batch LPIPS 0.1885 | 128 ms/NFE/img | elapsed 10.6 h | ETA 13.4 h
+[11-23 14:06:17]     2020/4460 | batch LPIPS 0.2217 | 128 ms/NFE/img | elapsed 10.6 h | ETA 13.4 h
+[11-23 14:07:06]     2024/4460 | batch LPIPS 0.2080 | 128 ms/NFE/img | elapsed 10.6 h | ETA 13.4 h
+[11-23 14:07:54]     2028/4460 | batch LPIPS 0.1902 | 128 ms/NFE/img | elapsed 10.7 h | ETA 13.3 h
+[11-23 14:08:43]     2032/4460 | batch LPIPS 0.1721 | 128 ms/NFE/img | elapsed 10.7 h | ETA 13.3 h
+[11-23 14:09:32]     2036/4460 | batch LPIPS 0.2037 | 128 ms/NFE/img | elapsed 10.7 h | ETA 13.3 h
+[11-23 14:10:20]     2040/4460 | batch LPIPS 0.2005 | 128 ms/NFE/img | elapsed 10.7 h | ETA 13.3 h
+[11-23 14:11:09]     2044/4460 | batch LPIPS 0.1758 | 128 ms/NFE/img | elapsed 10.7 h | ETA 13.3 h
+[11-23 14:11:58]     2048/4460 | batch LPIPS 0.2406 | 128 ms/NFE/img | elapsed 10.7 h | ETA 13.3 h
+[11-23 14:12:47]     2052/4460 | batch LPIPS 0.2130 | 128 ms/NFE/img | elapsed 10.7 h | ETA 13.3 h
+[11-23 14:13:36]     2056/4460 | batch LPIPS 0.2047 | 128 ms/NFE/img | elapsed 10.8 h | ETA 13.2 h
+[11-23 14:14:24]     2060/4460 | batch LPIPS 0.1968 | 128 ms/NFE/img | elapsed 10.8 h | ETA 13.2 h
+[11-23 14:14:24] seed 1 | genhalf | theory_R9 [0-0-0-0-1-2-3-2-1] | NFE 95 | 100 images
+[11-23 14:15:13]     2064/4460 | batch LPIPS 0.2110 | 128 ms/NFE/img | elapsed 10.8 h | ETA 13.2 h
+[11-23 14:16:02]     2068/4460 | batch LPIPS 0.1603 | 128 ms/NFE/img | elapsed 10.8 h | ETA 13.2 h
+[11-23 14:16:51]     2072/4460 | batch LPIPS 0.1923 | 128 ms/NFE/img | elapsed 10.8 h | ETA 13.2 h
+[11-23 14:17:39]     2076/4460 | batch LPIPS 0.2086 | 128 ms/NFE/img | elapsed 10.8 h | ETA 13.2 h
+[11-23 14:18:28]     2080/4460 | batch LPIPS 0.2014 | 128 ms/NFE/img | elapsed 10.8 h | ETA 13.2 h
+[11-23 14:19:17]     2084/4460 | batch LPIPS 0.1781 | 128 ms/NFE/img | elapsed 10.9 h | ETA 13.2 h
+[11-23 14:20:06]     2088/4460 | batch LPIPS 0.2245 | 128 ms/NFE/img | elapsed 10.9 h | ETA 13.1 h
+[11-23 14:20:54]     2092/4460 | batch LPIPS 0.2185 | 128 ms/NFE/img | elapsed 10.9 h | ETA 13.1 h
+[11-23 14:21:44]     2096/4460 | batch LPIPS 0.2315 | 128 ms/NFE/img | elapsed 10.9 h | ETA 13.1 h
+[11-23 14:22:32]     2100/4460 | batch LPIPS 0.1612 | 128 ms/NFE/img | elapsed 10.9 h | ETA 13.1 h
+[11-23 14:23:21]     2104/4460 | batch LPIPS 0.1962 | 128 ms/NFE/img | elapsed 10.9 h | ETA 13.1 h
+[11-23 14:24:10]     2108/4460 | batch LPIPS 0.2080 | 128 ms/NFE/img | elapsed 10.9 h | ETA 13.1 h
+[11-23 14:24:58]     2112/4460 | batch LPIPS 0.2288 | 128 ms/NFE/img | elapsed 10.9 h | ETA 13.1 h
+[11-23 14:25:47]     2116/4460 | batch LPIPS 0.1957 | 128 ms/NFE/img | elapsed 11.0 h | ETA 13.0 h
+[11-23 14:26:36]     2120/4460 | batch LPIPS 0.2167 | 128 ms/NFE/img | elapsed 11.0 h | ETA 13.0 h
+[11-23 14:27:24]     2124/4460 | batch LPIPS 0.1985 | 128 ms/NFE/img | elapsed 11.0 h | ETA 13.0 h
+[11-23 14:28:13]     2128/4460 | batch LPIPS 0.1843 | 128 ms/NFE/img | elapsed 11.0 h | ETA 13.0 h
+[11-23 14:29:02]     2132/4460 | batch LPIPS 0.1770 | 128 ms/NFE/img | elapsed 11.0 h | ETA 13.0 h
+[11-23 14:29:51]     2136/4460 | batch LPIPS 0.2101 | 128 ms/NFE/img | elapsed 11.0 h | ETA 13.0 h
+[11-23 14:30:39]     2140/4460 | batch LPIPS 0.1921 | 128 ms/NFE/img | elapsed 11.0 h | ETA 13.0 h
+[11-23 14:31:28]     2144/4460 | batch LPIPS 0.1679 | 128 ms/NFE/img | elapsed 11.1 h | ETA 12.9 h
+[11-23 14:32:17]     2148/4460 | batch LPIPS 0.2237 | 128 ms/NFE/img | elapsed 11.1 h | ETA 12.9 h
+[11-23 14:33:06]     2152/4460 | batch LPIPS 0.2180 | 128 ms/NFE/img | elapsed 11.1 h | ETA 12.9 h
+[11-23 14:33:54]     2156/4460 | batch LPIPS 0.2124 | 128 ms/NFE/img | elapsed 11.1 h | ETA 12.9 h
+[11-23 14:34:43]     2160/4460 | batch LPIPS 0.1812 | 128 ms/NFE/img | elapsed 11.1 h | ETA 12.9 h
+[11-23 14:34:43] seed 1 | genhalf | uniform_R36 [4-4-4-4-4-4-4-4-4] | NFE 230 | 100 images
+[11-23 14:36:41]     2164/4460 | batch LPIPS 0.1991 | 128 ms/NFE/img | elapsed 11.1 h | ETA 12.9 h
+[11-23 14:38:39]     2168/4460 | batch LPIPS 0.1577 | 128 ms/NFE/img | elapsed 11.2 h | ETA 12.8 h
+[11-23 14:40:37]     2172/4460 | batch LPIPS 0.1631 | 128 ms/NFE/img | elapsed 11.2 h | ETA 12.8 h
+[11-23 14:42:34]     2176/4460 | batch LPIPS 0.2029 | 128 ms/NFE/img | elapsed 11.2 h | ETA 12.8 h
+[11-23 14:44:32]     2180/4460 | batch LPIPS 0.2114 | 128 ms/NFE/img | elapsed 11.3 h | ETA 12.7 h
+[11-23 14:46:29]     2184/4460 | batch LPIPS 0.1726 | 128 ms/NFE/img | elapsed 11.3 h | ETA 12.7 h
+[11-23 14:48:27]     2188/4460 | batch LPIPS 0.2205 | 128 ms/NFE/img | elapsed 11.3 h | ETA 12.7 h
+[11-23 14:50:25]     2192/4460 | batch LPIPS 0.1852 | 128 ms/NFE/img | elapsed 11.4 h | ETA 12.6 h
+[11-23 14:52:22]     2196/4460 | batch LPIPS 0.2166 | 128 ms/NFE/img | elapsed 11.4 h | ETA 12.6 h
+[11-23 14:54:20]     2200/4460 | batch LPIPS 0.1814 | 128 ms/NFE/img | elapsed 11.4 h | ETA 12.6 h
+[11-23 14:56:18]     2204/4460 | batch LPIPS 0.2009 | 128 ms/NFE/img | elapsed 11.5 h | ETA 12.5 h
+[11-23 14:58:15]     2208/4460 | batch LPIPS 0.1888 | 128 ms/NFE/img | elapsed 11.5 h | ETA 12.5 h
+[11-23 15:00:13]     2212/4460 | batch LPIPS 0.2118 | 128 ms/NFE/img | elapsed 11.5 h | ETA 12.5 h
+[11-23 15:02:10]     2216/4460 | batch LPIPS 0.1749 | 128 ms/NFE/img | elapsed 11.6 h | ETA 12.4 h
+[11-23 15:04:08]     2220/4460 | batch LPIPS 0.2170 | 128 ms/NFE/img | elapsed 11.6 h | ETA 12.4 h
+[11-23 15:06:06]     2224/4460 | batch LPIPS 0.2176 | 128 ms/NFE/img | elapsed 11.6 h | ETA 12.4 h
+[11-23 15:08:04]     2228/4460 | batch LPIPS 0.1869 | 128 ms/NFE/img | elapsed 11.7 h | ETA 12.3 h
+[11-23 15:10:01]     2232/4460 | batch LPIPS 0.1624 | 128 ms/NFE/img | elapsed 11.7 h | ETA 12.3 h
+[11-23 15:11:59]     2236/4460 | batch LPIPS 0.2038 | 128 ms/NFE/img | elapsed 11.7 h | ETA 12.3 h
+[11-23 15:13:56]     2240/4460 | batch LPIPS 0.1871 | 128 ms/NFE/img | elapsed 11.8 h | ETA 12.2 h
+[11-23 15:15:54]     2244/4460 | batch LPIPS 0.1961 | 128 ms/NFE/img | elapsed 11.8 h | ETA 12.2 h
+[11-23 15:17:51]     2248/4460 | batch LPIPS 0.2219 | 128 ms/NFE/img | elapsed 11.8 h | ETA 12.2 h
+[11-23 15:19:49]     2252/4460 | batch LPIPS 0.2008 | 128 ms/NFE/img | elapsed 11.9 h | ETA 12.1 h
+[11-23 15:21:47]     2256/4460 | batch LPIPS 0.1753 | 128 ms/NFE/img | elapsed 11.9 h | ETA 12.1 h
+[11-23 15:23:45]     2260/4460 | batch LPIPS 0.1770 | 128 ms/NFE/img | elapsed 11.9 h | ETA 12.1 h
+[11-23 15:23:45] seed 1 | genhalf | proportional_R36 [0-0-0-1-4-7-12-9-3] | NFE 230 | 100 images
+[11-23 15:25:42]     2264/4460 | batch LPIPS 0.1877 | 128 ms/NFE/img | elapsed 12.0 h | ETA 12.0 h
+[11-23 15:27:40]     2268/4460 | batch LPIPS 0.1541 | 128 ms/NFE/img | elapsed 12.0 h | ETA 12.0 h
+[11-23 15:29:38]     2272/4460 | batch LPIPS 0.1732 | 128 ms/NFE/img | elapsed 12.0 h | ETA 12.0 h
+[11-23 15:31:36]     2276/4460 | batch LPIPS 0.2007 | 128 ms/NFE/img | elapsed 12.1 h | ETA 11.9 h
+[11-23 15:33:33]     2280/4460 | batch LPIPS 0.2066 | 128 ms/NFE/img | elapsed 12.1 h | ETA 11.9 h
+[11-23 15:35:31]     2284/4460 | batch LPIPS 0.1778 | 128 ms/NFE/img | elapsed 12.1 h | ETA 11.9 h
+[11-23 15:37:28]     2288/4460 | batch LPIPS 0.2179 | 128 ms/NFE/img | elapsed 12.2 h | ETA 11.8 h
+[11-23 15:39:25]     2292/4460 | batch LPIPS 0.1837 | 128 ms/NFE/img | elapsed 12.2 h | ETA 11.8 h
+[11-23 15:41:23]     2296/4460 | batch LPIPS 0.2202 | 128 ms/NFE/img | elapsed 12.2 h | ETA 11.8 h
+[11-23 15:43:21]     2300/4460 | batch LPIPS 0.1740 | 128 ms/NFE/img | elapsed 12.3 h | ETA 11.7 h
+[11-23 15:45:19]     2304/4460 | batch LPIPS 0.1791 | 128 ms/NFE/img | elapsed 12.3 h | ETA 11.7 h
+[11-23 15:47:24]     2308/4460 | batch LPIPS 0.2007 | 128 ms/NFE/img | elapsed 12.3 h | ETA 11.7 h
+[11-23 15:49:26]     2312/4460 | batch LPIPS 0.1982 | 128 ms/NFE/img | elapsed 12.4 h | ETA 11.7 h
+[11-23 15:51:29]     2316/4460 | batch LPIPS 0.1674 | 128 ms/NFE/img | elapsed 12.4 h | ETA 11.6 h
+[11-23 15:53:31]     2320/4460 | batch LPIPS 0.2003 | 128 ms/NFE/img | elapsed 12.4 h | ETA 11.6 h
+[11-23 15:55:31]     2324/4460 | batch LPIPS 0.1936 | 128 ms/NFE/img | elapsed 12.5 h | ETA 11.6 h
+[11-23 15:57:28]     2328/4460 | batch LPIPS 0.1829 | 128 ms/NFE/img | elapsed 12.5 h | ETA 11.5 h
+[11-23 15:59:33]     2332/4460 | batch LPIPS 0.1563 | 128 ms/NFE/img | elapsed 12.5 h | ETA 11.5 h
+[11-23 16:01:37]     2336/4460 | batch LPIPS 0.2081 | 128 ms/NFE/img | elapsed 12.6 h | ETA 11.5 h
+[11-23 16:03:42]     2340/4460 | batch LPIPS 0.1955 | 128 ms/NFE/img | elapsed 12.6 h | ETA 11.4 h
+[11-23 16:05:46]     2344/4460 | batch LPIPS 0.1637 | 128 ms/NFE/img | elapsed 12.6 h | ETA 11.4 h
+[11-23 16:07:51]     2348/4460 | batch LPIPS 0.1998 | 128 ms/NFE/img | elapsed 12.7 h | ETA 11.4 h
+[11-23 16:09:52]     2352/4460 | batch LPIPS 0.2050 | 128 ms/NFE/img | elapsed 12.7 h | ETA 11.3 h
+[11-23 16:11:54]     2356/4460 | batch LPIPS 0.1659 | 128 ms/NFE/img | elapsed 12.7 h | ETA 11.3 h
+[11-23 16:14:14]     2360/4460 | batch LPIPS 0.1680 | 128 ms/NFE/img | elapsed 12.8 h | ETA 11.3 h
+[11-23 16:14:14] seed 1 | genhalf | exact_R36 [0-0-0-0-8-8-8-8-4] | NFE 230 | 100 images
+[11-23 16:16:21]     2364/4460 | batch LPIPS 0.1947 | 128 ms/NFE/img | elapsed 12.8 h | ETA 11.2 h
+[11-23 16:18:20]     2368/4460 | batch LPIPS 0.1427 | 128 ms/NFE/img | elapsed 12.8 h | ETA 11.2 h
+[11-23 16:20:18]     2372/4460 | batch LPIPS 0.1602 | 128 ms/NFE/img | elapsed 12.9 h | ETA 11.2 h
+[11-23 16:22:16]     2376/4460 | batch LPIPS 0.1971 | 128 ms/NFE/img | elapsed 12.9 h | ETA 11.1 h
+[11-23 16:24:14]     2380/4460 | batch LPIPS 0.2105 | 128 ms/NFE/img | elapsed 12.9 h | ETA 11.1 h
+[11-23 16:26:12]     2384/4460 | batch LPIPS 0.1811 | 128 ms/NFE/img | elapsed 13.0 h | ETA 11.1 h
+[11-23 16:28:10]     2388/4460 | batch LPIPS 0.2170 | 128 ms/NFE/img | elapsed 13.0 h | ETA 11.1 h
+[11-23 16:30:08]     2392/4460 | batch LPIPS 0.1809 | 128 ms/NFE/img | elapsed 13.0 h | ETA 11.0 h
+[11-23 16:32:07]     2396/4460 | batch LPIPS 0.2178 | 128 ms/NFE/img | elapsed 13.1 h | ETA 11.0 h
+[11-23 16:34:05]     2400/4460 | batch LPIPS 0.1692 | 128 ms/NFE/img | elapsed 13.1 h | ETA 11.0 h
+[11-23 16:36:02]     2404/4460 | batch LPIPS 0.1828 | 128 ms/NFE/img | elapsed 13.1 h | ETA 10.9 h
+[11-23 16:38:00]     2408/4460 | batch LPIPS 0.2069 | 128 ms/NFE/img | elapsed 13.2 h | ETA 10.9 h
+[11-23 16:39:58]     2412/4460 | batch LPIPS 0.1928 | 128 ms/NFE/img | elapsed 13.2 h | ETA 10.9 h
+[11-23 16:41:56]     2416/4460 | batch LPIPS 0.1613 | 128 ms/NFE/img | elapsed 13.2 h | ETA 10.8 h
+[11-23 16:43:53]     2420/4460 | batch LPIPS 0.2045 | 128 ms/NFE/img | elapsed 13.3 h | ETA 10.8 h
+[11-23 16:45:51]     2424/4460 | batch LPIPS 0.2004 | 128 ms/NFE/img | elapsed 13.3 h | ETA 10.8 h
+[11-23 16:47:49]     2428/4460 | batch LPIPS 0.1787 | 128 ms/NFE/img | elapsed 13.3 h | ETA 10.7 h
+[11-23 16:49:47]     2432/4460 | batch LPIPS 0.1539 | 128 ms/NFE/img | elapsed 13.4 h | ETA 10.7 h
+[11-23 16:51:45]     2436/4460 | batch LPIPS 0.2027 | 128 ms/NFE/img | elapsed 13.4 h | ETA 10.7 h
+[11-23 16:53:43]     2440/4460 | batch LPIPS 0.2056 | 128 ms/NFE/img | elapsed 13.4 h | ETA 10.6 h
+[11-23 16:55:40]     2444/4460 | batch LPIPS 0.1627 | 128 ms/NFE/img | elapsed 13.5 h | ETA 10.6 h
+[11-23 16:57:38]     2448/4460 | batch LPIPS 0.2018 | 128 ms/NFE/img | elapsed 13.5 h | ETA 10.6 h
+[11-23 16:59:36]     2452/4460 | batch LPIPS 0.1944 | 128 ms/NFE/img | elapsed 13.5 h | ETA 10.5 h
+[11-23 17:01:34]     2456/4460 | batch LPIPS 0.1738 | 128 ms/NFE/img | elapsed 13.6 h | ETA 10.5 h
+[11-23 17:03:32]     2460/4460 | batch LPIPS 0.1641 | 128 ms/NFE/img | elapsed 13.6 h | ETA 10.5 h
+[11-23 17:03:32] seed 1 | genhalf | theory_R36 [1-1-2-4-5-8-7-5-3] | NFE 230 | 100 images
+[11-23 17:05:30]     2464/4460 | batch LPIPS 0.2001 | 128 ms/NFE/img | elapsed 13.6 h | ETA 10.4 h
+[11-23 17:07:27]     2468/4460 | batch LPIPS 0.1553 | 128 ms/NFE/img | elapsed 13.7 h | ETA 10.4 h
+[11-23 17:09:26]     2472/4460 | batch LPIPS 0.1643 | 128 ms/NFE/img | elapsed 13.7 h | ETA 10.4 h
+[11-23 17:11:24]     2476/4460 | batch LPIPS 0.1980 | 128 ms/NFE/img | elapsed 13.7 h | ETA 10.3 h
+[11-23 17:13:21]     2480/4460 | batch LPIPS 0.2075 | 128 ms/NFE/img | elapsed 13.8 h | ETA 10.3 h
+[11-23 17:15:19]     2484/4460 | batch LPIPS 0.1703 | 128 ms/NFE/img | elapsed 13.8 h | ETA 10.3 h
+[11-23 17:17:17]     2488/4460 | batch LPIPS 0.2149 | 128 ms/NFE/img | elapsed 13.8 h | ETA 10.2 h
+[11-23 17:19:15]     2492/4460 | batch LPIPS 0.1700 | 128 ms/NFE/img | elapsed 13.9 h | ETA 10.2 h
+[11-23 17:21:13]     2496/4460 | batch LPIPS 0.2279 | 128 ms/NFE/img | elapsed 13.9 h | ETA 10.2 h
+[11-23 17:23:11]     2500/4460 | batch LPIPS 0.1715 | 128 ms/NFE/img | elapsed 13.9 h | ETA 10.1 h
+[11-23 17:25:09]     2504/4460 | batch LPIPS 0.1887 | 128 ms/NFE/img | elapsed 13.9 h | ETA 10.1 h
+[11-23 17:27:07]     2508/4460 | batch LPIPS 0.1961 | 128 ms/NFE/img | elapsed 14.0 h | ETA 10.1 h
+[11-23 17:29:05]     2512/4460 | batch LPIPS 0.1999 | 128 ms/NFE/img | elapsed 14.0 h | ETA 10.0 h
+[11-23 17:31:06]     2516/4460 | batch LPIPS 0.1690 | 128 ms/NFE/img | elapsed 14.0 h | ETA 10.0 h
+[11-23 17:33:10]     2520/4460 | batch LPIPS 0.2081 | 128 ms/NFE/img | elapsed 14.1 h | ETA 10.0 h
+[11-23 17:35:16]     2524/4460 | batch LPIPS 0.2048 | 128 ms/NFE/img | elapsed 14.1 h | ETA 9.9 h
+[11-23 17:37:20]     2528/4460 | batch LPIPS 0.1912 | 128 ms/NFE/img | elapsed 14.2 h | ETA 9.9 h
+[11-23 17:39:25]     2532/4460 | batch LPIPS 0.1567 | 128 ms/NFE/img | elapsed 14.2 h | ETA 9.9 h
+[11-23 17:41:27]     2536/4460 | batch LPIPS 0.2112 | 128 ms/NFE/img | elapsed 14.2 h | ETA 9.8 h
+[11-23 17:43:32]     2540/4460 | batch LPIPS 0.1835 | 128 ms/NFE/img | elapsed 14.3 h | ETA 9.8 h
+[11-23 17:45:36]     2544/4460 | batch LPIPS 0.1617 | 128 ms/NFE/img | elapsed 14.3 h | ETA 9.8 h
+[11-23 17:47:37]     2548/4460 | batch LPIPS 0.2162 | 128 ms/NFE/img | elapsed 14.3 h | ETA 9.7 h
+[11-23 17:49:35]     2552/4460 | batch LPIPS 0.2073 | 128 ms/NFE/img | elapsed 14.4 h | ETA 9.7 h
+[11-23 17:51:33]     2556/4460 | batch LPIPS 0.1758 | 128 ms/NFE/img | elapsed 14.4 h | ETA 9.7 h
+[11-23 17:53:32]     2560/4460 | batch LPIPS 0.1758 | 128 ms/NFE/img | elapsed 14.4 h | ETA 9.6 h
+[11-23 17:53:32] seed 1 | genhalf | none [0-0-0-0-0-0-0-0-0] | NFE 50 | 100 images
+[11-23 17:53:57]     2564/4460 | batch LPIPS 0.2021 | 128 ms/NFE/img | elapsed 14.4 h | ETA 9.6 h
+[11-23 17:54:23]     2568/4460 | batch LPIPS 0.1810 | 128 ms/NFE/img | elapsed 14.4 h | ETA 9.6 h
+[11-23 17:54:49]     2572/4460 | batch LPIPS 0.2091 | 128 ms/NFE/img | elapsed 14.4 h | ETA 9.6 h
+[11-23 17:55:15]     2576/4460 | batch LPIPS 0.2316 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:55:40]     2580/4460 | batch LPIPS 0.2213 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:56:06]     2584/4460 | batch LPIPS 0.1860 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:56:32]     2588/4460 | batch LPIPS 0.2464 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:56:57]     2592/4460 | batch LPIPS 0.2518 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:57:24]     2596/4460 | batch LPIPS 0.2303 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:57:49]     2600/4460 | batch LPIPS 0.1886 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:58:15]     2604/4460 | batch LPIPS 0.1963 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:58:41]     2608/4460 | batch LPIPS 0.1917 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:59:07]     2612/4460 | batch LPIPS 0.2157 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.6 h
+[11-23 17:59:32]     2616/4460 | batch LPIPS 0.2059 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.5 h
+[11-23 17:59:59]     2620/4460 | batch LPIPS 0.2342 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.5 h
+[11-23 18:00:25]     2624/4460 | batch LPIPS 0.2310 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.5 h
+[11-23 18:00:52]     2628/4460 | batch LPIPS 0.2494 | 128 ms/NFE/img | elapsed 14.5 h | ETA 9.5 h
+[11-23 18:01:18]     2632/4460 | batch LPIPS 0.2254 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:01:44]     2636/4460 | batch LPIPS 0.2099 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:02:09]     2640/4460 | batch LPIPS 0.2033 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:02:35]     2644/4460 | batch LPIPS 0.1657 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:03:01]     2648/4460 | batch LPIPS 0.2172 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:03:26]     2652/4460 | batch LPIPS 0.2505 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:03:52]     2656/4460 | batch LPIPS 0.2444 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:04:18]     2660/4460 | batch LPIPS 0.2291 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:04:18] seed 1 | genhalf | ddnm [0-0-0-0-0-0-0-0-0] | NFE 50 | 100 images
+[11-23 18:04:44]     2664/4460 | batch LPIPS 0.2445 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:05:10]     2668/4460 | batch LPIPS 0.2189 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:05:35]     2672/4460 | batch LPIPS 0.2483 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.5 h
+[11-23 18:06:01]     2676/4460 | batch LPIPS 0.2360 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.4 h
+[11-23 18:06:27]     2680/4460 | batch LPIPS 0.2491 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.4 h
+[11-23 18:06:53]     2684/4460 | batch LPIPS 0.2097 | 128 ms/NFE/img | elapsed 14.6 h | ETA 9.4 h
+[11-23 18:07:20]     2688/4460 | batch LPIPS 0.2496 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:07:45]     2692/4460 | batch LPIPS 0.2387 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:08:11]     2696/4460 | batch LPIPS 0.2339 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:08:37]     2700/4460 | batch LPIPS 0.1933 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:09:03]     2704/4460 | batch LPIPS 0.2391 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:09:29]     2708/4460 | batch LPIPS 0.2002 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:09:55]     2712/4460 | batch LPIPS 0.2183 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:10:20]     2716/4460 | batch LPIPS 0.2096 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:10:46]     2720/4460 | batch LPIPS 0.2503 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:11:12]     2724/4460 | batch LPIPS 0.2568 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:11:38]     2728/4460 | batch LPIPS 0.2533 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.4 h
+[11-23 18:12:04]     2732/4460 | batch LPIPS 0.2090 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.3 h
+[11-23 18:12:30]     2736/4460 | batch LPIPS 0.2327 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.3 h
+[11-23 18:12:55]     2740/4460 | batch LPIPS 0.2294 | 128 ms/NFE/img | elapsed 14.7 h | ETA 9.3 h
+[11-23 18:13:21]     2744/4460 | batch LPIPS 0.1752 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.3 h
+[11-23 18:13:47]     2748/4460 | batch LPIPS 0.2420 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.3 h
+[11-23 18:14:13]     2752/4460 | batch LPIPS 0.2432 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.3 h
+[11-23 18:14:38]     2756/4460 | batch LPIPS 0.2333 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.3 h
+[11-23 18:15:04]     2760/4460 | batch LPIPS 0.2276 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.3 h
+[11-23 18:15:04] seed 2 | thick | theory_R9 [1-0-0-0-1-2-2-2-1] | NFE 95 | 100 images
+[11-23 18:15:53]     2764/4460 | batch LPIPS 0.0559 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.3 h
+[11-23 18:16:42]     2768/4460 | batch LPIPS 0.0602 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.3 h
+[11-23 18:17:30]     2772/4460 | batch LPIPS 0.0784 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.3 h
+[11-23 18:18:19]     2776/4460 | batch LPIPS 0.1069 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.2 h
+[11-23 18:19:08]     2780/4460 | batch LPIPS 0.0459 | 128 ms/NFE/img | elapsed 14.8 h | ETA 9.2 h
+[11-23 18:19:57]     2784/4460 | batch LPIPS 0.0618 | 128 ms/NFE/img | elapsed 14.9 h | ETA 9.2 h
+[11-23 18:20:45]     2788/4460 | batch LPIPS 0.0726 | 128 ms/NFE/img | elapsed 14.9 h | ETA 9.2 h
+[11-23 18:21:34]     2792/4460 | batch LPIPS 0.0431 | 128 ms/NFE/img | elapsed 14.9 h | ETA 9.2 h
+[11-23 18:22:23]     2796/4460 | batch LPIPS 0.0734 | 128 ms/NFE/img | elapsed 14.9 h | ETA 9.2 h
+[11-23 18:23:12]     2800/4460 | batch LPIPS 0.0799 | 128 ms/NFE/img | elapsed 14.9 h | ETA 9.2 h
+[11-23 18:24:00]     2804/4460 | batch LPIPS 0.0781 | 128 ms/NFE/img | elapsed 14.9 h | ETA 9.1 h
+[11-23 18:24:49]     2808/4460 | batch LPIPS 0.0519 | 128 ms/NFE/img | elapsed 14.9 h | ETA 9.1 h
+[11-23 18:25:38]     2812/4460 | batch LPIPS 0.0608 | 128 ms/NFE/img | elapsed 15.0 h | ETA 9.1 h
+[11-23 18:26:26]     2816/4460 | batch LPIPS 0.1023 | 128 ms/NFE/img | elapsed 15.0 h | ETA 9.1 h
+[11-23 18:27:15]     2820/4460 | batch LPIPS 0.0994 | 128 ms/NFE/img | elapsed 15.0 h | ETA 9.1 h
+[11-23 18:28:04]     2824/4460 | batch LPIPS 0.0634 | 128 ms/NFE/img | elapsed 15.0 h | ETA 9.1 h
+[11-23 18:28:53]     2828/4460 | batch LPIPS 0.0794 | 128 ms/NFE/img | elapsed 15.0 h | ETA 9.1 h
+[11-23 18:29:41]     2832/4460 | batch LPIPS 0.0846 | 128 ms/NFE/img | elapsed 15.0 h | ETA 9.0 h
+[11-23 18:30:30]     2836/4460 | batch LPIPS 0.0751 | 128 ms/NFE/img | elapsed 15.0 h | ETA 9.0 h
+[11-23 18:31:19]     2840/4460 | batch LPIPS 0.0624 | 128 ms/NFE/img | elapsed 15.1 h | ETA 9.0 h
+[11-23 18:32:08]     2844/4460 | batch LPIPS 0.0987 | 128 ms/NFE/img | elapsed 15.1 h | ETA 9.0 h
+[11-23 18:32:57]     2848/4460 | batch LPIPS 0.0830 | 128 ms/NFE/img | elapsed 15.1 h | ETA 9.0 h
+[11-23 18:33:45]     2852/4460 | batch LPIPS 0.1038 | 128 ms/NFE/img | elapsed 15.1 h | ETA 9.0 h
+[11-23 18:34:34]     2856/4460 | batch LPIPS 0.0787 | 128 ms/NFE/img | elapsed 15.1 h | ETA 9.0 h
+[11-23 18:35:23]     2860/4460 | batch LPIPS 0.0933 | 128 ms/NFE/img | elapsed 15.1 h | ETA 9.0 h
+[11-23 18:35:23] seed 2 | thick | theory_R36 [2-3-4-5-6-6-5-3-2] | NFE 230 | 100 images
+[11-23 18:37:20]     2864/4460 | batch LPIPS 0.0477 | 128 ms/NFE/img | elapsed 15.2 h | ETA 8.9 h
+[11-23 18:39:18]     2868/4460 | batch LPIPS 0.0466 | 128 ms/NFE/img | elapsed 15.2 h | ETA 8.9 h
+[11-23 18:41:16]     2872/4460 | batch LPIPS 0.0717 | 128 ms/NFE/img | elapsed 15.2 h | ETA 8.9 h
+[11-23 18:43:14]     2876/4460 | batch LPIPS 0.1076 | 128 ms/NFE/img | elapsed 15.3 h | ETA 8.8 h
+[11-23 18:45:12]     2880/4460 | batch LPIPS 0.0441 | 128 ms/NFE/img | elapsed 15.3 h | ETA 8.8 h
+[11-23 18:47:09]     2884/4460 | batch LPIPS 0.0711 | 128 ms/NFE/img | elapsed 15.3 h | ETA 8.8 h
+[11-23 18:49:07]     2888/4460 | batch LPIPS 0.0739 | 128 ms/NFE/img | elapsed 15.3 h | ETA 8.7 h
+[11-23 18:51:05]     2892/4460 | batch LPIPS 0.0342 | 128 ms/NFE/img | elapsed 15.4 h | ETA 8.7 h
+[11-23 18:53:03]     2896/4460 | batch LPIPS 0.0655 | 128 ms/NFE/img | elapsed 15.4 h | ETA 8.7 h
+[11-23 18:55:01]     2900/4460 | batch LPIPS 0.0690 | 128 ms/NFE/img | elapsed 15.4 h | ETA 8.6 h
+[11-23 18:57:00]     2904/4460 | batch LPIPS 0.0794 | 128 ms/NFE/img | elapsed 15.5 h | ETA 8.6 h
+[11-23 18:58:58]     2908/4460 | batch LPIPS 0.0460 | 128 ms/NFE/img | elapsed 15.5 h | ETA 8.6 h
+[11-23 19:00:56]     2912/4460 | batch LPIPS 0.0545 | 128 ms/NFE/img | elapsed 15.5 h | ETA 8.5 h
+[11-23 19:02:54]     2916/4460 | batch LPIPS 0.0834 | 128 ms/NFE/img | elapsed 15.6 h | ETA 8.5 h
+[11-23 19:04:51]     2920/4460 | batch LPIPS 0.0927 | 128 ms/NFE/img | elapsed 15.6 h | ETA 8.5 h
+[11-23 19:06:49]     2924/4460 | batch LPIPS 0.0511 | 128 ms/NFE/img | elapsed 15.6 h | ETA 8.4 h
+[11-23 19:08:46]     2928/4460 | batch LPIPS 0.0614 | 128 ms/NFE/img | elapsed 15.7 h | ETA 8.4 h
+[11-23 19:10:44]     2932/4460 | batch LPIPS 0.0760 | 128 ms/NFE/img | elapsed 15.7 h | ETA 8.4 h
+[11-23 19:12:42]     2936/4460 | batch LPIPS 0.0658 | 128 ms/NFE/img | elapsed 15.7 h | ETA 8.3 h
+[11-23 19:14:40]     2940/4460 | batch LPIPS 0.0655 | 128 ms/NFE/img | elapsed 15.8 h | ETA 8.3 h
+[11-23 19:16:37]     2944/4460 | batch LPIPS 0.0746 | 128 ms/NFE/img | elapsed 15.8 h | ETA 8.3 h
+[11-23 19:18:35]     2948/4460 | batch LPIPS 0.0777 | 128 ms/NFE/img | elapsed 15.8 h | ETA 8.2 h
+[11-23 19:20:33]     2952/4460 | batch LPIPS 0.0930 | 128 ms/NFE/img | elapsed 15.9 h | ETA 8.2 h
+[11-23 19:22:30]     2956/4460 | batch LPIPS 0.0796 | 128 ms/NFE/img | elapsed 15.9 h | ETA 8.2 h
+[11-23 19:24:28]     2960/4460 | batch LPIPS 0.0841 | 128 ms/NFE/img | elapsed 15.9 h | ETA 8.1 h
+[11-23 19:24:28] seed 2 | thick | late_start_R36_s35 [5-5-5-5-4-4-4-4-0] | NFE 230 | 100 images
+[11-23 19:26:26]     2964/4460 | batch LPIPS 0.0458 | 128 ms/NFE/img | elapsed 16.0 h | ETA 8.1 h
+[11-23 19:28:24]     2968/4460 | batch LPIPS 0.0464 | 128 ms/NFE/img | elapsed 16.0 h | ETA 8.1 h
+[11-23 19:30:22]     2972/4460 | batch LPIPS 0.0694 | 128 ms/NFE/img | elapsed 16.0 h | ETA 8.0 h
+[11-23 19:32:19]     2976/4460 | batch LPIPS 0.1052 | 128 ms/NFE/img | elapsed 16.1 h | ETA 8.0 h
+[11-23 19:34:23]     2980/4460 | batch LPIPS 0.0494 | 128 ms/NFE/img | elapsed 16.1 h | ETA 8.0 h
+[11-23 19:36:21]     2984/4460 | batch LPIPS 0.0702 | 128 ms/NFE/img | elapsed 16.1 h | ETA 7.9 h
+[11-23 19:38:19]     2988/4460 | batch LPIPS 0.0796 | 128 ms/NFE/img | elapsed 16.2 h | ETA 7.9 h
+[11-23 19:40:17]     2992/4460 | batch LPIPS 0.0345 | 128 ms/NFE/img | elapsed 16.2 h | ETA 7.9 h
+[11-23 19:42:14]     2996/4460 | batch LPIPS 0.0673 | 128 ms/NFE/img | elapsed 16.2 h | ETA 7.8 h
+[11-23 19:44:11]     3000/4460 | batch LPIPS 0.0756 | 128 ms/NFE/img | elapsed 16.3 h | ETA 7.8 h
+[11-23 19:46:09]     3004/4460 | batch LPIPS 0.0861 | 128 ms/NFE/img | elapsed 16.3 h | ETA 7.8 h
+[11-23 19:48:07]     3008/4460 | batch LPIPS 0.0455 | 128 ms/NFE/img | elapsed 16.3 h | ETA 7.7 h
+[11-23 19:50:04]     3012/4460 | batch LPIPS 0.0553 | 128 ms/NFE/img | elapsed 16.4 h | ETA 7.7 h
+[11-23 19:52:02]     3016/4460 | batch LPIPS 0.0991 | 128 ms/NFE/img | elapsed 16.4 h | ETA 7.7 h
+[11-23 19:53:59]     3020/4460 | batch LPIPS 0.0936 | 128 ms/NFE/img | elapsed 16.4 h | ETA 7.6 h
+[11-23 19:55:56]     3024/4460 | batch LPIPS 0.0517 | 128 ms/NFE/img | elapsed 16.5 h | ETA 7.6 h
+[11-23 19:57:53]     3028/4460 | batch LPIPS 0.0612 | 128 ms/NFE/img | elapsed 16.5 h | ETA 7.6 h
+[11-23 19:59:51]     3032/4460 | batch LPIPS 0.0785 | 128 ms/NFE/img | elapsed 16.5 h | ETA 7.5 h
+[11-23 20:01:48]     3036/4460 | batch LPIPS 0.0795 | 128 ms/NFE/img | elapsed 16.6 h | ETA 7.5 h
+[11-23 20:03:45]     3040/4460 | batch LPIPS 0.0630 | 128 ms/NFE/img | elapsed 16.6 h | ETA 7.5 h
+[11-23 20:05:42]     3044/4460 | batch LPIPS 0.0826 | 128 ms/NFE/img | elapsed 16.6 h | ETA 7.4 h
+[11-23 20:07:39]     3048/4460 | batch LPIPS 0.0784 | 128 ms/NFE/img | elapsed 16.7 h | ETA 7.4 h
+[11-23 20:09:45]     3052/4460 | batch LPIPS 0.0915 | 128 ms/NFE/img | elapsed 16.7 h | ETA 7.4 h
+[11-23 20:11:48]     3056/4460 | batch LPIPS 0.0847 | 128 ms/NFE/img | elapsed 16.7 h | ETA 7.3 h
+[11-23 20:13:54]     3060/4460 | batch LPIPS 0.0908 | 128 ms/NFE/img | elapsed 16.8 h | ETA 7.3 h
+[11-23 20:13:54] seed 2 | thin | theory_R9 [2-2-1-1-1-1-1-0-0] | NFE 95 | 100 images
+[11-23 20:14:46]     3064/4460 | batch LPIPS 0.0354 | 128 ms/NFE/img | elapsed 16.8 h | ETA 7.3 h
+[11-23 20:15:38]     3068/4460 | batch LPIPS 0.0373 | 128 ms/NFE/img | elapsed 16.8 h | ETA 7.3 h
+[11-23 20:16:30]     3072/4460 | batch LPIPS 0.0397 | 128 ms/NFE/img | elapsed 16.8 h | ETA 7.3 h
+[11-23 20:17:21]     3076/4460 | batch LPIPS 0.0596 | 128 ms/NFE/img | elapsed 16.8 h | ETA 7.3 h
+[11-23 20:18:11]     3080/4460 | batch LPIPS 0.0662 | 128 ms/NFE/img | elapsed 16.8 h | ETA 7.2 h
+[11-23 20:19:03]     3084/4460 | batch LPIPS 0.0407 | 128 ms/NFE/img | elapsed 16.8 h | ETA 7.2 h
+[11-23 20:19:54]     3088/4460 | batch LPIPS 0.0557 | 128 ms/NFE/img | elapsed 16.9 h | ETA 7.2 h
+[11-23 20:20:47]     3092/4460 | batch LPIPS 0.0549 | 128 ms/NFE/img | elapsed 16.9 h | ETA 7.2 h
+[11-23 20:21:42]     3096/4460 | batch LPIPS 0.0348 | 129 ms/NFE/img | elapsed 16.9 h | ETA 7.2 h
+[11-23 20:22:33]     3100/4460 | batch LPIPS 0.0439 | 129 ms/NFE/img | elapsed 16.9 h | ETA 7.2 h
+[11-23 20:23:25]     3104/4460 | batch LPIPS 0.0289 | 129 ms/NFE/img | elapsed 16.9 h | ETA 7.2 h
+[11-23 20:24:16]     3108/4460 | batch LPIPS 0.0809 | 129 ms/NFE/img | elapsed 16.9 h | ETA 7.2 h
+[11-23 20:25:08]     3112/4460 | batch LPIPS 0.0454 | 129 ms/NFE/img | elapsed 16.9 h | ETA 7.1 h
+[11-23 20:25:58]     3116/4460 | batch LPIPS 0.0400 | 129 ms/NFE/img | elapsed 17.0 h | ETA 7.1 h
+[11-23 20:26:51]     3120/4460 | batch LPIPS 0.0387 | 129 ms/NFE/img | elapsed 17.0 h | ETA 7.1 h
+[11-23 20:27:45]     3124/4460 | batch LPIPS 0.0478 | 129 ms/NFE/img | elapsed 17.0 h | ETA 7.1 h
+[11-23 20:28:37]     3128/4460 | batch LPIPS 0.0526 | 129 ms/NFE/img | elapsed 17.0 h | ETA 7.1 h
+[11-23 20:29:29]     3132/4460 | batch LPIPS 0.0537 | 129 ms/NFE/img | elapsed 17.0 h | ETA 7.1 h
+[11-23 20:30:20]     3136/4460 | batch LPIPS 0.0324 | 129 ms/NFE/img | elapsed 17.0 h | ETA 7.1 h
+[11-23 20:31:11]     3140/4460 | batch LPIPS 0.0616 | 129 ms/NFE/img | elapsed 17.0 h | ETA 7.0 h
+[11-23 20:32:03]     3144/4460 | batch LPIPS 0.0332 | 129 ms/NFE/img | elapsed 17.1 h | ETA 7.0 h
+[11-23 20:32:55]     3148/4460 | batch LPIPS 0.0512 | 129 ms/NFE/img | elapsed 17.1 h | ETA 7.0 h
+[11-23 20:33:45]     3152/4460 | batch LPIPS 0.0503 | 129 ms/NFE/img | elapsed 17.1 h | ETA 7.0 h
+[11-23 20:34:34]     3156/4460 | batch LPIPS 0.0411 | 129 ms/NFE/img | elapsed 17.1 h | ETA 7.0 h
+[11-23 20:35:26]     3160/4460 | batch LPIPS 0.0325 | 129 ms/NFE/img | elapsed 17.1 h | ETA 7.0 h
+[11-23 20:35:26] seed 2 | thin | theory_R36 [6-6-6-5-4-3-3-2-1] | NFE 230 | 100 images
+[11-23 20:37:30]     3164/4460 | batch LPIPS 0.0305 | 129 ms/NFE/img | elapsed 17.2 h | ETA 7.0 h
+[11-23 20:39:34]     3168/4460 | batch LPIPS 0.0275 | 129 ms/NFE/img | elapsed 17.2 h | ETA 6.9 h
+[11-23 20:41:37]     3172/4460 | batch LPIPS 0.0333 | 129 ms/NFE/img | elapsed 17.2 h | ETA 6.9 h
+[11-23 20:43:39]     3176/4460 | batch LPIPS 0.0433 | 129 ms/NFE/img | elapsed 17.3 h | ETA 6.9 h
+[11-23 20:45:42]     3180/4460 | batch LPIPS 0.0528 | 129 ms/NFE/img | elapsed 17.3 h | ETA 6.8 h
+[11-23 20:47:45]     3184/4460 | batch LPIPS 0.0405 | 129 ms/NFE/img | elapsed 17.3 h | ETA 6.8 h
+[11-23 20:49:49]     3188/4460 | batch LPIPS 0.0403 | 129 ms/NFE/img | elapsed 17.4 h | ETA 6.8 h
+[11-23 20:51:54]     3192/4460 | batch LPIPS 0.0426 | 129 ms/NFE/img | elapsed 17.4 h | ETA 6.7 h
+[11-23 20:54:01]     3196/4460 | batch LPIPS 0.0217 | 129 ms/NFE/img | elapsed 17.4 h | ETA 6.7 h
+[11-23 20:56:03]     3200/4460 | batch LPIPS 0.0383 | 129 ms/NFE/img | elapsed 17.5 h | ETA 6.7 h
+[11-23 20:58:03]     3204/4460 | batch LPIPS 0.0238 | 129 ms/NFE/img | elapsed 17.5 h | ETA 6.6 h
+[11-23 21:00:01]     3208/4460 | batch LPIPS 0.0647 | 129 ms/NFE/img | elapsed 17.5 h | ETA 6.6 h
+[11-23 21:02:06]     3212/4460 | batch LPIPS 0.0415 | 129 ms/NFE/img | elapsed 17.6 h | ETA 6.6 h
+[11-23 21:04:09]     3216/4460 | batch LPIPS 0.0346 | 129 ms/NFE/img | elapsed 17.6 h | ETA 6.5 h
+[11-23 21:06:09]     3220/4460 | batch LPIPS 0.0400 | 129 ms/NFE/img | elapsed 17.6 h | ETA 6.5 h
+[11-23 21:08:07]     3224/4460 | batch LPIPS 0.0413 | 129 ms/NFE/img | elapsed 17.7 h | ETA 6.5 h
+[11-23 21:10:09]     3228/4460 | batch LPIPS 0.0464 | 129 ms/NFE/img | elapsed 17.7 h | ETA 6.4 h
+[11-23 21:12:07]     3232/4460 | batch LPIPS 0.0448 | 129 ms/NFE/img | elapsed 17.7 h | ETA 6.4 h
+[11-23 21:14:06]     3236/4460 | batch LPIPS 0.0278 | 129 ms/NFE/img | elapsed 17.8 h | ETA 6.4 h
+[11-23 21:16:05]     3240/4460 | batch LPIPS 0.0496 | 129 ms/NFE/img | elapsed 17.8 h | ETA 6.3 h
+[11-23 21:18:04]     3244/4460 | batch LPIPS 0.0281 | 129 ms/NFE/img | elapsed 17.8 h | ETA 6.3 h
+[11-23 21:20:02]     3248/4460 | batch LPIPS 0.0432 | 129 ms/NFE/img | elapsed 17.9 h | ETA 6.3 h
+[11-23 21:22:00]     3252/4460 | batch LPIPS 0.0437 | 129 ms/NFE/img | elapsed 17.9 h | ETA 6.2 h
+[11-23 21:23:58]     3256/4460 | batch LPIPS 0.0371 | 129 ms/NFE/img | elapsed 17.9 h | ETA 6.2 h
+[11-23 21:25:56]     3260/4460 | batch LPIPS 0.0256 | 129 ms/NFE/img | elapsed 18.0 h | ETA 6.2 h
+[11-23 21:25:56] seed 2 | thin | late_start_R9_s35 [2-1-1-1-1-1-1-1-0] | NFE 95 | 100 images
+[11-23 21:26:45]     3264/4460 | batch LPIPS 0.0345 | 129 ms/NFE/img | elapsed 18.0 h | ETA 6.2 h
+[11-23 21:27:34]     3268/4460 | batch LPIPS 0.0360 | 129 ms/NFE/img | elapsed 18.0 h | ETA 6.1 h
+[11-23 21:28:23]     3272/4460 | batch LPIPS 0.0401 | 129 ms/NFE/img | elapsed 18.0 h | ETA 6.1 h
+[11-23 21:29:12]     3276/4460 | batch LPIPS 0.0596 | 129 ms/NFE/img | elapsed 18.0 h | ETA 6.1 h
+[11-23 21:30:01]     3280/4460 | batch LPIPS 0.0708 | 129 ms/NFE/img | elapsed 18.0 h | ETA 6.1 h
+[11-23 21:30:50]     3284/4460 | batch LPIPS 0.0408 | 129 ms/NFE/img | elapsed 18.0 h | ETA 6.1 h
+[11-23 21:31:38]     3288/4460 | batch LPIPS 0.0541 | 129 ms/NFE/img | elapsed 18.1 h | ETA 6.1 h
+[11-23 21:32:27]     3292/4460 | batch LPIPS 0.0529 | 129 ms/NFE/img | elapsed 18.1 h | ETA 6.1 h
+[11-23 21:33:16]     3296/4460 | batch LPIPS 0.0332 | 129 ms/NFE/img | elapsed 18.1 h | ETA 6.0 h
+[11-23 21:34:05]     3300/4460 | batch LPIPS 0.0449 | 129 ms/NFE/img | elapsed 18.1 h | ETA 6.0 h
+[11-23 21:34:53]     3304/4460 | batch LPIPS 0.0304 | 129 ms/NFE/img | elapsed 18.1 h | ETA 6.0 h
+[11-23 21:35:44]     3308/4460 | batch LPIPS 0.0803 | 129 ms/NFE/img | elapsed 18.1 h | ETA 6.0 h
+[11-23 21:36:34]     3312/4460 | batch LPIPS 0.0480 | 129 ms/NFE/img | elapsed 18.1 h | ETA 6.0 h
+[11-23 21:37:23]     3316/4460 | batch LPIPS 0.0381 | 129 ms/NFE/img | elapsed 18.2 h | ETA 6.0 h
+[11-23 21:38:14]     3320/4460 | batch LPIPS 0.0405 | 129 ms/NFE/img | elapsed 18.2 h | ETA 6.0 h
+[11-23 21:39:07]     3324/4460 | batch LPIPS 0.0479 | 129 ms/NFE/img | elapsed 18.2 h | ETA 6.0 h
+[11-23 21:39:12] Interrupted; everything up to the last finished batch is saved. Rerun to resume.
+[11-23 21:39:12] Session done: 3324 image-runs in 18.2 h, 0 errors.
