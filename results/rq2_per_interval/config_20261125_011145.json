@@ -1,0 +1,227 @@
+{
+  "started": "2026-11-25T01:11:45",
+  "argv": [
+    "scripts/rq2_per_interval.py"
+  ],
+  "args": {
+    "masks": [
+      "thin",
+      "ex64"
+    ],
+    "points": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ],
+    "ns": [
+      1,
+      2,
+      4
+    ],
+    "split": "val",
+    "seeds": [
+      0
+    ],
+    "max_samples": null,
+    "batch_size": 4,
+    "save_images": 4,
+    "max_hours": null,
+    "ms_per_nfe": 155.0,
+    "out": "C:\\Users\\jia65\\Desktop\\ECE285\\Final_Project\\repaint-budget\\results\\rq2_per_interval",
+    "dry_run": false,
+    "summary_only": false
+  },
+  "git_commit": "c5b72ba4d339188fed023720b052261eabee28ac",
+  "torch": "2.7.1+cu118",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "configs": {
+    "none": {
+      "method": "none",
+      "s": "",
+      "n": 0,
+      "nfe": 50
+    },
+    "resample_s00_n1": {
+      "method": "resample",
+      "s": 0,
+      "n": 1,
+      "nfe": 55
+    },
+    "densify_s00_n1": {
+      "method": "densify",
+      "s": 0,
+      "n": 1,
+      "nfe": 55
+    },
+    "resample_s00_n2": {
+      "method": "resample",
+      "s": 0,
+      "n": 2,
+      "nfe": 60
+    },
+    "densify_s00_n2": {
+      "method": "densify",
+      "s": 0,
+      "n": 2,
+      "nfe": 60
+    },
+    "resample_s00_n4": {
+      "method": "resample",
+      "s": 0,
+      "n": 4,
+      "nfe": 70
+    },
+    "densify_s00_n4": {
+      "method": "densify",
+      "s": 0,
+      "n": 4,
+      "nfe": 70
+    },
+    "resample_s10_n1": {
+      "method": "resample",
+      "s": 10,
+      "n": 1,
+      "nfe": 55
+    },
+    "densify_s10_n1": {
+      "method": "densify",
+      "s": 10,
+      "n": 1,
+      "nfe": 55
+    },
+    "resample_s10_n2": {
+      "method": "resample",
+      "s": 10,
+      "n": 2,
+      "nfe": 60
+    },
+    "densify_s10_n2": {
+      "method": "densify",
+      "s": 10,
+      "n": 2,
+      "nfe": 60
+    },
+    "resample_s10_n4": {
+      "method": "resample",
+      "s": 10,
+      "n": 4,
+      "nfe": 70
+    },
+    "densify_s10_n4": {
+      "method": "densify",
+      "s": 10,
+      "n": 4,
+      "nfe": 70
+    },
+    "resample_s20_n1": {
+      "method": "resample",
+      "s": 20,
+      "n": 1,
+      "nfe": 55
+    },
+    "densify_s20_n1": {
+      "method": "densify",
+      "s": 20,
+      "n": 1,
+      "nfe": 55
+    },
+    "resample_s20_n2": {
+      "method": "resample",
+      "s": 20,
+      "n": 2,
+      "nfe": 60
+    },
+    "densify_s20_n2": {
+      "method": "densify",
+      "s": 20,
+      "n": 2,
+      "nfe": 60
+    },
+    "resample_s20_n4": {
+      "method": "resample",
+      "s": 20,
+      "n": 4,
+      "nfe": 70
+    },
+    "densify_s20_n4": {
+      "method": "densify",
+      "s": 20,
+      "n": 4,
+      "nfe": 70
+    },
+    "resample_s30_n1": {
+      "method": "resample",
+      "s": 30,
+      "n": 1,
+      "nfe": 55
+    },
+    "densify_s30_n1": {
+      "method": "densify",
+      "s": 30,
+      "n": 1,
+      "nfe": 55
+    },
+    "resample_s30_n2": {
+      "method": "resample",
+      "s": 30,
+      "n": 2,
+      "nfe": 60
+    },
+    "densify_s30_n2": {
+      "method": "densify",
+      "s": 30,
+      "n": 2,
+      "nfe": 60
+    },
+    "resample_s30_n4": {
+      "method": "resample",
+      "s": 30,
+      "n": 4,
+      "nfe": 70
+    },
+    "densify_s30_n4": {
+      "method": "densify",
+      "s": 30,
+      "n": 4,
+      "nfe": 70
+    },
+    "resample_s40_n1": {
+      "method": "resample",
+      "s": 40,
+      "n": 1,
+      "nfe": 55
+    },
+    "densify_s40_n1": {
+      "method": "densify",
+      "s": 40,
+      "n": 1,
+      "nfe": 55
+    },
+    "resample_s40_n2": {
+      "method": "resample",
+      "s": 40,
+      "n": 2,
+      "nfe": 60
+    },
+    "densify_s40_n2": {
+      "method": "densify",
+      "s": 40,
+      "n": 2,
+      "nfe": 60
+    },
+    "resample_s40_n4": {
+      "method": "resample",
+      "s": 40,
+      "n": 4,
+      "nfe": 70
+    },
+    "densify_s40_n4": {
+      "method": "densify",
+      "s": 40,
+      "n": 4,
+      "nfe": 70
+    }
+  }
+}
