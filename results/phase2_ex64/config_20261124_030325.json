@@ -1,0 +1,67 @@
+{
+  "started": "2026-11-24T03:03:25",
+  "argv": [
+    "scripts/compare_allocations.py",
+    "--masks",
+    "ex64",
+    "--rules",
+    "densify",
+    "--seeds",
+    "0",
+    "1",
+    "2",
+    "--batch-size",
+    "4",
+    "--out",
+    "results/phase2_ex64"
+  ],
+  "args": {
+    "masks": [
+      "ex64"
+    ],
+    "budgets": [
+      9,
+      36
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "rules": [
+      "densify"
+    ],
+    "late_start": [],
+    "profile_csv": "C:\\Users\\jia65\\Desktop\\ECE285\\Final_Project\\repaint-budget\\results\\jump_profile\\jump_profile.csv",
+    "metric": "lpips",
+    "theory_dir": "C:\\Users\\jia65\\Desktop\\ECE285\\Final_Project\\repaint-budget\\results\\theory",
+    "split": "test",
+    "max_samples": null,
+    "batch_size": 4,
+    "save_images": 100000,
+    "max_hours": null,
+    "cudnn_benchmark": false,
+    "ms_per_nfe": 128.0,
+    "out": "results\\phase2_ex64",
+    "dry_run": false
+  },
+  "git_commit": "5e96203189b1a23551870b7af70f25156a0b5ace",
+  "torch": "2.7.1+cu118",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "configs": {
+    "ex64": {
+      "densify_R9": {
+        "rule": "densify",
+        "R": 9,
+        "alloc": "0-0-0-0-0-0-0-0-0",
+        "steps": 95
+      },
+      "densify_R36": {
+        "rule": "densify",
+        "R": 36,
+        "alloc": "0-0-0-0-0-0-0-0-0",
+        "steps": 230
+      }
+    }
+  }
+}

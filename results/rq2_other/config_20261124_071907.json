@@ -1,0 +1,144 @@
+{
+  "started": "2026-11-24T07:19:07",
+  "argv": [
+    "scripts/compare_allocations.py",
+    "--masks",
+    "thin",
+    "genhalf",
+    "thick",
+    "--rules",
+    "none",
+    "uniform",
+    "densify",
+    "--seeds",
+    "0",
+    "--batch-size",
+    "4",
+    "--out",
+    "results/rq2_other"
+  ],
+  "args": {
+    "masks": [
+      "thin",
+      "genhalf",
+      "thick"
+    ],
+    "budgets": [
+      9,
+      36
+    ],
+    "seeds": [
+      0
+    ],
+    "rules": [
+      "none",
+      "uniform",
+      "densify"
+    ],
+    "late_start": [],
+    "profile_csv": "C:\\Users\\jia65\\Desktop\\ECE285\\Final_Project\\repaint-budget\\results\\jump_profile\\jump_profile.csv",
+    "metric": "lpips",
+    "theory_dir": "C:\\Users\\jia65\\Desktop\\ECE285\\Final_Project\\repaint-budget\\results\\theory",
+    "split": "test",
+    "max_samples": null,
+    "batch_size": 4,
+    "save_images": 100000,
+    "max_hours": null,
+    "cudnn_benchmark": false,
+    "ms_per_nfe": 128.0,
+    "out": "results\\rq2_other",
+    "dry_run": false
+  },
+  "git_commit": "5e96203189b1a23551870b7af70f25156a0b5ace",
+  "torch": "2.7.1+cu118",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "configs": {
+    "thin": {
+      "uniform_R9": {
+        "rule": "uniform",
+        "R": 9,
+        "alloc": "1-1-1-1-1-1-1-1-1"
+      },
+      "densify_R9": {
+        "rule": "densify",
+        "R": 9,
+        "alloc": "0-0-0-0-0-0-0-0-0",
+        "steps": 95
+      },
+      "uniform_R36": {
+        "rule": "uniform",
+        "R": 36,
+        "alloc": "4-4-4-4-4-4-4-4-4"
+      },
+      "densify_R36": {
+        "rule": "densify",
+        "R": 36,
+        "alloc": "0-0-0-0-0-0-0-0-0",
+        "steps": 230
+      },
+      "none": {
+        "rule": "none",
+        "R": 0,
+        "alloc": "0-0-0-0-0-0-0-0-0"
+      }
+    },
+    "genhalf": {
+      "uniform_R9": {
+        "rule": "uniform",
+        "R": 9,
+        "alloc": "1-1-1-1-1-1-1-1-1"
+      },
+      "densify_R9": {
+        "rule": "densify",
+        "R": 9,
+        "alloc": "0-0-0-0-0-0-0-0-0",
+        "steps": 95
+      },
+      "uniform_R36": {
+        "rule": "uniform",
+        "R": 36,
+        "alloc": "4-4-4-4-4-4-4-4-4"
+      },
+      "densify_R36": {
+        "rule": "densify",
+        "R": 36,
+        "alloc": "0-0-0-0-0-0-0-0-0",
+        "steps": 230
+      },
+      "none": {
+        "rule": "none",
+        "R": 0,
+        "alloc": "0-0-0-0-0-0-0-0-0"
+      }
+    },
+    "thick": {
+      "uniform_R9": {
+        "rule": "uniform",
+        "R": 9,
+        "alloc": "1-1-1-1-1-1-1-1-1"
+      },
+      "densify_R9": {
+        "rule": "densify",
+        "R": 9,
+        "alloc": "0-0-0-0-0-0-0-0-0",
+        "steps": 95
+      },
+      "uniform_R36": {
+        "rule": "uniform",
+        "R": 36,
+        "alloc": "4-4-4-4-4-4-4-4-4"
+      },
+      "densify_R36": {
+        "rule": "densify",
+        "R": 36,
+        "alloc": "0-0-0-0-0-0-0-0-0",
+        "steps": 230
+      },
+      "none": {
+        "rule": "none",
+        "R": 0,
+        "alloc": "0-0-0-0-0-0-0-0-0"
+      }
+    }
+  }
+}

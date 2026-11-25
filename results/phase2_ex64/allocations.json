@@ -1,0 +1,71 @@
+{
+  "ex64": {
+    "uniform_R9": {
+      "rule": "uniform",
+      "R": 9,
+      "alloc": "1-1-1-1-1-1-1-1-1"
+    },
+    "late_start_R9_s35": {
+      "rule": "late_start",
+      "R": 9,
+      "alloc": "2-1-1-1-1-1-1-1-0"
+    },
+    "proportional_R9": {
+      "rule": "proportional",
+      "R": 9,
+      "alloc": "0-0-0-1-1-2-2-2-1"
+    },
+    "exact_R9": {
+      "rule": "exact",
+      "R": 9,
+      "alloc": "0-0-0-0-2-2-3-2-0"
+    },
+    "theory_R9": {
+      "rule": "theory",
+      "R": 9,
+      "alloc": "0-0-0-0-0-1-3-3-2"
+    },
+    "uniform_R36": {
+      "rule": "uniform",
+      "R": 36,
+      "alloc": "4-4-4-4-4-4-4-4-4"
+    },
+    "proportional_R36": {
+      "rule": "proportional",
+      "R": 36,
+      "alloc": "0-1-2-3-4-6-7-8-5"
+    },
+    "exact_R36": {
+      "rule": "exact",
+      "R": 36,
+      "alloc": "0-0-2-4-4-8-6-8-4"
+    },
+    "theory_R36": {
+      "rule": "theory",
+      "R": 36,
+      "alloc": "1-1-1-2-4-7-9-7-4"
+    },
+    "none": {
+      "rule": "none",
+      "R": 0,
+      "alloc": "0-0-0-0-0-0-0-0-0"
+    },
+    "ddnm": {
+      "rule": "ddnm",
+      "R": 0,
+      "alloc": "0-0-0-0-0-0-0-0-0"
+    },
+    "densify_R9": {
+      "rule": "densify",
+      "R": 9,
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "steps": 95
+    },
+    "densify_R36": {
+      "rule": "densify",
+      "R": 36,
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "steps": 230
+    }
+  }
+}

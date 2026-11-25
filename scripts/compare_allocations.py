@@ -14,6 +14,8 @@ plus two references that do not depend on R:
   theory       (e) best allocation for the Section 5 model with mask-aware weights
                    (R=0 error spectrum on val; run scripts/theory_weights.py first; masks
                    without weights are skipped)
+and one opt-in rule for RQ2 (not run unless named in --rules):
+  densify      no resampling; the same NFE (50 + 5R) spent on 50 + 5R evenly spaced steps
 
 Allocations for (c)/(d) come from the Phase 1 profile CSV (val only, never test) and are frozen
 in <out>/allocations.json on the first run, so a resumed or extended run keeps using exactly
@@ -28,6 +30,7 @@ Examples
   python scripts/compare_allocations.py --dry-run
   nohup python scripts/compare_allocations.py --masks thick thin > results/phase2/stdout.log 2>&1 &
   python scripts/compare_allocations.py --masks thick thin --late-start thick=20 thin=10   # adds rule (b)
+  python scripts/compare_allocations.py --masks ex64 --rules densify --out results/phase2_ex64   # RQ2
 R = 36 lies beyond the additivity check's range (R = 6..24); note this in the limitations.
 """
 import argparse
@@ -51,7 +54,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR))
 
 from src import allocators as A
-from src.constants import JUMP_POINTS
+from src.constants import BASE_STEPS, JUMP_LEN, JUMP_POINTS
 from src.dataset import RePaintInpaintingDataset
 
 METRIC_KEYS = ["lpips", "lpips_masked", "psnr_masked", "psnr_full", "ssim", "masked_mse", "edge_band_mse"]
@@ -60,6 +63,7 @@ FIELDS = ["mask_type", "seed", "config", "rule", "R", "alloc", "nfe", "name", "m
           "peak_vram_gb", "timestamp"]
 RULES = ("uniform", "late_start", "proportional", "exact", "theory")
 REFERENCES = ("none", "ddnm")
+OPTIONAL = ("densify",)  # RQ2; only when named in --rules
 
 
 def image_seed(run_seed: int, name: str) -> int:
@@ -137,7 +141,8 @@ def build_allocations(args, log) -> Dict[str, Dict[str, Dict]]:
     changed = False
     for mask in args.masks:
         cfgs = frozen.setdefault(mask, {})
-        need_gains = any(f"{r}_R{R}" not in cfgs for r in ("proportional", "exact") for R in args.budgets)
+        need_gains = any(f"{r}_R{R}" not in cfgs for r in ("proportional", "exact") if r in args.rules
+                         for R in args.budgets)
         gains = measured_val_gains(args.profile_csv, mask, args.metric) if need_gains else None
         for R in args.budgets:
             new = {}
@@ -159,6 +164,8 @@ def build_allocations(args, log) -> Dict[str, Dict[str, Dict]]:
                         log(f"[WARN] {mask} exact_R{R} uses more rounds than Phase 1 measured "
                             f"({', '.join(beyond)}); those extra rounds were assumed to add nothing.")
                     new[f"exact_R{R}"] = ex
+            if "densify" in args.rules:
+                new[f"densify_R{R}"] = A.no_resample()
             if "theory" in args.rules:
                 w_path = args.theory_dir / f"weights_{mask}.npy"
                 v_path = args.theory_dir / "variances.npy"
@@ -171,6 +178,8 @@ def build_allocations(args, log) -> Dict[str, Dict[str, Dict]]:
             for cid, alloc in new.items():
                 if cid not in cfgs:
                     cfgs[cid] = {"rule": cid.split("_R")[0], "R": R, "alloc": A.to_str(alloc)}
+                    if cfgs[cid]["rule"] == "densify":
+                        cfgs[cid]["steps"] = BASE_STEPS + JUMP_LEN * R  # same NFE as R rounds
                     changed = True
         for ref in REFERENCES:
             if ref in args.rules and ref not in cfgs:
@@ -201,7 +210,8 @@ def parse_args(argv=None):
     p.add_argument("--masks", nargs="+", default=["thick", "thin"], help="mask types, in priority order")
     p.add_argument("--budgets", nargs="+", type=int, default=[9, 36], help="resampling budgets R")
     p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
-    p.add_argument("--rules", nargs="+", default=[*RULES, *REFERENCES], choices=[*RULES, *REFERENCES])
+    p.add_argument("--rules", nargs="+", default=[*RULES, *REFERENCES],
+                   choices=[*RULES, *REFERENCES, *OPTIONAL])
     p.add_argument("--late-start", nargs="*", default=[], metavar="MASK=S",
                    help="tuned start_s for rule (b): per mask (thick=20) or per mask and budget "
                         "(thick@9=20 thick@36=15)")
@@ -229,18 +239,20 @@ def main(argv=None):
     csv_path = args.out / "phase2.csv"
     log = Logger(args.out / "log.txt")
 
+    def cost(c):
+        if c["rule"] == "densify":
+            return int(c["steps"])
+        return 50 if c["rule"] == "ddnm" else A.nfe(A.from_str(c["alloc"]))
+
     configs = build_allocations(args, log)
     for mask in args.masks:
         for cid, c in configs[mask].items():
-            log(f"  {mask:8s} {cid:22s} {c['alloc']}  NFE {A.nfe(A.from_str(c['alloc'])) if c['rule'] != 'ddnm' else 50}")
+            log(f"  {mask:8s} {cid:22s} {c['alloc']}  NFE {cost(c)}")
 
     datasets = {m: RePaintInpaintingDataset(mask_type=m, split=args.split, max_samples=args.max_samples)
                 for m in args.masks}
     names = {m: [ds.pairs[i][0].stem for i in range(len(ds))] for m, ds in datasets.items()}
     done = load_done(csv_path)
-
-    def cost(c):
-        return 50 if c["rule"] == "ddnm" else A.nfe(A.from_str(c["alloc"]))
 
     plan = []  # seed-major
     for seed in args.seeds:
@@ -265,7 +277,7 @@ def main(argv=None):
 
     from PIL import Image
     from src.metrics import InpaintingMetrics
-    from src.sampler import RePaintSampler, load_model_and_diffusion, to_uint8_image
+    from src.sampler import RePaintSampler, densify_timesteps, load_model_and_diffusion, to_uint8_image
 
     assert torch.cuda.is_available(), "CUDA is not available"
     torch.backends.cudnn.benchmark = bool(args.cudnn_benchmark)
@@ -297,6 +309,9 @@ def main(argv=None):
         seeds = [image_seed(seed, it["name"]) for it in items]
         if c["rule"] == "ddnm":
             res = sampler.sample_ddnm(gt, mask, seed=seeds)
+        elif c["rule"] == "densify":
+            res = sampler.sample_schedule(gt, mask, densify_timesteps(c["steps"]), seed=seeds)
+            assert res["nfe"] == cost(c), (res["nfe"], cost(c))
         else:
             res = sampler.sample(gt, mask, allocation=A.from_str(c["alloc"]), seed=seeds)
         return items, seeds, res, evaluator.evaluate_batch(res["sample"], gt, mask)
