@@ -1,0 +1,45 @@
+[11-25 17:24:53] Loaded model with fp32 weights; 2.08 GB allocated
+[11-25 17:24:56]   bench fp32  batch   1:   133.8 ms/img, peak 2.66 GB
+[11-25 17:24:59]   bench fp32  batch   2:   135.8 ms/img, peak 3.22 GB
+[11-25 17:25:06]   bench fp32  batch   4:   124.4 ms/img, peak 4.35 GB
+[11-25 17:25:20]   bench fp32  batch   8:   139.3 ms/img, peak 6.60 GB
+[11-25 17:29:57]   bench fp32  batch  16:  1332.7 ms/img, peak 11.11 GB
+[11-25 17:36:34] Loaded model with fp32 weights; 2.08 GB allocated
+[11-25 17:36:37]   bench fp32  batch   1:   185.7 ms/img, peak 2.66 GB
+[11-25 17:36:40]   bench fp32  batch   2:   132.4 ms/img, peak 3.22 GB
+[11-25 17:36:47]   bench fp32  batch   4:   129.1 ms/img, peak 4.35 GB
+[11-25 17:37:12]   bench fp32  batch   8:   202.3 ms/img, peak 6.60 GB
+[11-25 17:41:27]   bench fp32  batch  16:  1171.5 ms/img, peak 11.11 GB  [SPILL: VRAM full, driver used system RAM; not a valid speed]
+[11-25 17:41:27] quality | fp32 | thick | R0 | 50 images
+[11-25 17:46:59] quality | fp32 | thick | uniform9 | 50 images
+[11-25 17:57:05] quality | fp32 | thick | uniform36 | 50 images
+[11-25 18:21:26] quality | fp32 | genhalf | R0 | 50 images
+[11-25 18:26:45] quality | fp32 | genhalf | uniform9 | 50 images
+[11-25 18:36:48] quality | fp32 | genhalf | uniform36 | 50 images
+[11-25 19:01:19] Loaded model with fp16w weights; 1.17 GB allocated
+[11-25 19:01:20]   bench fp16w batch   1:    89.4 ms/img, peak 1.55 GB
+[11-25 19:01:23]   bench fp16w batch   2:    91.8 ms/img, peak 1.92 GB
+[11-25 19:01:27]   bench fp16w batch   4:    88.8 ms/img, peak 2.68 GB
+[11-25 19:01:36]   bench fp16w batch   8:    85.9 ms/img, peak 4.18 GB
+[11-25 19:01:59]   bench fp16w batch  16:   105.5 ms/img, peak 7.18 GB
+[11-25 19:08:33]   bench fp16w batch  32:   950.1 ms/img, peak 13.20 GB  [SPILL: VRAM full, driver used system RAM; not a valid speed]
+[11-25 19:08:34] quality | fp16w | thick | R0 | 50 images
+[11-25 19:12:10] quality | fp16w | thick | uniform9 | 50 images
+[11-25 19:19:01] quality | fp16w | thick | uniform36 | 50 images
+[11-25 19:35:34] quality | fp16w | genhalf | R0 | 50 images
+[11-25 19:39:10] quality | fp16w | genhalf | uniform9 | 50 images
+[11-25 19:46:01] quality | fp16w | genhalf | uniform36 | 50 images
+[11-25 20:02:43] Loaded model with bf16w weights; 1.17 GB allocated
+[11-25 20:02:45]   bench bf16w batch   1:    90.0 ms/img, peak 1.55 GB
+[11-25 20:02:47]   bench bf16w batch   2:   101.4 ms/img, peak 1.92 GB
+[11-25 20:02:52]   bench bf16w batch   4:    83.1 ms/img, peak 2.67 GB
+[11-25 20:03:01]   bench bf16w batch   8:    84.0 ms/img, peak 4.18 GB
+[11-25 20:03:24]   bench bf16w batch  16:   111.5 ms/img, peak 7.18 GB
+[11-25 20:10:21]   bench bf16w batch  32:  1004.4 ms/img, peak 13.19 GB  [SPILL: VRAM full, driver used system RAM; not a valid speed]
+[11-25 20:10:22] quality | bf16w | thick | R0 | 50 images
+[11-25 20:13:59] quality | bf16w | thick | uniform9 | 50 images
+[11-25 20:20:51] quality | bf16w | thick | uniform36 | 50 images
+[11-25 20:37:24] quality | bf16w | genhalf | R0 | 50 images
+[11-25 20:41:09] quality | bf16w | genhalf | uniform9 | 50 images
+[11-25 20:48:23] quality | bf16w | genhalf | uniform36 | 50 images
+[11-25 21:05:49] Session done in 3.5 h. Summarize with: python scripts/half_precision.py --summarize
