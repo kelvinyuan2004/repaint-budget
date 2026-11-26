@@ -1,0 +1,336 @@
+{
+  "argv": [
+    "scripts/precision_tolerance.py",
+    "--masks",
+    "thick",
+    "genhalf"
+  ],
+  "args": {
+    "masks": [
+      "thick",
+      "genhalf"
+    ],
+    "seeds": [
+      0
+    ],
+    "dtypes": [
+      "fp16"
+    ],
+    "rounds": 4,
+    "no_global": false,
+    "split": "val",
+    "max_samples": null,
+    "batch_size": 4,
+    "max_hours": null,
+    "ms_per_nfe": 128.0,
+    "out": "/mnt/c/Users/kelvin/Documents/ECE285/repaint-budget/results/rq4",
+    "dry_run": false,
+    "summarize": false
+  },
+  "configs": [
+    {
+      "id": "R0_ref_fp32",
+      "cond": "R0",
+      "scope": "ref",
+      "dtype": "fp32",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {}
+    },
+    {
+      "id": "n4_s00_ref_fp32",
+      "cond": "n4",
+      "scope": "s00",
+      "dtype": "fp32",
+      "alloc": "4-0-0-0-0-0-0-0-0",
+      "prec": {}
+    },
+    {
+      "id": "n4_s05_ref_fp32",
+      "cond": "n4",
+      "scope": "s05",
+      "dtype": "fp32",
+      "alloc": "0-4-0-0-0-0-0-0-0",
+      "prec": {}
+    },
+    {
+      "id": "n4_s10_ref_fp32",
+      "cond": "n4",
+      "scope": "s10",
+      "dtype": "fp32",
+      "alloc": "0-0-4-0-0-0-0-0-0",
+      "prec": {}
+    },
+    {
+      "id": "n4_s15_ref_fp32",
+      "cond": "n4",
+      "scope": "s15",
+      "dtype": "fp32",
+      "alloc": "0-0-0-4-0-0-0-0-0",
+      "prec": {}
+    },
+    {
+      "id": "n4_s20_ref_fp32",
+      "cond": "n4",
+      "scope": "s20",
+      "dtype": "fp32",
+      "alloc": "0-0-0-0-4-0-0-0-0",
+      "prec": {}
+    },
+    {
+      "id": "n4_s25_ref_fp32",
+      "cond": "n4",
+      "scope": "s25",
+      "dtype": "fp32",
+      "alloc": "0-0-0-0-0-4-0-0-0",
+      "prec": {}
+    },
+    {
+      "id": "n4_s30_ref_fp32",
+      "cond": "n4",
+      "scope": "s30",
+      "dtype": "fp32",
+      "alloc": "0-0-0-0-0-0-4-0-0",
+      "prec": {}
+    },
+    {
+      "id": "n4_s35_ref_fp32",
+      "cond": "n4",
+      "scope": "s35",
+      "dtype": "fp32",
+      "alloc": "0-0-0-0-0-0-0-4-0",
+      "prec": {}
+    },
+    {
+      "id": "n4_s40_ref_fp32",
+      "cond": "n4",
+      "scope": "s40",
+      "dtype": "fp32",
+      "alloc": "0-0-0-0-0-0-0-0-4",
+      "prec": {}
+    },
+    {
+      "id": "uniform9_ref_fp32",
+      "cond": "uniform9",
+      "scope": "ref",
+      "dtype": "fp32",
+      "alloc": "1-1-1-1-1-1-1-1-1",
+      "prec": {}
+    },
+    {
+      "id": "R0_s00_fp16",
+      "cond": "R0",
+      "scope": "s00",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "0": "fp16"
+      }
+    },
+    {
+      "id": "n4_s00_fp16",
+      "cond": "n4",
+      "scope": "s00",
+      "dtype": "fp16",
+      "alloc": "4-0-0-0-0-0-0-0-0",
+      "prec": {
+        "0": "fp16"
+      }
+    },
+    {
+      "id": "R0_s05_fp16",
+      "cond": "R0",
+      "scope": "s05",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "5": "fp16"
+      }
+    },
+    {
+      "id": "n4_s05_fp16",
+      "cond": "n4",
+      "scope": "s05",
+      "dtype": "fp16",
+      "alloc": "0-4-0-0-0-0-0-0-0",
+      "prec": {
+        "5": "fp16"
+      }
+    },
+    {
+      "id": "R0_s10_fp16",
+      "cond": "R0",
+      "scope": "s10",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "10": "fp16"
+      }
+    },
+    {
+      "id": "n4_s10_fp16",
+      "cond": "n4",
+      "scope": "s10",
+      "dtype": "fp16",
+      "alloc": "0-0-4-0-0-0-0-0-0",
+      "prec": {
+        "10": "fp16"
+      }
+    },
+    {
+      "id": "R0_s15_fp16",
+      "cond": "R0",
+      "scope": "s15",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "15": "fp16"
+      }
+    },
+    {
+      "id": "n4_s15_fp16",
+      "cond": "n4",
+      "scope": "s15",
+      "dtype": "fp16",
+      "alloc": "0-0-0-4-0-0-0-0-0",
+      "prec": {
+        "15": "fp16"
+      }
+    },
+    {
+      "id": "R0_s20_fp16",
+      "cond": "R0",
+      "scope": "s20",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "20": "fp16"
+      }
+    },
+    {
+      "id": "n4_s20_fp16",
+      "cond": "n4",
+      "scope": "s20",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-4-0-0-0-0",
+      "prec": {
+        "20": "fp16"
+      }
+    },
+    {
+      "id": "R0_s25_fp16",
+      "cond": "R0",
+      "scope": "s25",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "25": "fp16"
+      }
+    },
+    {
+      "id": "n4_s25_fp16",
+      "cond": "n4",
+      "scope": "s25",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-4-0-0-0",
+      "prec": {
+        "25": "fp16"
+      }
+    },
+    {
+      "id": "R0_s30_fp16",
+      "cond": "R0",
+      "scope": "s30",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "30": "fp16"
+      }
+    },
+    {
+      "id": "n4_s30_fp16",
+      "cond": "n4",
+      "scope": "s30",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-4-0-0",
+      "prec": {
+        "30": "fp16"
+      }
+    },
+    {
+      "id": "R0_s35_fp16",
+      "cond": "R0",
+      "scope": "s35",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "35": "fp16"
+      }
+    },
+    {
+      "id": "n4_s35_fp16",
+      "cond": "n4",
+      "scope": "s35",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-4-0",
+      "prec": {
+        "35": "fp16"
+      }
+    },
+    {
+      "id": "R0_s40_fp16",
+      "cond": "R0",
+      "scope": "s40",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "40": "fp16"
+      }
+    },
+    {
+      "id": "n4_s40_fp16",
+      "cond": "n4",
+      "scope": "s40",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-4",
+      "prec": {
+        "40": "fp16"
+      }
+    },
+    {
+      "id": "R0_all_fp16",
+      "cond": "R0",
+      "scope": "all",
+      "dtype": "fp16",
+      "alloc": "0-0-0-0-0-0-0-0-0",
+      "prec": {
+        "0": "fp16",
+        "5": "fp16",
+        "10": "fp16",
+        "15": "fp16",
+        "20": "fp16",
+        "25": "fp16",
+        "30": "fp16",
+        "35": "fp16",
+        "40": "fp16"
+      }
+    },
+    {
+      "id": "uniform9_all_fp16",
+      "cond": "uniform9",
+      "scope": "all",
+      "dtype": "fp16",
+      "alloc": "1-1-1-1-1-1-1-1-1",
+      "prec": {
+        "0": "fp16",
+        "5": "fp16",
+        "10": "fp16",
+        "15": "fp16",
+        "20": "fp16",
+        "25": "fp16",
+        "30": "fp16",
+        "35": "fp16",
+        "40": "fp16"
+      }
+    }
+  ]
+}
