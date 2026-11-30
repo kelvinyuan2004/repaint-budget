@@ -1,0 +1,85 @@
+{
+  "started": "2026-11-20T17:30:59",
+  "argv": [
+    "scripts/profile_jump_points.py",
+    "--include",
+    "latestart",
+    "--seeds",
+    "0",
+    "--batch-size",
+    "4",
+    "--out",
+    "results/late_start"
+  ],
+  "args": {
+    "masks": [
+      "thick",
+      "thin",
+      "genhalf",
+      "ex64"
+    ],
+    "seeds": [
+      0
+    ],
+    "include": [
+      "latestart"
+    ],
+    "ns": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "n_random": 20,
+    "random_seed": 0,
+    "Rs": [
+      9,
+      36
+    ],
+    "starts": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40
+    ],
+    "max_samples": null,
+    "batch_size": 4,
+    "save_images": 4,
+    "max_hours": null,
+    "cudnn_benchmark": false,
+    "ms_per_nfe": 157.0,
+    "out": "results\\late_start",
+    "dry_run": false
+  },
+  "git": {
+    "commit": "1b9898d15b771caa2ee65ee45e1868ca3d887e88",
+    "dirty": "yes"
+  },
+  "torch": "2.7.1+cu118",
+  "gpu": "NVIDIA GeForce RTX 3070 Ti",
+  "allocations": {
+    "ls_R9_s00": "9-0-0-0-0-0-0-0-0",
+    "ls_R9_s05": "5-4-0-0-0-0-0-0-0",
+    "ls_R9_s10": "3-3-3-0-0-0-0-0-0",
+    "ls_R9_s15": "3-2-2-2-0-0-0-0-0",
+    "ls_R9_s20": "2-2-2-2-1-0-0-0-0",
+    "ls_R9_s25": "2-2-2-1-1-1-0-0-0",
+    "ls_R9_s30": "2-2-1-1-1-1-1-0-0",
+    "ls_R9_s35": "2-1-1-1-1-1-1-1-0",
+    "ls_R9_s40": "1-1-1-1-1-1-1-1-1",
+    "ls_R36_s00": "36-0-0-0-0-0-0-0-0",
+    "ls_R36_s05": "18-18-0-0-0-0-0-0-0",
+    "ls_R36_s10": "12-12-12-0-0-0-0-0-0",
+    "ls_R36_s15": "9-9-9-9-0-0-0-0-0",
+    "ls_R36_s20": "8-7-7-7-7-0-0-0-0",
+    "ls_R36_s25": "6-6-6-6-6-6-0-0-0",
+    "ls_R36_s30": "6-5-5-5-5-5-5-0-0",
+    "ls_R36_s35": "5-5-5-5-4-4-4-4-0",
+    "ls_R36_s40": "4-4-4-4-4-4-4-4-4"
+  }
+}
