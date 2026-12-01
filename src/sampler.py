@@ -22,6 +22,15 @@ Precision map (RQ4)
 on a state in [s, s+4] -- i.e. the base steps of the interval (s, s+5] AND all resampling
 rounds at s. Key 0 also covers the final step to the clean image. States 45..48 belong
 to no jump point and always run in FP32.
+
+Densify (RQ2)
+-------------
+`sample_schedule` runs plain stitched RePaint (no resampling) on any set of original
+timesteps, so extra NFE can be spent on more, smaller steps instead of resampling rounds:
+  - densify_timesteps(N):            N evenly spaced steps (same spacing rule as the base 50)
+  - local_densify_timesteps(s, n):   the base 50 steps, with the interval between states
+                                     s+5 and s split into 5(n+1) steps (+5n NFE, like n rounds at s)
+`sample_schedule(timesteps=base_timesteps())` reproduces `sample(allocation=0)` exactly.
 """
 import sys
 import time
@@ -38,6 +47,8 @@ if str(REPAINT_DIR) not in sys.path:
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from guided_diffusion import gaussian_diffusion as gd
+from guided_diffusion.respace import SpacedDiffusion, space_timesteps
 from guided_diffusion.script_util import create_model_and_diffusion
 
 # Schedule constants (JUMP_POINTS = (0, 5, ..., 40), JUMP_LEN = 5, BASE_STEPS = 50)
@@ -138,6 +149,43 @@ def load_model_and_diffusion(
     return model, diffusion
 
 
+def make_spaced_diffusion(use_timesteps: Sequence[int]) -> SpacedDiffusion:
+    """Same diffusion settings as get_model_config() (linear betas, learned sigma, eps prediction),
+    on any set of original timesteps out of 1000."""
+    return SpacedDiffusion(
+        use_timesteps=set(int(t) for t in use_timesteps),
+        betas=gd.get_named_beta_schedule("linear", 1000, use_scale=True),
+        model_mean_type=gd.ModelMeanType.EPSILON,
+        model_var_type=gd.ModelVarType.LEARNED_RANGE,
+        loss_type=gd.LossType.MSE,
+        rescale_timesteps=False,
+        conf=DummyConf(),
+    )
+
+
+def densify_timesteps(steps: int) -> List[int]:
+    """Original timesteps of an evenly spaced `steps`-step schedule (steps = 50 gives the base one)."""
+    return sorted(space_timesteps(1000, str(int(steps))))
+
+
+def base_timesteps() -> List[int]:
+    return densify_timesteps(BASE_STEPS)
+
+
+def local_densify_timesteps(s: int, n: int, j: int = JUMP_LEN) -> List[int]:
+    """Base schedule with the interval between states s+j and s split into j*(n+1) steps
+    (j*n extra NFE, the same cost as n resampling rounds at jump point s)."""
+    if s not in JUMP_POINTS or n < 0:
+        raise ValueError(f"Need a jump point s in {JUMP_POINTS} and n >= 0, got s={s}, n={n}")
+    base = base_timesteps()
+    lo, hi = base[s], base[s + j]
+    inner = np.round(np.linspace(lo, hi, j * (n + 1) + 1)).astype(int).tolist()
+    out = sorted(set(t for t in base if t < lo or t > hi) | set(inner))
+    if len(out) != BASE_STEPS + j * n:
+        raise RuntimeError(f"Densified schedule has {len(out)} steps, expected {BASE_STEPS + j * n}")
+    return out
+
+
 def parse_allocation(allocation: AllocationLike = None) -> Dict[int, int]:
     """
     Convert an allocation specification into a dict {s: n_s} for s in JUMP_POINTS.
@@ -232,15 +280,32 @@ class RePaintSampler:
         self.sqrt_alphas_cumprod = torch.sqrt(self.alphas_cumprod)
         self.sqrt_one_minus_alphas_cumprod = torch.sqrt(1.0 - self.alphas_cumprod)
 
+    def _schedule(self, timesteps: Optional[Sequence[int]] = None) -> Dict:
+        """Diffusion, wrapped model and sqrt(alpha_bar) tables for a timestep set
+        (None = the base 50-step schedule this sampler was built with). Cached."""
+        if timesteps is None:
+            return {"diffusion": self.diffusion, "wrapped": self.wrapped_model,
+                    "sqrt_ab": self.sqrt_alphas_cumprod, "sqrt_1mab": self.sqrt_one_minus_alphas_cumprod}
+        key = tuple(sorted(int(t) for t in timesteps))
+        cache = self.__dict__.setdefault("_schedule_cache", {})
+        if key not in cache:
+            d = make_spaced_diffusion(key)
+            ab = torch.tensor(d.alphas_cumprod, dtype=torch.float32, device=self.device)
+            cache[key] = {"diffusion": d, "wrapped": d._wrap_model(self.model),
+                          "sqrt_ab": torch.sqrt(ab), "sqrt_1mab": torch.sqrt(1.0 - ab)}
+        return cache[key]
+
     def _sample_known_at_step(
-        self, x0: torch.Tensor, s: int, streams: _NoiseStreams, stream_id: int
+        self, x0: torch.Tensor, s: int, streams: _NoiseStreams, stream_id: int,
+        sched: Optional[Dict] = None,
     ) -> torch.Tensor:
         """
         Sample noisy known pixels at step s:
             x_s^{known} = sqrt(alpha_bar_s) * x0 + sqrt(1 - alpha_bar_s) * eps
         """
+        sched = sched or self._schedule()
         noise = streams.randn(stream_id, x0.shape)
-        return self.sqrt_alphas_cumprod[s] * x0 + self.sqrt_one_minus_alphas_cumprod[s] * noise
+        return sched["sqrt_ab"][s] * x0 + sched["sqrt_1mab"][s] * noise
 
     def _denoise_one_step_stitched(
         self,
@@ -251,23 +316,25 @@ class RePaintSampler:
         streams: _NoiseStreams,
         stream_id: int,
         precision_dtype: Optional[torch.dtype] = None,
+        sched: Optional[Dict] = None,
     ) -> torch.Tensor:
         """
         Perform 1 NFE reverse step from noise index t_idx -> t_idx - 1 (or clean x0 if t_idx == 0),
         and stitch with the known pixels using Eq. (1).
         """
+        sched = sched or self._schedule()
         bsz = x_in.shape[0]
         t_batch = torch.full((bsz,), t_idx, device=self.device, dtype=torch.long)
 
         # Optional low-precision execution for RQ4
         if precision_dtype in (torch.float16, torch.bfloat16):
             with torch.autocast(device_type="cuda", dtype=precision_dtype):
-                out = self.diffusion.p_mean_variance(
-                    self.wrapped_model, x_in, t_batch, clip_denoised=True
+                out = sched["diffusion"].p_mean_variance(
+                    sched["wrapped"], x_in, t_batch, clip_denoised=True
                 )
         else:
-            out = self.diffusion.p_mean_variance(
-                self.wrapped_model, x_in, t_batch, clip_denoised=True
+            out = sched["diffusion"].p_mean_variance(
+                sched["wrapped"], x_in, t_batch, clip_denoised=True
             )
 
         mean = out["mean"].float()
@@ -277,7 +344,7 @@ class RePaintSampler:
             eps = streams.randn(stream_id, x_in.shape)
             x_unknown = mean + torch.exp(0.5 * log_variance) * eps
             # Output is at step s = t_idx - 1; stitch with x_{t_idx - 1}^{known}
-            x_known = self._sample_known_at_step(x0, t_idx - 1, streams, stream_id)
+            x_known = self._sample_known_at_step(x0, t_idx - 1, streams, stream_id, sched)
             return mask * x_known + (1.0 - mask) * x_unknown
         # Final step t_idx == 0 produces clean output; stitch directly with clean x0
         return mask * x0 + (1.0 - mask) * mean
@@ -404,6 +471,58 @@ class RePaintSampler:
             "allocation": alloc_map,
             "seeds": seeds,
             "trajectory": trajectory,
+        }
+
+    @torch.no_grad()
+    def sample_schedule(
+        self,
+        gt: torch.Tensor,
+        mask: torch.Tensor,
+        timesteps: Sequence[int],
+        seed: SeedLike = 42,
+    ) -> Dict[str, Union[torch.Tensor, int, float, List[int]]]:
+        """
+        Plain stitched RePaint (no resampling) on any set of original timesteps, 1 NFE per step.
+        RQ2 densify: pass densify_timesteps(50 + 5R) or local_densify_timesteps(s, n).
+        Same per-sample noise streams as `sample`; with timesteps=base_timesteps() it reproduces
+        sample(allocation=0) exactly. With a different number of steps only the initial noise is
+        shared with `sample` (the base stream is consumed once per step).
+        """
+        x0 = gt.to(self.device, dtype=torch.float32)
+        m = mask.to(self.device, dtype=torch.float32)
+        sched = self._schedule(timesteps)
+        n_steps = len(sched["diffusion"].timestep_map)
+        seeds = _resolve_seeds(seed, x0.shape[0])
+        streams = _NoiseStreams(seeds, self.device)
+        BASE = _NoiseStreams.BASE
+
+        if torch.cuda.is_available():
+            torch.cuda.reset_peak_memory_stats(self.device)
+            torch.cuda.synchronize(self.device)
+        t_start = time.perf_counter()
+
+        x = streams.randn(BASE, x0.shape)
+        x = m * self._sample_known_at_step(x0, n_steps - 1, streams, BASE, sched) + (1.0 - m) * x
+        nfe_count = 0
+        for t_idx in range(n_steps - 1, -1, -1):  # last step (t_idx = 0) returns the clean image
+            x = self._denoise_one_step_stitched(x, t_idx, x0, m, streams, BASE, sched=sched)
+            nfe_count += 1
+
+        if torch.cuda.is_available():
+            torch.cuda.synchronize(self.device)
+            peak_vram_gb = torch.cuda.max_memory_allocated(self.device) / (1024 ** 3)
+        else:
+            peak_vram_gb = 0.0
+        wall_time = time.perf_counter() - t_start
+        assert nfe_count == n_steps, f"NFE mismatch: got {nfe_count}, expected {n_steps}"
+
+        return {
+            "sample": x.clamp(-1.0, 1.0),
+            "nfe": nfe_count,
+            "wall_time_sec": wall_time,
+            "peak_vram_gb": peak_vram_gb,
+            "seeds": seeds,
+            "timesteps": list(sched["diffusion"].timestep_map),
         }
 
     @torch.no_grad()
