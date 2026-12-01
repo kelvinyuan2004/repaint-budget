@@ -1,0 +1,56 @@
+{
+  "started": "2026-11-19T10:06:09",
+  "argv": [
+    "scripts/profile_jump_points.py",
+    "--batch-size",
+    "4",
+    "--masks",
+    "genhalf",
+    "--include",
+    "grid",
+    "--ns",
+    "1"
+  ],
+  "args": {
+    "masks": [
+      "genhalf"
+    ],
+    "seeds": [
+      0
+    ],
+    "include": [
+      "grid"
+    ],
+    "ns": [
+      1
+    ],
+    "n_random": 20,
+    "random_seed": 0,
+    "max_samples": null,
+    "batch_size": 4,
+    "save_images": 4,
+    "max_hours": null,
+    "cudnn_benchmark": false,
+    "ms_per_nfe": 157.0,
+    "out": "/mnt/c/Users/kelvin/Documents/ECE285/repaint-budget/results/jump_profile",
+    "dry_run": false
+  },
+  "git": {
+    "commit": "cdc79e95afb926570fe5328181eac888228b9d1b",
+    "dirty": "yes"
+  },
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "allocations": {
+    "none": "0-0-0-0-0-0-0-0-0",
+    "s00_n1": "1-0-0-0-0-0-0-0-0",
+    "s05_n1": "0-1-0-0-0-0-0-0-0",
+    "s10_n1": "0-0-1-0-0-0-0-0-0",
+    "s15_n1": "0-0-0-1-0-0-0-0-0",
+    "s20_n1": "0-0-0-0-1-0-0-0-0",
+    "s25_n1": "0-0-0-0-0-1-0-0-0",
+    "s30_n1": "0-0-0-0-0-0-1-0-0",
+    "s35_n1": "0-0-0-0-0-0-0-1-0",
+    "s40_n1": "0-0-0-0-0-0-0-0-1"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "started": "2026-11-20T03:27:13",
+  "argv": [
+    "scripts/profile_jump_points.py",
+    "--batch-size",
+    "4",
+    "--until",
+    "10:30",
+    "--masks",
+    "thick",
+    "thin",
+    "--include",
+    "additivity"
+  ],
+  "args": {
+    "masks": [
+      "thick",
+      "thin"
+    ],
+    "seeds": [
+      0
+    ],
+    "include": [
+      "additivity"
+    ],
+    "ns": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "n_random": 20,
+    "random_seed": 0,
+    "max_samples": null,
+    "batch_size": 4,
+    "save_images": 4,
+    "max_hours": null,
+    "until": "10:30",
+    "cudnn_benchmark": false,
+    "ms_per_nfe": 157.0,
+    "out": "/mnt/c/Users/kelvin/Documents/ECE285/repaint-budget/results/jump_profile",
+    "dry_run": false
+  },
+  "git": {
+    "commit": "65cade63d8bb630af85dc2ebbdd3982e0b6c7a61",
+    "dirty": "yes"
+  },
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "allocations": {
+    "rand00": "1-0-0-0-2-4-1-2-1",
+    "rand01": "4-2-0-2-0-2-0-2-1",
+    "rand02": "0-1-0-0-1-1-1-0-4",
+    "rand03": "4-1-1-1-0-0-2-1-0",
+    "rand04": "1-2-4-0-1-0-1-0-0",
+    "rand05": "2-0-1-0-2-2-0-2-0",
+    "rand06": "1-0-1-0-4-0-0-1-4",
+    "rand07": "1-4-1-1-1-4-4-1-2",
+    "rand08": "1-1-2-1-2-2-4-0-2",
+    "rand09": "4-4-0-2-4-4-0-4-2",
+    "rand10": "2-1-0-2-4-0-1-1-4",
+    "rand11": "0-2-1-0-2-0-2-1-4",
+    "rand12": "0-2-0-0-1-4-1-0-0",
+    "rand13": "2-0-0-0-1-1-2-1-0",
+    "rand14": "1-2-1-4-0-1-1-2-0",
+    "rand15": "1-4-0-2-1-2-0-0-0",
+    "rand16": "1-0-2-4-0-2-0-0-1",
+    "rand17": "1-4-2-0-0-2-2-1-0",
+    "rand18": "4-0-0-2-2-1-4-4-2",
+    "rand19": "2-0-0-1-2-0-0-4-1"
+  }
+}
